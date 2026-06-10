@@ -1,0 +1,477 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     18828,        469]
+NotebookOptionsPosition[     17081,        424]
+NotebookOutlinePosition[     17675,        446]
+CellTagsIndexPosition[     17597,        441]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["", "SlideShowNavigationBar",
+ CellTags->
+  "SlideShowHeader",ExpressionUUID->"2b4e51c8-07d4-46ed-a203-6dad6d75d6a0"],
+
+Cell[CellGroupData[{
+
+Cell["Value for Information  ", "Section",
+ CellChangeTimes->{
+  3.6992696669461823`*^9, 3.70454749050467*^9, {3.704547532369433*^9, 
+   3.704547533321432*^9}, {3.706294323875647*^9, 3.706294324495994*^9}, {
+   3.9143176947061567`*^9, 3.914317701453429*^9}, 3.914318672672289*^9, {
+   3.914323350422331*^9, 
+   3.914323354581192*^9}},ExpressionUUID->"45b72829-9b66-4908-9b4d-\
+2df020c62a22"],
+
+Cell[CellGroupData[{
+
+Cell["Setup", "Subsubsection",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.914324422237595*^9, 
+  3.9143244259252043`*^9}},ExpressionUUID->"420f9e32-0dc2-43bf-a3ba-\
+34034088e27f"],
+
+Cell["\<\
+Set of available payoff options, each as a pair that specifies payoffs in \
+each state :\
+\>", "Text",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.9143240132493687`*^9, 
+  3.9143241028020077`*^9}},ExpressionUUID->"4353887c-d46c-43db-868a-\
+14fb0159d3a3"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"pts", "=", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0.1", ",", "1.1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1.4", ",", "0.4"}], "}"}]}], "}"}], "/", "1.4"}]}], ";"}], 
+  " "}]], "Input",
+ InitializationGroup->True,
+ CellChangeTimes->{
+  3.914324146627242*^9, {3.914324192521431*^9, 3.9143241930178747`*^9}, {
+   3.914324292579877*^9, 3.9143242926520023`*^9}, {3.91820913228546*^9, 
+   3.918209139594458*^9}, {3.918209170504887*^9, 3.918209170913316*^9}, {
+   3.9182093860996943`*^9, 3.918209390822233*^9}, {3.918209436827188*^9, 
+   3.918209437244781*^9}, 3.918209773612485*^9, {3.92051236892901*^9, 
+   3.920512394949067*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"ca0fcfc9-ea41-4f9b-a4d0-f5eb800961d1"],
+
+Cell["For best display, make sure all payoffs are between 0 and 1.", "Text",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.9143240132493687`*^9, 
+  3.914324141770208*^9}},ExpressionUUID->"a4bd7da1-37bf-4d15-abd6-\
+7b925fed1d0d"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Visuals", "Subsubsection",
+ CellChangeTimes->{{3.914324422237595*^9, 3.9143244259252043`*^9}, {
+  3.914324465194536*^9, 
+  3.91432446615093*^9}},ExpressionUUID->"6eb53902-167d-4be2-a67b-\
+8cd3fe2a58d4"],
+
+Cell["\<\
+In this example, there are three actions and two states. The following figure \
+illustrates the expected utility that can be achieved under different \
+beliefs, which allows us to back out the value of a particular signal.\
+\>", "Text",
+ CellChangeTimes->{{3.918208244356595*^9, 3.918208246233881*^9}, {
+  3.918208309837768*^9, 3.918208314250511*^9}, {3.918208348674131*^9, 
+  3.918208382206834*^9}},ExpressionUUID->"55fa8589-8717-4b63-86cf-\
+6b40fc97b355"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"v", "=", 
+        RowBox[{"Max", "[", 
+         RowBox[{"pts", ".", 
+          RowBox[{"{", 
+           RowBox[{"pi1", ",", 
+            RowBox[{"1", "-", "pi1"}]}], "}"}]}], "]"}]}], ",", 
+       RowBox[{"prior", "=", 
+        RowBox[{"{", 
+         RowBox[{"pi1", ",", 
+          RowBox[{"1", "-", "pi1"}]}], "}"}]}], ",", "drawline"}], "}"}], ",",
+      "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"drawLine", "[", 
+        RowBox[{"ppi1_", ",", "lbl_", ",", 
+         RowBox[{"style_", ":", "Null"}]}], "]"}], ":=", 
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"v", "=", 
+           RowBox[{"Max", " ", "[", 
+            RowBox[{"pts", ".", 
+             RowBox[{"{", 
+              RowBox[{"ppi1", ",", 
+               RowBox[{"1", "-", "ppi1"}]}], "}"}]}], "]"}]}], "}"}], ",", 
+         RowBox[{"ListPlot", "[", 
+          RowBox[{
+           RowBox[{"Piecewise", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"0", ",", "v"}], "}"}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"2", ",", "v"}], "}"}]}], "}"}], ",", 
+                 RowBox[{"ppi1", "==", "0"}]}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"v", ",", "0"}], "}"}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"v", ",", "2"}], "}"}]}], "}"}], ",", 
+                 RowBox[{"ppi1", "==", "1"}]}], "}"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 FractionBox["v", "ppi1"], ",", "0"}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"0", ",", 
+                 FractionBox["v", 
+                  RowBox[{"1", "-", "ppi1"}]]}], "}"}]}], "}"}]}], "]"}], ",", 
+           RowBox[{"Joined", "->", "True"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"If", "[", 
+             RowBox[{
+              RowBox[{"style", "==", "Null"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"Black", ",", "Thin"}], "}"}], ",", "style"}], 
+             "]"}]}]}], "]"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Show", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"ListPlot", "[", 
+          RowBox[{"pts", ",", 
+           RowBox[{"PlotStyle", "->", "Black"}], ",", 
+           RowBox[{"AxesLabel", "\[Rule]", 
+            RowBox[{"{", 
+             RowBox[{"\"\<state 1\>\"", ",", "\"\<state 2\>\""}], "}"}]}], 
+           ",", 
+           RowBox[{"Ticks", "\[Rule]", "None"}], ",", 
+           RowBox[{"PlotMarkers", "\[Rule]", 
+            RowBox[{"{", 
+             RowBox[{"Automatic", ",", "Large"}], "}"}]}], ",", 
+           RowBox[{"PlotRange", "->", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Min", "[", 
+                  RowBox[{"pts", "\[LeftDoubleBracket]", 
+                   RowBox[{";;", ",", "1"}], "\[RightDoubleBracket]"}], "]"}],
+                  ",", 
+                 RowBox[{"Max", "[", 
+                  RowBox[{"pts", "\[LeftDoubleBracket]", 
+                   RowBox[{";;", ",", "1"}], "\[RightDoubleBracket]"}], 
+                  "]"}]}], "}"}], "+", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"-", ".2"}], ",", ".2"}], "}"}]}], ",", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Min", "[", 
+                  RowBox[{"pts", "\[LeftDoubleBracket]", 
+                   RowBox[{";;", ",", "2"}], "\[RightDoubleBracket]"}], "]"}],
+                  ",", 
+                 RowBox[{"Max", "[", 
+                  RowBox[{"pts", "\[LeftDoubleBracket]", 
+                   RowBox[{";;", ",", "2"}], "\[RightDoubleBracket]"}], 
+                  "]"}]}], "}"}], "+", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"-", ".2"}], ",", ".2"}], "}"}]}]}], "}"}]}], ",", 
+           RowBox[{"AspectRatio", "\[Rule]", "Automatic"}], ",", 
+           RowBox[{"ImageSize", "\[Rule]", "Medium"}]}], "]"}], ",", 
+         RowBox[{"drawLine", "[", 
+          RowBox[{"pi1", ",", "\"\<\[Pi]\>\""}], "]"}], ",", 
+         RowBox[{"If", "[", 
+          RowBox[{"learn", ",", 
+           RowBox[{"Show", "[", 
+            RowBox[{
+             RowBox[{"drawLine", "[", 
+              RowBox[{
+              "rho11", ",", 
+               "\"\<\\!\\(\\*SuperscriptBox[\\(\[Rho]\\), \\(1\\)]\\)\>\"", 
+               ",", 
+               RowBox[{"Directive", "[", 
+                RowBox[{"Black", ",", "Dashed"}], "]"}]}], "]"}], ",", 
+             RowBox[{"drawLine", "[", 
+              RowBox[{
+              "rho21", ",", 
+               "\"\<\\!\\(\\*SuperscriptBox[\\(\[Rho]\\), \\(2\\)]\\)\>\"", 
+               ",", 
+               RowBox[{"Directive", "[", 
+                RowBox[{"Black", ",", "Dashed"}], "]"}]}], "]"}]}], "]"}], 
+           ",", 
+           RowBox[{"Graphics", "[", "]"}]}], "]"}]}], "}"}], "]"}]}]}], "]"}],
+    ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"pi1", ",", ".5"}], "}"}], ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"learn", ",", "False"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"True", ",", "False"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"rho11", ",", "pi1"}], "}"}], ",", "0", ",", "1"}], "}"}], ",", 
+   
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"rho21", ",", "pi1"}], "}"}], ",", "0", ",", "1"}], "}"}], ",", 
+   
+   RowBox[{"ControlPlacement", "->", "Bottom"}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ InitializationCell->True,
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9182087019615593`*^9, {3.918208851053488*^9, 3.918208959395226*^9}, {
+   3.918208990603875*^9, 3.9182090687818823`*^9}, {3.9182091021922894`*^9, 
+   3.918209104135619*^9}, {3.918209349874489*^9, 3.918209352060092*^9}, {
+   3.918209414791951*^9, 3.918209421929673*^9}, {3.91820951181719*^9, 
+   3.9182095574154253`*^9}, {3.918209594850586*^9, 3.918209682178466*^9}, {
+   3.918209738825803*^9, 3.918209770259112*^9}, {3.9182098267826977`*^9, 
+   3.9182098738184443`*^9}, {3.920024727587092*^9, 3.920025134654706*^9}, 
+   3.920025762038186*^9, {3.920025851338051*^9, 3.9200258701672363`*^9}, {
+   3.92002593325283*^9, 3.920025986481379*^9}, {3.921892307816186*^9, 
+   3.921892313675106*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"0b1f4d21-7337-4b58-a819-eec8d0326646"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`learn$$ = True, $CellContext`pi1$$ = 
+    0.398, $CellContext`rho11$$ = 0.79, $CellContext`rho21$$ = 0.154, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`pi1$$], 0.5}, 0, 1}, {{
+       Hold[$CellContext`learn$$], False}, {True, False}}, {{
+       Hold[$CellContext`rho11$$], 0.5}, 0, 1}, {{
+       Hold[$CellContext`rho21$$], 0.5}, 0, 1}}, Typeset`size$$ = {
+    360., {119., 124.}}, Typeset`update$$ = 0, Typeset`initDone$$, 
+    Typeset`skipInitDone$$ = False}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`learn$$ = False, $CellContext`pi1$$ = 
+        0.5, $CellContext`rho11$$ = $CellContext`pi1$$, $CellContext`rho21$$ = \
+$CellContext`pi1$$}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> Module[{$CellContext`v$ = Max[
+           
+           Dot[$CellContext`pts, {$CellContext`pi1$$, 
+             1 - $CellContext`pi1$$}]], $CellContext`prior$ = \
+{$CellContext`pi1$$, 
+           1 - $CellContext`pi1$$}, $CellContext`drawline$}, \
+$CellContext`drawLine[
+           Pattern[$CellContext`ppi1, 
+            Blank[]], 
+           Pattern[$CellContext`lbl, 
+            Blank[]], 
+           Optional[
+            Pattern[$CellContext`style, 
+             Blank[]], Null]] := Module[{$CellContext`v = Max[
+              
+              Dot[$CellContext`pts, {$CellContext`ppi1, 
+                1 - $CellContext`ppi1}]]}, 
+           ListPlot[
+            
+            Piecewise[{{{{0, $CellContext`v}, {
+                2, $CellContext`v}}, $CellContext`ppi1 == 
+               0}, {{{$CellContext`v, 0}, {$CellContext`v, 
+                 2}}, $CellContext`ppi1 == 
+               1}}, {{$CellContext`v/$CellContext`ppi1, 0}, {
+              0, $CellContext`v/(1 - $CellContext`ppi1)}}], Joined -> True, 
+            PlotStyle -> 
+            If[$CellContext`style == Null, {
+              Black, Thin}, $CellContext`style]]]; Show[{
+           
+           ListPlot[$CellContext`pts, PlotStyle -> Black, 
+            AxesLabel -> {"state 1", "state 2"}, Ticks -> None, 
+            PlotMarkers -> {Automatic, Large}, PlotRange -> {{
+                Min[
+                 Part[$CellContext`pts, 
+                  Span[1, All], 1]], 
+                Max[
+                 Part[$CellContext`pts, 
+                  Span[1, All], 1]]} + {-0.2, 0.2}, {
+                Min[
+                 Part[$CellContext`pts, 
+                  Span[1, All], 2]], 
+                Max[
+                 Part[$CellContext`pts, 
+                  Span[1, All], 2]]} + {-0.2, 0.2}}, AspectRatio -> Automatic,
+             ImageSize -> Medium], 
+           $CellContext`drawLine[$CellContext`pi1$$, "\[Pi]"], 
+           If[$CellContext`learn$$, 
+            Show[
+             $CellContext`drawLine[$CellContext`rho11$$, 
+              "\!\(\*SuperscriptBox[\(\[Rho]\), \(1\)]\)", 
+              Directive[Black, Dashed]], 
+             $CellContext`drawLine[$CellContext`rho21$$, 
+              "\!\(\*SuperscriptBox[\(\[Rho]\), \(2\)]\)", 
+              Directive[Black, Dashed]]], 
+            Graphics[]]}]], 
+      "Specifications" :> {{{$CellContext`pi1$$, 0.5}, 0, 
+         1}, {{$CellContext`learn$$, False}, {
+         True, False}}, {{$CellContext`rho11$$, $CellContext`pi1$$}, 0, 
+         1}, {{$CellContext`rho21$$, $CellContext`pi1$$}, 0, 1}}, 
+      "Options" :> {ControlPlacement -> Bottom}, "DefaultOptions" :> {}],
+     ImageSizeCache->{404., {203., 209.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`pts = {{0.07142857142857144, 
+        0.7857142857142858}, {0.7142857142857143, 0.7142857142857143}, {1., 
+        0.28571428571428575`}}, $CellContext`drawLine[
+         Pattern[$CellContext`ppi1, 
+          Blank[]], 
+         Pattern[$CellContext`lbl, 
+          Blank[]], 
+         Optional[
+          Pattern[$CellContext`style, 
+           Blank[]], Null]] := Module[{$CellContext`v = Max[
+            
+            Dot[$CellContext`pts, {$CellContext`ppi1, 
+              1 - $CellContext`ppi1}]]}, 
+         ListPlot[
+          
+          Piecewise[{{{{0, $CellContext`v}, {
+              2, $CellContext`v}}, $CellContext`ppi1 == 
+             0}, {{{$CellContext`v, 0}, {$CellContext`v, 
+               2}}, $CellContext`ppi1 == 
+             1}}, {{$CellContext`v/$CellContext`ppi1, 0}, {
+            0, $CellContext`v/(1 - $CellContext`ppi1)}}], Joined -> True, 
+          PlotStyle -> 
+          If[$CellContext`style == Null, {
+            Black, Thin}, $CellContext`style]]]}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.918208880840981*^9, 3.91820890489075*^9}, {
+   3.918208942528742*^9, 3.918208959905044*^9}, {3.918209001038391*^9, 
+   3.918209071816743*^9}, 3.9182093557497797`*^9, {3.918209416997184*^9, 
+   3.918209444158082*^9}, {3.918209522660972*^9, 3.918209530998335*^9}, {
+   3.918209667713966*^9, 3.9182096827573547`*^9}, {3.918209755247265*^9, 
+   3.918209784221459*^9}, {3.918209847238666*^9, 3.918209852620647*^9}, {
+   3.9182098832087603`*^9, 3.918209898731563*^9}, 3.9200246798919687`*^9, {
+   3.920024903441551*^9, 3.920024980745288*^9}, {3.920025116089048*^9, 
+   3.9200251757781343`*^9}, 3.920025410915822*^9, 3.920025818300741*^9, {
+   3.920025872496014*^9, 3.9200258900731564`*^9}, {3.920025988177184*^9, 
+   3.920025999272785*^9}, 3.9205122680577*^9, 3.9205123997628803`*^9, 
+   3.9205149620413733`*^9, {3.92051547150438*^9, 3.920515474447768*^9}, {
+   3.920516525139329*^9, 3.9205165284754543`*^9}, 3.920519358004572*^9, 
+   3.9205222346594963`*^9, 3.9218923256905823`*^9, 3.923562987264463*^9},
+ CellLabel->"Out[17]=",ExpressionUUID->"0e82a38b-eaf1-48d7-b67b-3e8d9adeb1d2"]
+}, {2}]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 768},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+FrontEndVersion->"13.3 for Mac OS X ARM (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"e8e9909e-77f1-4954-9a5e-3bb2d1ac5c03"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "SlideShowHeader"->{
+  Cell[580, 22, 122, 2, 74, "SlideShowNavigationBar",ExpressionUUID->"2b4e51c8-07d4-46ed-a203-6dad6d75d6a0",
+   CellTags->"SlideShowHeader"]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"SlideShowHeader", 17431, 435}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 122, 2, 74, "SlideShowNavigationBar",ExpressionUUID->"2b4e51c8-07d4-46ed-a203-6dad6d75d6a0",
+ CellTags->"SlideShowHeader"],
+Cell[CellGroupData[{
+Cell[727, 28, 391, 7, 67, "Section",ExpressionUUID->"45b72829-9b66-4908-9b4d-2df020c62a22"],
+Cell[CellGroupData[{
+Cell[1143, 39, 186, 4, 45, "Subsubsection",ExpressionUUID->"420f9e32-0dc2-43bf-a3ba-34034088e27f",
+ InitializationGroup->True],
+Cell[1332, 45, 270, 7, 65, "Text",ExpressionUUID->"4353887c-d46c-43db-868a-14fb0159d3a3",
+ InitializationGroup->True],
+Cell[1605, 54, 880, 22, 80, "Input",ExpressionUUID->"ca0fcfc9-ea41-4f9b-a4d0-f5eb800961d1",
+ InitializationGroup->True],
+Cell[2488, 78, 232, 4, 65, "Text",ExpressionUUID->"a4bd7da1-37bf-4d15-abd6-7b925fed1d0d",
+ InitializationGroup->True]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[2757, 87, 208, 4, 37, "Subsubsection",ExpressionUUID->"6eb53902-167d-4be2-a67b-8cd3fe2a58d4"],
+Cell[2968, 93, 467, 8, 58, "Text",ExpressionUUID->"55fa8589-8717-4b63-86cf-6b40fc97b355"],
+Cell[CellGroupData[{
+Cell[3460, 105, 7088, 179, 260, "Input",ExpressionUUID->"0b1f4d21-7337-4b58-a819-eec8d0326646",
+ InitializationCell->True],
+Cell[10551, 286, 6481, 132, 431, "Output",ExpressionUUID->"0e82a38b-eaf1-48d7-b67b-3e8d9adeb1d2"]
+}, {2}]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

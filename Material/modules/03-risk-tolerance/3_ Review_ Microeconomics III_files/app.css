@@ -1,0 +1,355 @@
+/* Font Familys */
+
+@font-face {
+    font-family: "GillSansMTPro-LightItalic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-LightItalic.otf") format("opentype");
+    font-weight: 300;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "GillSansMTPro-Light";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "GillSansMTPro-Medium";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-Medium.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "GillSansMTPro-MediumItalic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-MediumItalic.otf") format("opentype");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino linotype italic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino linotype italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino linotype roman";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino linotype roman.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "palatino-linotype-italic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino-linotype-italic.otf") format("opentype");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino-linotype-roman";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino-linotype-roman.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "GillSansMTPro-Bold";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "GillSansMTPro-BoldItalic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/GillSansMTPro-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino linotype bold";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino linotype bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "palatino linotype bold italic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino linotype bold italic.ttf") format("truetype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino-linotype-bold-italic";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino-linotype-bold-italic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "palatino-linotype-bold";
+    src:          url("https://hsg-til.s3.eu-central-1.amazonaws.com/fonts/palatino-linotype-bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+hr{
+	border: 1px solid #C2C2C2;
+	margin: 30px 0;
+}
+
+/* Navigation */
+#section-tabs .section a {
+	/* font-size: 14px; */
+	color: #0A5E2D;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.list-view>ul>li>a, .list-view>nav>ul>li>a, .list-view>div>nav>ul>li>a {
+	padding: 8px 0 6px 6px;
+}
+
+/* Fonts */
+body, *, div {
+	font-family: 'GillSansMTPro-Medium', 'Lato', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6, .title-bold {
+	font-family: 'GillSansMTPro-Medium', 'Lato', sans-serif !important;
+}
+
+p, a, small, caption, description, quoute, .lead, .ic-Login__link {
+	font-family: 'GillSansMTPro-Medium', 'Lato', sans-serif !important;
+	text-decoration: none;
+}
+
+.accordion a, .al-dropdown__container a, .ig-info a, nav a, li.ui-state-default a {
+	font-family: 'GillSansMTPro-Medium', 'Lato', sans-serif !important;
+}
+
+/* Utility Classes */
+hr {
+	opacity: 0.3 !important;
+}
+
+.title-bold {
+	font-weight: 700;
+	/* font-size: 20px; */
+}
+
+/* Button */
+button, .Button {
+	border-radius: 0px !important;
+}
+
+button.Button.Button--primary.Button--block:hover {
+	background-color: #0A5E2D;
+}
+
+button.Button.Button--secondary.Button--block {
+	background-color: #FFFFFF;
+	border: 1px solid #00802F;
+	color: #0A5E2D;
+}
+
+button.Button.Button--secondary.Button--block:hover {
+	background: rgba(0, 128, 47, 0.08);
+	border: 1px solid #0A5E2D;
+	color: #0A5E2D;
+}
+
+/* Text Input */
+select.ic-Input, textarea.ic-Input, input[type=text].ic-Input, input[type=password].ic-Input, input[type=datetime].ic-Input, input[type=datetime-local].ic-Input, input[type=date].ic-Input, input[type=month].ic-Input, input[type=time].ic-Input, input[type=week].ic-Input, input[type=number].ic-Input, input[type=email].ic-Input, input[type=url].ic-Input, input[type=search].ic-Input, input[type=tel].ic-Input, input[type=color].ic-Input, .uneditable-input.ic-Input {
+	border-radius: 0px;
+	border: 1px solid #6F706F;
+}
+
+/* Checkbox Input */
+.ic-Form-control.ic-Form-control--checkbox .ic-Label:before {
+	border-radius: 0px !important;
+}
+
+.ic-Form-control.ic-Form-control--checkbox input[type=checkbox]:checked~.ic-Label:before {
+	background-color: #00802F;
+}
+
+/* Radiobutton */
+.ic-Radio input[type=radio]:checked~.ic-Label:before {
+    box-shadow: inset 0 0 0 4px #00802F !important;
+    border-color: #00802F !important;
+}
+
+/* Switch */
+.ic-Super-toggle__switch::after {
+	background-image: none !important; /* Disable Riff */
+}
+
+.ic-Super-toggle--ui-switch .ic-Super-toggle__switch {
+	border: 1px solid rgb(0,128,47) !important;
+	background: rgba(0, 128, 47, 0.08);
+}
+
+.ic-Super-toggle--ui-switch .ic-Super-toggle__input:checked~.ic-Super-toggle__container .ic-Super-toggle__switch {
+	background-color: rgb(0,128,47);
+}
+
+.ic-Super-toggle__switch {
+    border-radius: 0px !important;
+	border: 0px;
+}
+
+.ic-Super-toggle--ui-switch .ic-Super-toggle__switch::after {
+	border-radius: 0px;
+}
+
+.ic-Super-toggle--ui-switch .ic-Super-toggle__switch::before {
+	display: none;
+}
+
+/* Progress Bar */
+.progress-bar__bar-container {
+	border-radius: 0px;
+}
+
+/* Tab */
+li.ui-state-default.ui-corner-top {
+	border-radius: 0px;
+}
+
+li.ui-state-default.ui-corner-top.ui-tabs-active.ui-state-active {
+	background-color: rgb(0,128,47) !important;
+}
+
+li.ui-state-default.ui-corner-top.ui-tabs-active.ui-state-active a {
+	color: #ffffff !important;
+	text-decoration: none;
+}
+
+/* Accordion */
+.accordion div {
+	border-bottom: 1px solid #0A5E2D;
+}
+
+.accordion h3 {
+	margin-top: 5px;
+}
+
+/* Loginbereich */
+.ic-Login__content {
+	border-radius: 0px;
+}
+
+/* Banner */
+img[alt~="Banner"] {
+	height: auto;
+	width: 100%;
+	max-width: 1590px;
+	min-height: 220px;
+	object-fit: cover;
+	-webkit-clip-path: polygon(0 0,100% 0,101% 100%,3.6% 81%,0% 0%);
+    clip-path: polygon(0 0,100% 0,101% 100%,3.6% 81%,0% 0%);
+}
+
+/* Table Quick Links */
+table.quick-links, table.quick-links-automatic {
+	width: 100% !important;
+	margin-left: -10px !important;
+    margin-right: -10px !important;
+}
+
+table.quick-links td, table.quick-links-automatic td{
+	padding: 20px !important;
+	margin: 10px !important;
+	background-color: #00802F !important;
+	display: flex !important;
+	justify-content: end !important;
+	align-items: center !important;
+	width: 100% !important;
+	position: relative !important;
+	transition: all 2s;
+	transition-timing-function: linear;
+}
+
+table.quick-links tr, table.quick-links-automatic tr{
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+	width: 100% !important;
+}
+
+table.quick-links a, table.quick-links-automatic a{
+	text-decoration: none !important;
+	color: #ffffff !important;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	padding-left: 20px;
+	font-size: 18px !important;
+}
+
+#content table.quick-links a, #content table.quick-links-automatic a{
+	font-size: 18px !important;
+}
+
+table.quick-links td:hover .arrow, table.quick-links-automatic td:hover .arrow{
+	left: 5px;
+}
+
+.icon {
+	transform: translate(0%,-12px);
+	width: 40px;
+	height: 30px;
+}
+
+.arrow {
+	position: absolute;
+	left: 0px;
+	top: 25px;
+	width: 75%;
+	height: 2px;
+	background-color: #fff;
+	transition: all 0.3s;
+}
+
+.arrow::after, .arrow::before {
+	content: '';
+	position: absolute;
+	width: 45%;
+	height: 2px;
+	right: -2px;
+	background-color: #fff;
+}
+
+.arrow::after {
+	top: -5px;
+	transform: rotate(45deg);
+}
+
+.arrow::before {
+	top: 5px;
+	box-shadow: 0 3px 5px rgba(0, 0, 0, .2);
+	transform: rotate(-45deg);
+}
+
+.menu-item__badge {
+	background-color: #00802F !important;
+}
+
+.menu-item__badge span{
+	color: #ffffff !important;
+}
+
+.ic-Table.ic-Table--striped tbody tr:nth-child(odd) {
+	background-color: #ffffff !important;
+}

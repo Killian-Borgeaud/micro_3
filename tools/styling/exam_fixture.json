@@ -1,0 +1,132 @@
+{
+  "title": "Mock Final — Visual Fixture",
+  "meta": "Microeconomics III (4,202) · mixed-format mock · 2026-06-03",
+  "exam_info": {
+    "total_minutes": 120,
+    "total_points": 9,
+    "format_note": "Canvas-style, closed-book, auto-graded. 4 parts. Part I standalone conceptual items; Parts II–IV named-agent scenario chains with forward-dependent steps. This fixture is a trimmed smoke sample, not a full exam."
+  },
+  "aids": [
+    "one double-sided handwritten A4 note sheet",
+    "TI-30-series calculator",
+    "no formula sheet provided"
+  ],
+  "body": [
+    {
+      "part": "I",
+      "name": "Conceptual",
+      "blurb": "Standalone definition-boundary probes and concept labels.",
+      "items": [
+        {
+          "id": 1,
+          "type": "tf",
+          "topic": "binary relations",
+          "points": 1,
+          "statement": "If $\\succsim$ is a complete binary relation over $X$, then there exists some $x\\in X$ with $x\\succsim y$ for all $y\\in X$.",
+          "answer": "False",
+          "explanation": "<p><strong>False.</strong> Completeness says only that <em>any two</em> alternatives are comparable: for all $x,y$, $x\\succsim y$ or $y\\succsim x$. It does <strong>not</strong> guarantee a maximal element — that needs completeness <em>and</em> transitivity on a finite set (or a continuity/compactness argument on an infinite one). The trap conflates 'every pair is ranked' with 'a best element exists'.</p>"
+        },
+        {
+          "id": 2,
+          "type": "mcq",
+          "topic": "asymmetric information",
+          "points": 1,
+          "stem": "A used-car buyer cannot tell good cars from lemons before purchase, so only sellers of bad cars are willing to trade at the pooled price. This market failure is most directly an example of:",
+          "choices": [
+            {"letter": "A", "text": "Moral hazard", "defense": "Picked if you equate 'hidden' with 'post-contract hidden action' — but nothing here is a hidden action taken after a contract."},
+            {"letter": "B", "text": "Adverse selection", "defense": "Correct: the hidden information is a pre-contract type (car quality), and the worse types self-select into the market."},
+            {"letter": "C", "text": "Signalling", "defense": "Picked if you see the type asymmetry but forget signalling is the informed party's <em>response</em>, not the failure itself."},
+            {"letter": "D", "text": "A pure externality", "defense": "Picked if you ignore the informational structure entirely."}
+          ],
+          "correct": "B",
+          "explanation": "<p><strong>B — adverse selection.</strong> The information asymmetry is over a <em>hidden type</em> known before trade (quality), and the unfavourable types (lemons) are the ones who select into trading at the pooled price. Contrast: <em>moral hazard</em> is a hidden <em>action</em> after contracting; <em>signalling</em> is the informed side's response (e.g. a warranty).</p>"
+        },
+        {
+          "id": 3,
+          "type": "numeric",
+          "topic": "risk premium",
+          "points": 1,
+          "stem": "An agent with utility $u(x)=\\sqrt{x+100}$ holds a lottery paying $0$ or $100$, each with probability $\\tfrac12$. Compute the risk premium $\\pi$ (do not assume narrow bracketing; wealth outside the lottery is $0$). Report to 3 significant figures.",
+          "answer": 4.29,
+          "tolerance": 0.05,
+          "explanation": "<p>Expected utility: $\\tfrac12\\sqrt{0+100}+\\tfrac12\\sqrt{100+100}=\\tfrac12(10)+\\tfrac12(14.142)=12.071$. Certainty equivalent solves $\\sqrt{\\mathrm{CE}+100}=12.071\\Rightarrow \\mathrm{CE}=12.071^2-100=45.71$. Expected value $=50$, so $\\pi=\\mathbb{E}[x]-\\mathrm{CE}=50-45.71=\\mathbf{4.29}$.</p>"
+        },
+        {
+          "id": 8,
+          "type": "checkbox",
+          "topic": "vNM axioms",
+          "points": 1,
+          "stem": "The MaxiMin decision rule (rank each lottery by its worst possible outcome) satisfies some vNM axioms but violates others. Select <strong>every</strong> axiom that MaxiMin <em>violates</em>.",
+          "choices": [
+            {"letter": "A", "text": "Completeness", "defense": "Picked if you assume any 'odd' rule must be incomplete — but MaxiMin ranks every pair, so completeness holds."},
+            {"letter": "B", "text": "Independence", "defense": "Correct: mixing in a common lottery can change which worst-case binds, flipping the MaxiMin ranking."},
+            {"letter": "C", "text": "Continuity", "defense": "Correct: a tiny probability of a catastrophic worst outcome dominates discontinuously, so no indifferent mixture need exist."},
+            {"letter": "D", "text": "Transitivity", "defense": "Picked if you confuse 'violates EU' with 'violates transitivity' — MaxiMin ranks by a single number (the min), so it is transitive."}
+          ],
+          "correct": ["B", "C"],
+          "explanation": "<p><strong>B and C.</strong> MaxiMin is complete and transitive (it orders lotteries by the scalar 'worst outcome'), so it is a rational preference — but it is <em>not</em> an expected-utility preference: it violates <strong>independence</strong> (a common admixture can change the binding worst case) and <strong>continuity</strong> (a vanishingly small chance of the worst outcome can dominate, so no indifferent probability mixture exists). This is the standard 'rational but non-vNM' counterexample.</p>"
+        }
+      ]
+    },
+    {
+      "part": "II",
+      "name": "Insurance",
+      "items": [
+        {
+          "type": "chain",
+          "scenario": "Insurance — Edna",
+          "setup": "<p><strong>Edna</strong> has log utility $u(m)=\\ln m$ and initial wealth $W_0=300$. With probability $p=0.25$ she suffers a loss $\\ell=240$. An insurer offers a contract with premium $h$ and deductible $d$: if the loss occurs Edna is reimbursed $\\ell-d$, so she still bears $d$.</p><p>Her end-of-period wealth is the lottery $w=(w_{\\text{bad}},\\,w_{\\text{good}})$ where $w_{\\text{bad}}=W_0-h-d$ (loss state) and $w_{\\text{good}}=W_0-h$ (no-loss state).</p>",
+          "carry_note": "Later steps reuse the wealth lottery and the optimal deductible from earlier steps — an early slip propagates.",
+          "items": [
+            {
+              "id": 4,
+              "type": "numeric",
+              "topic": "insurance — wealth lottery",
+              "points": 1,
+              "stem": "Take the premium $h=60-0.25d$ (actuarially loaded). With <strong>full insurance</strong> ($d=0$), what is Edna's certain wealth $w_{\\text{good}}=w_{\\text{bad}}$?",
+              "answer": 240,
+              "tolerance": 0.5,
+              "explanation": "<p>At $d=0$: $h=60$, so $w=W_0-h=300-60=\\mathbf{240}$ in both states — full insurance puts Edna on the 45° certainty line.</p><div class=\"carry\"><strong>Carry forward:</strong> the full-insurance wealth $240$ and the premium schedule $h=60-0.25d$ reappear below.</div>"
+            },
+            {
+              "id": 5,
+              "type": "numeric",
+              "topic": "insurance — optimal deductible",
+              "points": 2,
+              "stem": "Still with $h=60-0.25d$, Edna chooses $d\\in[0,240]$ to maximize $0.25\\,\\ln(W_0-h-d)+0.75\\,\\ln(W_0-h)$. Because pricing is actuarially fair at the margin, what is her optimal deductible $d^\\ast$?",
+              "answer": 0,
+              "band": [0, 5],
+              "explanation": "<p>With $\\tfrac{dh}{dd}=-0.25=-p$, the marginal price of lowering the deductible equals the probability of loss — pricing is <em>fair at the margin</em>. A risk-averse agent facing fair insurance fully insures: $d^\\ast=\\mathbf{0}$. This is the standard 'full insurance under fair pricing' result.</p><div class=\"carry\"><strong>Carry forward:</strong> $d^\\ast=0$ feeds the comparative-statics step.</div>"
+            },
+            {
+              "id": 6,
+              "type": "dropdown",
+              "topic": "insurance — comparative statics (DARA)",
+              "points": 1,
+              "stem": "Now suppose the pricing is strictly loaded ($\\tfrac{dh}{dd}<-p$, so partial insurance is optimal and $d^\\ast>0$). If Edna's initial wealth $W_0$ <em>rises</em>, her optimal deductible {{dir}}, because $\\ln$ utility exhibits {{ara}} absolute risk aversion.",
+              "blanks": [
+                {"id": "dir", "options": ["increases", "decreases", "stays constant"], "answer": "increases"},
+                {"id": "ara", "options": ["decreasing", "increasing", "constant"], "answer": "decreasing"}
+              ],
+              "explanation": "<p>$\\ln$ has Arrow–Pratt $R_A(m)=1/m$, which falls in wealth — <strong>DARA</strong>. A wealthier DARA agent is less risk averse, so she self-insures more: the optimal deductible <strong>increases</strong>. The dropdown rewards economic reasoning (DARA → deductible rises) without redoing the FOC.</p>"
+            },
+            {
+              "id": 7,
+              "type": "mcq",
+              "topic": "moral hazard label",
+              "points": 1,
+              "stem": "After buying full insurance, Edna stops locking her bicycle because any theft is now reimbursed. The increased loss probability she induces is an example of:",
+              "choices": [
+                {"letter": "A", "text": "Adverse selection", "defense": "Picked if you reach for the other information failure — but the type isn't hidden here; the behaviour changes after contracting."},
+                {"letter": "B", "text": "Moral hazard", "defense": "Correct: a hidden <em>action</em> taken after the contract, changing the risk the insurer bears."},
+                {"letter": "C", "text": "A mean-preserving spread", "defense": "Picked if you fixate on 'more risk' and forget the source is a behavioural response, not a distributional transformation."}
+              ],
+              "correct": "B",
+              "explanation": "<p><strong>B — moral hazard.</strong> The insured's <em>post-contract hidden action</em> (not locking the bike) raises the loss probability the insurer cannot observe. Deductibles and co-insurance exist precisely to restore some skin in the game.</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

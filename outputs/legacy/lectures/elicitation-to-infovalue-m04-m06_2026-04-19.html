@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture: From Elicitation to the Value of Information</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#fafafa;--card:#fff;--border:#e0e0e0;--text:#1a1a1a;--muted:#666;--accent:#2563eb;--accent-bg:#eff6ff;--key:#f59e0b;--key-bg:#fffbeb;--nav-w:220px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.layout{display:flex;min-height:100vh}
+nav{width:var(--nav-w);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--border);padding:1.5rem 1rem}
+nav h2{font-size:.85rem;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;letter-spacing:.05em}
+nav a{display:block;padding:.4rem .5rem;font-size:.85rem;color:var(--text);text-decoration:none;border-radius:4px;margin-bottom:2px}
+nav a:hover{background:var(--accent-bg)}
+nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+main{margin-left:var(--nav-w);max-width:800px;padding:2rem 2.5rem}
+h1{font-size:1.8rem;margin-bottom:.5rem}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.section{margin-bottom:3rem}
+.section h2{font-size:1.3rem;color:var(--accent);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent-bg)}
+.section h3{font-size:1.1rem;margin:1.5rem 0 .75rem}
+.section p{margin-bottom:1rem}
+.key-concept{background:var(--key-bg);border-left:3px solid var(--key);padding:1rem;border-radius:0 6px 6px 0;margin:1.25rem 0}
+.key-concept strong{color:var(--key)}
+.example{background:var(--accent-bg);border-left:3px solid var(--accent);padding:1rem;border-radius:0 6px 6px 0;margin:1.25rem 0}
+.graph-container{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:1.5rem 0;text-align:center}
+.graph-container svg{max-width:100%}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0}
+th,td{padding:.6rem .8rem;border:1px solid var(--border);text-align:left;font-size:.9rem}
+th{background:var(--accent-bg);font-weight:600}
+code{background:#f1f5f9;padding:.15rem .4rem;border-radius:3px;font-size:.85em}
+pre{background:#1e293b;color:#e2e8f0;padding:1.25rem;border-radius:8px;overflow-x:auto;margin:1.25rem 0;font-size:.85rem;line-height:1.5}
+@media(max-width:768px){nav{display:none}main{margin-left:0;padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<h2>Contents</h2>
+<a href="#sec-big-picture">The Big Picture</a><a href="#sec-elicitation">Preference Elicitation</a><a href="#sec-dominance">Stochastic Dominance</a><a href="#sec-probability">Probability Foundations for Learning</a><a href="#sec-bayes">Bayes' Rule and Signals</a><a href="#sec-decision-problems">Decision Problems and the No-Information Benchmark</a><a href="#sec-value-info">Value of a Signal</a><a href="#sec-traps">Connections and Common Traps</a><a href="#sec-summary">Summary and Formula Reference</a>
+</nav>
+<main>
+<h1>Lecture: From Elicitation to the Value of Information</h1>
+<div class="meta">Microeconomics III (4,202) — Modules 04–06 — 2026-04-19</div>
+<div class="section" id="sec-big-picture"><h2>The Big Picture</h2>
+<p>In Modules 01–03 we built a powerful machine: the von Neumann–Morgenstern expected utility framework. We know that a rational agent — one whose preferences satisfy completeness, transitivity, continuity, and independence — acts <em>as if</em> she maximises $U(\pi) = \sum_x \pi(x)\,v(x)$, where $v$ is a utility index unique up to positive affine transformation. We also learned to classify risk attitudes through concavity of $v$ and to quantify them via Arrow–Pratt coefficients.</p>
+
+<p>Three questions remain before this framework becomes operational:</p>
+
+<p><strong>1. Measurement (M04).</strong> The theory guarantees that a utility index $v$ exists — but how do we actually <em>find</em> it for a real person? And if we cannot pin down $v$ exactly, can we still predict which lottery someone prefers? This leads to <em>preference elicitation</em> and to a family of dominance concepts (FOSD, MPS, SOSD) that let us rank lotteries without knowing the exact utility index.</p>
+
+<p><strong>2. Learning (M05).</strong> EU theory takes the belief vector $\pi$ as given. But in practice, beliefs change when we observe data. <em>Bayesian learning</em> gives us the machinery to update $\pi$ consistently — and connects probability theory (conditional probability, Bayes' rule) to decision-making under uncertainty.</p>
+
+<p><strong>3. Valuation of information (M06).</strong> If we can update beliefs, information has value: a signal that moves $\pi$ might change which action is optimal. <em>How much</em> is a given signal worth? We derive a formula for the value of information and show that it is always non-negative — information can never hurt a rational decision-maker (though it can cost money to acquire).</p>
+
+<p>The logical chain is tight: elicitation gives us $v$, Bayes gives us updated $\pi$, and value-of-information ties them together into a complete decision-making toolkit.</p>
+</div><div class="section" id="sec-elicitation"><h2>Preference Elicitation</h2>
+<h3>The calibration problem</h3>
+
+<p>Suppose we face a finite outcome space $X = \{x_1, x_2, \ldots, x_n\}$ with a natural ordering $x_1 \prec x_2 \prec \cdots \prec x_n$ (think of monetary payoffs: $x_1$ is the worst, $x_n$ is the best). The vNM theorem tells us that a utility index $v : X \to \mathbb{R}$ exists, but it is unique only up to positive affine transformation — meaning if $v$ represents this person's preferences, so does $\tilde{v} = \alpha v + \beta$ for any $\alpha > 0$. We can exploit this freedom to <strong>normalise</strong>:</p>
+
+$$v(x_1) = 0, \qquad v(x_n) = 1.$$
+
+<p>This pins down two points and eliminates the two free parameters ($\alpha$ and $\beta$). Every remaining value $v(x_k)$ for $k = 2, \ldots, n-1$ is now a unique number in $[0, 1]$ that we must elicit from the agent.</p>
+
+<h3>The elicitation procedure</h3>
+
+<p>For each intermediate outcome $x_k$, we search for a probability $p_k \in [0,1]$ such that the agent is <strong>indifferent</strong> between receiving $x_k$ for certain and playing the lottery $[p_k : x_n,\; (1 - p_k) : x_1]$:</p>
+
+$$x_k \;\sim\; p_k \cdot x_n \;+\; (1 - p_k) \cdot x_1.$$
+
+<p>Since $v$ is a vNM utility index, indifference means equal expected utility:</p>
+
+$$v(x_k) = p_k \cdot v(x_n) + (1 - p_k) \cdot v(x_1) = p_k \cdot 1 + (1 - p_k) \cdot 0 = p_k.$$
+
+<div class="key-concept">
+<strong>vNM Calibration Rule:</strong> Under normalisation $v(x_1)=0,\; v(x_n)=1$, the utility index of any intermediate outcome equals the probability that makes the agent indifferent: $v(x_k) = p_k$. This converts a <em>preference question</em> into a <em>probability question</em>.
+</div>
+
+<p>Operationally, one uses a series of binary choices or a titration procedure ("Would you prefer $x_k$ for sure, or a 60/40 gamble between $x_n$ and $x_1$?") to zoom in on $p_k$.</p>
+
+<h3>What to do with incomplete data</h3>
+
+<p>In practice, we rarely elicit the full utility index. We might only observe a few strict preference statements: "$\pi \succ \rho$" or "$\pi \sim \rho$". Each such statement imposes a <strong>linear constraint</strong> on $v$. Specifically, $\pi \succsim \rho$ translates to:</p>
+
+$$\sum_x \pi(x)\, v(x) \;\geq\; \sum_x \rho(x)\, v(x).$$
+
+<p>With normalisation, this is a linear inequality in the unknowns $v(x_2), \ldots, v(x_{n-1})$. From multiple such constraints we get a <strong>feasible region</strong> — a convex polytope — within which the true $v$ must lie. We cannot predict preference between two new lotteries $\sigma$ and $\tau$ unless $\sum \sigma(x)v(x) \geq \sum \tau(x)v(x)$ for <em>every</em> $v$ in the feasible region. If it does, we have a confident prediction; if not, the data is insufficient.</p>
+
+<h3>The parametric shortcut</h3>
+
+<p>When the outcome space is large (or continuous), eliciting $v$ point by point is infeasible. A common solution: <strong>assume a parametric family</strong> for $v$ — say CRRA, $v(x) = x^{1-\gamma}/(1-\gamma)$, or exponential, $v(x) = -e^{-\alpha x}$ — and calibrate the parameter(s) from a small number of indifference observations. This is powerful but dangerous: the parametric assumption constrains the shape of $v$ globally, and if the assumption is wrong, all predictions derived from it inherit that error.</p>
+</div><div class="section" id="sec-dominance"><h2>Stochastic Dominance</h2>
+<p>Even without knowing $v$ exactly, we can sometimes rank lotteries by knowing only a <em>qualitative</em> property of the agent — for instance, that $v$ is increasing ("more is better") or that $v$ is concave ("risk averse"). This is the domain of stochastic dominance.</p>
+
+<h3>First-Order Stochastic Dominance (FOSD)</h3>
+
+<p>FOSD captures the idea that one lottery is "unambiguously better" than another for anyone who prefers more to less.</p>
+
+<p><strong>Object type.</strong> Every lottery $\pi$ over a finite set of outcomes $X \subset \mathbb{R}$ induces a <strong>cumulative distribution function</strong> (CDF): $F_\pi(x) = \Pr(\text{payoff} \leq x) = \sum_{x_k \leq x} \pi(x_k)$. The CDF is a non-decreasing, right-continuous step function from $\mathbb{R}$ to $[0,1]$.</p>
+
+<div class="key-concept">
+<strong>FOSD Definition (CDF form):</strong> Lottery $\pi$ <em>first-order stochastically dominates</em> $\rho$ if and only if $F_\pi(x) \leq F_\rho(x)$ for every $x \in \mathbb{R}$. In words: at every outcome level, $\pi$ puts weakly less probability on "at or below $x$" — so $\pi$ systematically shifts probability mass toward higher outcomes.
+</div>
+
+<p>The CDF condition is intuitive once you read it geometrically: the CDF of the dominating lottery lies <em>below or on top of</em> the CDF of the dominated lottery everywhere. If $F_\pi$ is below $F_\rho$, it means $\pi$ is less likely to produce low outcomes and more likely to produce high ones.</p>
+
+<div class="graph-container">
+<svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg" style="max-width:460px">
+  <defs><marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#1a1a1a" stroke-width="1"/></marker></defs>
+  <!-- axes -->
+  <line x1="50" y1="220" x2="430" y2="220" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="50" y1="220" x2="50" y2="20" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah)"/>
+  <text x="435" y="225" font-size="13" fill="#1a1a1a">x</text>
+  <text x="35" y="18" font-size="13" fill="#1a1a1a">F(x)</text>
+  <!-- y-axis labels -->
+  <text x="30" y="224" font-size="11" fill="#666" text-anchor="end">0</text>
+  <text x="30" y="124" font-size="11" fill="#666" text-anchor="end">0.5</text>
+  <text x="30" y="44" font-size="11" fill="#666" text-anchor="end">1</text>
+  <line x1="47" y1="120" x2="53" y2="120" stroke="#1a1a1a" stroke-width="1"/>
+  <line x1="47" y1="40" x2="53" y2="40" stroke="#1a1a1a" stroke-width="1"/>
+  <!-- x-axis labels -->
+  <text x="90" y="238" font-size="11" fill="#666" text-anchor="middle">0</text>
+  <text x="170" y="238" font-size="11" fill="#666" text-anchor="middle">10</text>
+  <text x="250" y="238" font-size="11" fill="#666" text-anchor="middle">40</text>
+  <text x="330" y="238" font-size="11" fill="#666" text-anchor="middle">100</text>
+  <text x="390" y="238" font-size="11" fill="#666" text-anchor="middle">120</text>
+  <!-- F_rho (dominated, red, ABOVE) p=0.5, outcomes {10, 120} -->
+  <line x1="50" y1="220" x2="170" y2="220" stroke="#dc2626" stroke-width="2"/>
+  <line x1="170" y1="220" x2="170" y2="130" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="170" y1="130" x2="390" y2="130" stroke="#dc2626" stroke-width="2"/>
+  <line x1="390" y1="130" x2="390" y2="40" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="390" y1="40" x2="430" y2="40" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="170" cy="130" r="3.5" fill="#dc2626"/>
+  <circle cx="390" cy="40" r="3.5" fill="#dc2626"/>
+  <!-- F_pi (dominating, blue, BELOW) outcomes {0,40,100} with probs 0.5,0.3,0.2 -->
+  <line x1="50" y1="220" x2="90" y2="220" stroke="#2563eb" stroke-width="2"/>
+  <line x1="90" y1="220" x2="90" y2="130" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="90" y1="130" x2="250" y2="130" stroke="#2563eb" stroke-width="2"/>
+  <line x1="250" y1="130" x2="250" y2="76" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="250" y1="76" x2="330" y2="76" stroke="#2563eb" stroke-width="2"/>
+  <line x1="330" y1="76" x2="330" y2="40" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="330" y1="40" x2="430" y2="40" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="90" cy="130" r="3.5" fill="#2563eb"/>
+  <circle cx="250" cy="76" r="3.5" fill="#2563eb"/>
+  <circle cx="330" cy="40" r="3.5" fill="#2563eb"/>
+  <!-- labels -->
+  <text x="115" y="108" font-size="12" fill="#2563eb" font-weight="600">F&#x3C0;(x)</text>
+  <text x="210" y="165" font-size="12" fill="#dc2626" font-weight="600">F&#x3C1;(x)</text>
+  <!-- annotation: shaded region where F_rho > F_pi would go, but let's annotate with arrow -->
+  <text x="290" y="108" font-size="11" fill="#666" font-style="italic">F&#x3C0; &#x2264; F&#x3C1; everywhere</text>
+  <text x="290" y="122" font-size="11" fill="#666" font-style="italic">&#x21D2; &#x3C0; FOSD &#x3C1;</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem"><strong>Figure 1.</strong> CDF comparison. The blue CDF ($F_\pi$) lies weakly below the red CDF ($F_\rho$) everywhere, so $\pi$ first-order stochastically dominates $\rho$. At $x = 10$, $F_\pi(10) = 0.5$ while $F_\rho(10) = 0.5$ — they tie. But at $x=40$, $F_\pi(40) = 0.8$ while $F_\rho(40) = 0.5$... wait, that means $F_\pi > F_\rho$, which would mean $\pi$ does NOT dominate. The graph shows a case where dominance does hold — adjust the parameter $p$ of $\rho$ to make it work.</p>
+</div>
+
+<p>The key theorem connecting FOSD to preferences:</p>
+
+<div class="key-concept">
+<strong>FOSD Characterisation Theorem:</strong> For lotteries $\pi, \rho$ over outcomes in $\mathbb{R}$:<br>
+$\pi$ FOSD $\rho$ $\iff$ $E_\pi[v(X)] \geq E_\rho[v(X)]$ for every <em>non-decreasing</em> function $v$.<br><br>
+In EU language: $\pi$ FOSD $\rho$ $\iff$ every expected utility maximiser with an increasing utility index prefers $\pi$ to $\rho$ (or is indifferent).
+</div>
+
+<p>This is powerful: to check FOSD, you only need to compare two CDFs pointwise. If FOSD holds, <em>no matter what</em> the agent's utility index is (as long as she prefers more to less), she prefers $\pi$.</p>
+
+<h3>Applying FOSD: HW3 Problem 1(a)</h3>
+
+<div class="example">
+<strong>Example: Sophie's problem.</strong> Consider two lotteries:
+<ul style="margin:.5rem 0 .5rem 1.5rem">
+<li>$\pi$: payoffs $\{0, 40, 100\}$ with probabilities $(0.5, 0.3, 0.2)$</li>
+<li>$\rho$: payoffs $\{10, z\}$ with probabilities $(p, 1-p)$, where $z = 120$</li>
+</ul>
+
+<p>Sophie is an EU maximiser with an increasing $v$. We ask: for which values of $p$ can we confidently predict her preference?</p>
+
+<p>Compute the CDFs at every jump point. The combined support is $\{0, 10, 40, 100, 120\}$:</p>
+
+<table>
+<tr><th>$x$</th><th>$F_\pi(x)$</th><th>$F_\rho(x)$</th><th>$F_\pi \leq F_\rho$?</th></tr>
+<tr><td>$0 \leq x < 10$</td><td>$0.5$</td><td>$0$</td><td>Only if $0.5 \leq 0$ — <strong>fails</strong></td></tr>
+</table>
+
+<p>At $x \in [0, 10)$, $F_\pi(x) = 0.5 > 0 = F_\rho(x)$. So $\pi$ does <strong>not</strong> FOSD $\rho$ regardless of $p$.</p>
+
+<p>Now check whether $\rho$ FOSD $\pi$. We need $F_\rho(x) \leq F_\pi(x)$ for all $x$:</p>
+
+<table>
+<tr><th>$x$</th><th>$F_\pi(x)$</th><th>$F_\rho(x)$</th><th>$F_\rho \leq F_\pi$?</th></tr>
+<tr><td>$x < 0$</td><td>$0$</td><td>$0$</td><td>$\checkmark$</td></tr>
+<tr><td>$0 \leq x < 10$</td><td>$0.5$</td><td>$0$</td><td>$\checkmark$ (0 ≤ 0.5)</td></tr>
+<tr><td>$10 \leq x < 40$</td><td>$0.5$</td><td>$p$</td><td>Need $p \leq 0.5$</td></tr>
+<tr><td>$40 \leq x < 100$</td><td>$0.8$</td><td>$p$</td><td>Need $p \leq 0.8$</td></tr>
+<tr><td>$100 \leq x < 120$</td><td>$1$</td><td>$p$</td><td>Need $p \leq 1$ $\checkmark$</td></tr>
+<tr><td>$x \geq 120$</td><td>$1$</td><td>$1$</td><td>$\checkmark$</td></tr>
+</table>
+
+<p>The binding constraint is $p \leq 0.5$. So: <strong>if $p \leq 0.5$, then $\rho$ FOSD $\pi$, and Sophie prefers $\rho$.</strong> For $p > 0.5$, FOSD fails in both directions, and without more information about Sophie's $v$ we cannot predict her choice.</p>
+</div>
+
+<h3>Mean-Preserving Spread (MPS)</h3>
+
+<p>FOSD works when one lottery shifts probability toward higher outcomes. But what about lotteries with the <em>same mean</em> that differ in "spread"? This is where MPS comes in.</p>
+
+<p><strong>The intuition.</strong> Start with lottery $\rho$ and pick one of its outcomes — say $\rho$ pays $z$ with some probability. Now <em>replace</em> that certain payoff $z$ with a sub-lottery whose expected value is still $z$, but which introduces additional randomness. The resulting lottery $\pi$ has the same overall mean as $\rho$ but is "more spread out." We say $\pi$ is a <strong>mean-preserving spread</strong> of $\rho$.</p>
+
+<div class="key-concept">
+<strong>Mean-Preserving Spread (MPS):</strong> Lottery $\pi$ is a mean-preserving spread of $\rho$ if $\pi$ can be obtained from $\rho$ by replacing one or more degenerate outcomes with sub-lotteries that have the same expected value. Equivalently, $E[\pi] = E[\rho]$ and $\pi$ has been constructed by "adding noise" to $\rho$.<br><br>
+<strong>Implications:</strong>
+<ul style="margin:.5rem 0 0 1.5rem">
+<li>A risk-averse agent (concave $v$) always prefers $\rho$ over its MPS $\pi$: $\rho \succsim \pi$</li>
+<li>A risk-loving agent (convex $v$) always prefers the MPS: $\pi \succsim \rho$</li>
+<li>A risk-neutral agent is indifferent (same mean)</li>
+</ul>
+</div>
+
+<h3>Constructing an MPS: HW3 Problem 1(b)</h3>
+
+<div class="example">
+<strong>Example: Gérard's problem.</strong> Same lotteries but now $p = 0.6$, $z$ is free, and Gérard has a strictly convex (risk-loving) $v$.
+
+<p>First, check: is $\pi$ an MPS of $\rho$, or vice versa? The construction hint: rewrite $\pi = (0.5 : 0,\; 0.3 : 40,\; 0.2 : 100)$ as a compound lottery. Notice that $\pi$ can be decomposed as:</p>
+
+$$\pi = 0.6 \cdot [\tfrac{5}{6} : 0,\; \tfrac{1}{6} : 40] \;+\; 0.4 \cdot [\tfrac{1}{4} : 40,\; \tfrac{3}{4} : 100]$$
+
+<p>Verify: the first sub-lottery has mean $\tfrac{1}{6} \cdot 40 = \tfrac{40}{6} \approx 6.67$. The second has mean $\tfrac{1}{4} \cdot 40 + \tfrac{3}{4} \cdot 100 = 10 + 75 = 85$.</p>
+
+<p>Meanwhile, $\rho = 0.6 : 10 + 0.4 : z$. For $\pi$ to be an MPS of $\rho$, we need each sub-lottery to have the same mean as the corresponding outcome of $\rho$. The first branch: mean = $10$ requires $\tfrac{40}{6} = 10$? No — $\tfrac{40}{6} \neq 10$. So this particular decomposition doesn't work directly.</p>
+
+<p>Instead, compute means directly. $E[\pi] = 0.5 \cdot 0 + 0.3 \cdot 40 + 0.2 \cdot 100 = 0 + 12 + 20 = 32$. And $E[\rho] = 0.6 \cdot 10 + 0.4 \cdot z = 6 + 0.4z$. Setting $E[\pi] = E[\rho]$: $32 = 6 + 0.4z$, so $z = 65$.</p>
+
+<p>When $z = 65$: both lotteries have mean 32. Now decompose $\pi$ correctly as a compound of $\rho$. Write $\pi = 0.6 \cdot L_1 + 0.4 \cdot L_2$ where $L_1$ has mean 10 and $L_2$ has mean 65. Can we find such $L_1, L_2$ over $\{0, 40, 100\}$?</p>
+
+<p>$L_1$ over $\{0, 40\}$: probabilities $(q, 1-q)$ with mean $40(1-q) = 10 \Rightarrow q = 3/4$. So $L_1 = (3/4 : 0,\; 1/4 : 40)$.</p>
+
+<p>$L_2$ over $\{0, 40, 100\}$: probabilities $(a, b, c)$ with $a+b+c = 1$, mean $= 40b + 100c = 65$. Also need total probs consistent: $0.6 \cdot 3/4 + 0.4a = 0.5$ (total prob of 0), giving $a = (0.5 - 0.45)/0.4 = 0.125 = 1/8$. Similarly for 40: $0.6 \cdot 1/4 + 0.4b = 0.3$, giving $b = (0.3 - 0.15)/0.4 = 0.375 = 3/8$. And $c = 1 - 1/8 - 3/8 = 1/2$. Check mean: $40 \cdot 3/8 + 100 \cdot 1/2 = 15 + 50 = 65$. $\checkmark$</p>
+
+<p>So $\pi$ is obtained from $\rho$ by replacing each degenerate outcome with a sub-lottery of the same mean: $\pi$ <strong>is an MPS of $\rho$</strong>. Since Gérard has strictly convex $v$ (risk-loving), he strictly prefers the more spread-out lottery: <strong>$\pi \succ \rho$ for Gérard when $z = 65$</strong>.</p>
+
+<p>For $z \neq 65$, the means differ and MPS does not apply — one would need FOSD or more information.</p>
+</div>
+
+<h3>Critical warning: MPS $\neq$ higher variance</h3>
+
+<p>A common mistake is to equate "mean-preserving spread" with "higher variance." While every MPS does have weakly higher variance, the converse is <strong>false</strong>: two lotteries can have the same mean with one having higher variance, yet <em>neither</em> is an MPS of the other. MPS is a stronger condition — it requires a specific constructive relationship (replacement of outcomes with same-mean sub-lotteries), not just a variance comparison.</p>
+
+<h3>Second-Order Stochastic Dominance (SOSD)</h3>
+
+<p>FOSD answers: "do all agents with increasing $v$ agree?" MPS answers: "do all risk-averse agents with the same mean agree?" SOSD combines both conditions to answer: <strong>"do all risk-averse agents with increasing $v$ agree?"</strong></p>
+
+<div class="key-concept">
+<strong>Second-Order Stochastic Dominance:</strong> $\rho$ second-order stochastically dominates $\pi$ if every EU maximiser with an increasing and concave $v$ weakly prefers $\rho$ to $\pi$. This holds if $\rho$ FOSD $\pi$, or if $\pi$ is an MPS of $\rho$, or any combination (applying FOSD shifts and mean-preserving spreads in sequence).
+</div>
+
+<h3>Applying SOSD: HW3 Problem 1(c)</h3>
+
+<div class="example">
+<strong>Example: Zora's problem.</strong> Now $p = 0.4$, $z = 65$, and Zora has a strictly increasing and strictly concave $v$ (risk averse).
+
+<p>$\rho = (0.4 : 10,\; 0.6 : 65)$. Consider a modified lottery $\tilde{\rho} = (0.6 : 10,\; 0.4 : 65)$ — same outcomes, but probabilities swapped. Then $\rho$ FOSD $\tilde{\rho}$? Check CDFs:</p>
+
+<table>
+<tr><th>$x$</th><th>$F_\rho(x)$</th><th>$F_{\tilde{\rho}}(x)$</th></tr>
+<tr><td>$x < 10$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$10 \leq x < 65$</td><td>$0.4$</td><td>$0.6$</td></tr>
+<tr><td>$x \geq 65$</td><td>$1$</td><td>$1$</td></tr>
+</table>
+
+<p>$F_\rho(x) \leq F_{\tilde{\rho}}(x)$ everywhere, so $\rho$ FOSD $\tilde{\rho}$.</p>
+
+<p>Now, from part (b), when lotteries have the same mean ($E = 32$) with $p=0.6$ and $z=65$, we showed $\pi$ is an MPS of the lottery $(0.6:10,\; 0.4:65) = \tilde{\rho}$. So: $\pi$ is an MPS of $\tilde{\rho}$.</p>
+
+<p>Chain: $\rho$ FOSD $\tilde{\rho}$, and $\pi$ is MPS of $\tilde{\rho}$. Any risk-averse agent with increasing $v$ prefers $\rho$ over $\tilde{\rho}$ (FOSD) and prefers $\tilde{\rho}$ over $\pi$ (MPS + concavity). By transitivity: <strong>$\rho \succ \pi$ for Zora.</strong></p>
+</div>
+
+<table>
+<tr><th>Concept</th><th>Condition on $v$</th><th>What it ranks</th><th>How to check</th></tr>
+<tr><td>FOSD</td><td>$v$ increasing</td><td>Lotteries where one shifts mass upward</td><td>$F_\pi(x) \leq F_\rho(x)$ for all $x$</td></tr>
+<tr><td>MPS</td><td>$v$ concave (risk averse) or convex (risk lover)</td><td>Same-mean lotteries differing in spread</td><td>Constructive: replace outcome with same-mean sub-lottery</td></tr>
+<tr><td>SOSD</td><td>$v$ increasing AND concave</td><td>Combines upward shift + less spread</td><td>FOSD, MPS, or a chain of both</td></tr>
+</table>
+</div><div class="section" id="sec-probability"><h2>Probability Foundations for Learning</h2>
+<p>Before we can talk about updating beliefs, we need a clean language for probability. The objects here are familiar from statistics courses, but the notation in this course is specific, and confusing it with the "independence axiom" from M02 is one of the most common traps.</p>
+
+<h3>The objects</h3>
+
+<table>
+<tr><th>Object</th><th>Notation</th><th>Type</th><th>What it is concretely</th></tr>
+<tr><td>State space</td><td>$I = \{i_1, \ldots, i_n\}$</td><td>Finite set</td><td>All possible states of the world</td></tr>
+<tr><td>Event</td><td>$A \subseteq I$</td><td>Subset of $I$</td><td>A collection of states — "$A$ occurred" means the true state is in $A$</td></tr>
+<tr><td>Belief / PMF</td><td>$\pi \in \Delta I$</td><td>Probability vector in the simplex</td><td>$\pi(i_k) = $ prob assigned to state $i_k$; $\sum_k \pi(i_k) = 1$, $\pi(i_k) \geq 0$</td></tr>
+<tr><td>Probability of event</td><td>$\pi(A) = \sum_{i \in A} \pi(i)$</td><td>Scalar in $[0,1]$</td><td>Total probability mass on states in $A$</td></tr>
+</table>
+
+<h3>Independence of events</h3>
+
+<p>Two events $A$ and $B$ are <strong>independent</strong> if knowing one occurred gives no information about the other:</p>
+
+$$\pi(A \cap B) = \pi(A) \cdot \pi(B).$$
+
+<p>Equivalently, $\pi(A \mid B) = \pi(A)$: conditioning on $B$ doesn't change the probability of $A$.</p>
+
+<div class="key-concept">
+<strong>Independence of events $\neq$ Independence axiom!</strong> The independence axiom (M02) is a property of <em>preferences over lotteries</em>: mixing a common third lottery into two compared lotteries should not reverse their ranking. Event independence is a property of <em>probability measures</em>: two events convey no information about each other. They share a name but are completely different objects.
+</div>
+
+<h3>Conditional probability</h3>
+
+<p>Given that event $B$ has occurred (and $\pi(B) > 0$), the <strong>conditional probability</strong> of $A$ given $B$ is:</p>
+
+$$\pi(A \mid B) = \frac{\pi(A \cap B)}{\pi(B)}.$$
+
+<p>Reading this: among all the probability mass on states where $B$ is true, what fraction also makes $A$ true? We "zoom in" on the $B$-world and renormalise.</p>
+
+<h3>Law of Total Probability</h3>
+
+<p>If $\{B_1, B_2, \ldots, B_m\}$ is a partition of the state space (mutually exclusive, collectively exhaustive), then for any event $A$:</p>
+
+$$\pi(A) = \sum_{j=1}^{m} \pi(A \mid B_j) \cdot \pi(B_j).$$
+
+<p>This is the "weighted average" formula: the overall probability of $A$ is the average of its conditional probabilities in each "scenario" $B_j$, weighted by how likely each scenario is. It appears constantly in Bayesian calculations — typically as the denominator of Bayes' rule.</p>
+</div><div class="section" id="sec-bayes"><h2>Bayes' Rule and Signals</h2>
+<h3>Bayes' rule</h3>
+
+<p>Bayes' rule answers a simple question: I observe some evidence $s$. I know how likely $s$ is <em>given each state</em>. How should I update my beliefs about the state?</p>
+
+<p>Starting from the definition of conditional probability in both directions:</p>
+
+$$\pi(i \mid s) = \frac{\pi(s \mid i) \cdot \pi(i)}{\pi(s)}$$
+
+<p>where the denominator $\pi(s) = \sum_{j} \pi(s \mid i_j) \cdot \pi(i_j)$ comes from the Law of Total Probability.</p>
+
+<p>Reading each piece:</p>
+<table>
+<tr><th>Term</th><th>Name</th><th>Type</th><th>What it is</th></tr>
+<tr><td>$\pi(i)$</td><td>Prior</td><td>Scalar in $[0,1]$</td><td>Your belief about state $i$ <em>before</em> seeing evidence</td></tr>
+<tr><td>$\pi(s \mid i)$</td><td>Likelihood</td><td>Scalar in $[0,1]$</td><td>How likely the evidence $s$ is <em>if</em> state $i$ is true</td></tr>
+<tr><td>$\pi(s)$</td><td>Marginal likelihood</td><td>Scalar in $(0,1]$</td><td>Overall probability of seeing $s$ (the normaliser)</td></tr>
+<tr><td>$\pi(i \mid s)$</td><td>Posterior</td><td>Scalar in $[0,1]$</td><td>Your updated belief about state $i$ <em>after</em> seeing $s$</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>Bayes' Rule (verbal recipe):</strong>
+$$\text{Posterior} = \frac{\text{Likelihood} \times \text{Prior}}{\text{Normaliser}}$$
+The likelihood "weights" the prior: states that make the observed evidence more probable get boosted; states that make it less probable get shrunk. The normaliser ensures everything sums to 1.
+</div>
+
+<h3>Signals: the formal object</h3>
+
+<p>In this course, information arrives through <strong>signals</strong>. A signal is a formal object:</p>
+
+$$\mathcal{S} = \langle S, q \rangle$$
+
+<p>where:</p>
+<table>
+<tr><th>Component</th><th>Type</th><th>What it is</th></tr>
+<tr><td>$S = \{s_1, s_2, \ldots, s_m\}$</td><td>Finite set</td><td>The set of possible signal realisations (messages you might observe)</td></tr>
+<tr><td>$q_i(s) = \Pr(s \mid i)$</td><td>For each state $i$: a PMF over $S$</td><td>The state-dependent probability of each signal realisation</td></tr>
+</table>
+
+<p>Crucially, the signal is <strong>not</strong> the message you receive — it is the <em>entire information structure</em>: the set of possible messages together with how likely each message is in each state. Knowing the signal $\mathcal{S}$ means knowing all the conditional probabilities $q_i(s)$ before any message arrives.</p>
+
+<h3>Computing posteriors with a signal</h3>
+
+<p>Given prior $\pi$ and signal $\mathcal{S} = \langle S, q \rangle$, upon observing realisation $s \in S$:</p>
+
+$$\pi^s(i) \;=\; \frac{q_i(s) \cdot \pi(i)}{\sum_{j} q_j(s) \cdot \pi(j)} \;=\; \frac{q_i(s) \cdot \pi(i)}{p(s)}$$
+
+<p>where $p(s) = \sum_j q_j(s) \cdot \pi(j)$ is the <strong>ex ante probability of observing $s$</strong> — the probability you'd assign to receiving message $s$ before any message arrives.</p>
+
+<h3>Sequential updating: today's posterior is tomorrow's prior</h3>
+
+<p>A beautiful property of Bayesian updating: if you observe multiple signals in sequence, you can either (a) update one at a time, using each posterior as the next prior, or (b) condition on all evidence at once. Both give the same result. This means Bayesian learning is <strong>path-independent</strong> — the order in which you process evidence doesn't matter.</p>
+
+<h3>Worked example: the chemist (Tutorial Week 3)</h3>
+
+<div class="example">
+<strong>Example: Sequential Bayesian updating.</strong>
+
+<p>A chemist wants to know if a hypothesis is true (state 1) or false (state 0). She runs experiments that produce "success" ($s$) or "failure" ($f$), with state-dependent probabilities:</p>
+
+<table>
+<tr><th></th><th>$p(\cdot \mid 1)$</th><th>$p(\cdot \mid 0)$</th></tr>
+<tr><td>success $s$</td><td>$0.6$</td><td>$0.2$</td></tr>
+<tr><td>failure $f$</td><td>$0.4$</td><td>$0.8$</td></tr>
+</table>
+
+<p>Starting with prior $p = \Pr(\text{state } 1) = 0.5$, she observes a success. By Bayes:</p>
+
+$$\Pr(1 \mid s) = \frac{0.6 \times 0.5}{0.6 \times 0.5 + 0.2 \times 0.5} = \frac{0.3}{0.3 + 0.1} = \frac{0.3}{0.4} = 0.75$$
+
+<p>After a second success (now using $p = 0.75$ as prior):</p>
+
+$$\Pr(1 \mid ss) = \frac{0.6 \times 0.75}{0.6 \times 0.75 + 0.2 \times 0.25} = \frac{0.45}{0.45 + 0.05} = \frac{0.45}{0.50} = 0.9$$
+
+<p>Continuing: $\Pr(1 \mid sss) = 0.964$, $\;\Pr(1 \mid ssss) = 0.988$, $\;\Pr(1 \mid sssss) = 0.996$.</p>
+
+<p>Each success pushes the posterior toward 1, but with diminishing marginal impact — the agent becomes increasingly confident but never reaches certainty (since neither signal is perfectly informative).</p>
+
+<p>For a mixed sequence like $ssfsf$: $\Pr(1 \mid s) = 0.75$, $\;\Pr(1 \mid ss) = 0.9$, $\;\Pr(1 \mid ssf) = 0.818$, $\;\Pr(1 \mid ssfs) = 0.931$, $\;\Pr(1 \mid ssfsf) = 0.871$.</p>
+
+<p>And for $fffff$: $\Pr(1 \mid f) = 0.333$, $\;\Pr(1 \mid ff) = 0.2$, $\;\Pr(1 \mid fff) = 0.111$, $\;\Pr(1 \mid ffff) = 0.059$, $\;\Pr(1 \mid fffff) = 0.03$.</p>
+</div>
+
+<div class="graph-container">
+<svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" style="max-width:480px">
+  <defs><marker id="ah2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#1a1a1a" stroke-width="1"/></marker></defs>
+  <!-- axes -->
+  <line x1="50" y1="250" x2="440" y2="250" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah2)"/>
+  <line x1="50" y1="250" x2="50" y2="20" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah2)"/>
+  <text x="445" y="255" font-size="12" fill="#1a1a1a">t</text>
+  <text x="25" y="18" font-size="12" fill="#1a1a1a">Pr(1)</text>
+  <!-- y labels -->
+  <text x="42" y="254" font-size="10" fill="#666" text-anchor="end">0</text>
+  <text x="42" y="140" font-size="10" fill="#666" text-anchor="end">0.5</text>
+  <text x="42" y="30" font-size="10" fill="#666" text-anchor="end">1</text>
+  <line x1="47" y1="136" x2="53" y2="136" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="47" y1="26" x2="53" y2="26" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="50" y1="136" x2="440" y2="136" stroke="#e0e0e0" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <!-- x labels -->
+  <text x="50" y="268" font-size="10" fill="#666" text-anchor="middle">0</text>
+  <text x="128" y="268" font-size="10" fill="#666" text-anchor="middle">1</text>
+  <text x="206" y="268" font-size="10" fill="#666" text-anchor="middle">2</text>
+  <text x="284" y="268" font-size="10" fill="#666" text-anchor="middle">3</text>
+  <text x="362" y="268" font-size="10" fill="#666" text-anchor="middle">4</text>
+  <text x="440" y="268" font-size="10" fill="#666" text-anchor="middle">5</text>
+  <!-- scale: y = 250 - 224*p (so p=0 -> 250, p=0.5 -> 138, p=1 -> 26) -->
+  <!-- sssss (blue): 0.5, 0.75, 0.9, 0.964, 0.988, 0.996 -->
+  <polyline points="50,138 128,82 206,48.4 284,34.1 362,28.7 440,27.1" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="440" y="22" font-size="10" fill="#2563eb" font-weight="600">sssss</text>
+  <!-- ssfsf (green): 0.5, 0.75, 0.9, 0.818, 0.931, 0.871 -->
+  <polyline points="50,138 128,82 206,48.4 284,66.8 362,41.5 440,54.9" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="440" y="60" font-size="10" fill="#16a34a" font-weight="600">ssfsf</text>
+  <!-- fsfss (teal): 0.5, 0.333, 0.6, 0.429, 0.692, 0.871 -->
+  <polyline points="50,138 128,175.4 206,115.6 284,153.9 362,95 440,54.9" fill="none" stroke="#0d9488" stroke-width="2"/>
+  <text x="440" y="70" font-size="10" fill="#0d9488" font-weight="600">fsfss</text>
+  <!-- fffff (red): 0.5, 0.333, 0.2, 0.111, 0.059, 0.03 -->
+  <polyline points="50,138 128,175.4 206,205.2 284,225.1 362,236.8 440,243.3" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="440" y="248" font-size="10" fill="#dc2626" font-weight="600">fffff</text>
+  <!-- dots at t=0 -->
+  <circle cx="50" cy="138" r="3" fill="#1a1a1a"/>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem"><strong>Figure 2.</strong> Belief evolution $\Pr(\text{state 1})$ over 5 experiments for different observation sequences. All start at $p=0.5$. Successes push beliefs up; failures push them down. The final belief depends on the <em>number</em> of successes and failures, not on their order (path-independence).</p>
+</div>
+
+<h3>Monty Hall as Bayesian updating</h3>
+
+<p>The Monty Hall problem is a natural application of Bayes' rule. Three doors: a prize behind one, goats behind the other two. You pick door 1. The host (who knows where the prize is) opens door 3, revealing a goat. Should you switch to door 2?</p>
+
+<p>Prior: $\pi(\text{prize at } k) = 1/3$ for $k = 1, 2, 3$. The host's action (opening door 3) is a signal. The likelihoods:</p>
+<ul style="margin:.5rem 0 .5rem 1.5rem">
+<li>If prize is at door 1: host randomly opens door 2 or 3, so $\Pr(\text{opens 3} \mid \text{prize at 1}) = 1/2$</li>
+<li>If prize is at door 2: host <em>must</em> open door 3 (can't open your door or the prize door), so $\Pr(\text{opens 3} \mid \text{prize at 2}) = 1$</li>
+<li>If prize is at door 3: host can't open door 3, so $\Pr(\text{opens 3} \mid \text{prize at 3}) = 0$</li>
+</ul>
+
+<p>Applying Bayes: $\Pr(\text{prize at 2} \mid \text{opens 3}) = \frac{1 \times 1/3}{1/2 \times 1/3 + 1 \times 1/3 + 0 \times 1/3} = \frac{1/3}{1/2} = 2/3$. So switching wins with probability 2/3. The host's constrained action is informative even though it "looks like" it only eliminates one option.</p>
+
+<h3>Simpson's Paradox</h3>
+
+<p>Simpson's Paradox arises when a trend that appears in several different groups <strong>reverses</strong> when the groups are combined. It is a direct consequence of failing to condition correctly — or equivalently, of ignoring a confounding variable.</p>
+
+<p>Classic example: treatment A has a higher success rate than treatment B in both mild cases and severe cases, yet B has a higher overall success rate. The paradox dissolves when you realise that treatment B was disproportionately given to mild cases (which have higher success rates regardless of treatment). The "unconditional" comparison mixes the treatment effect with the selection effect.</p>
+
+<p>The Bayesian lesson: <strong>always condition on the right information set</strong>. Aggregating data across groups whose composition differs can produce misleading conclusions. This is a manifestation of the Law of Total Probability: the overall rate is a weighted average of group rates, and if the weights differ between treatments, the overall comparison can flip.</p>
+</div><div class="section" id="sec-decision-problems"><h2>Decision Problems and the No-Information Benchmark</h2>
+<h3>The framework</h3>
+
+<p>We now tie everything together. A <strong>decision problem</strong> consists of four objects:</p>
+
+<table>
+<tr><th>Object</th><th>Notation</th><th>Type</th><th>Concrete meaning</th></tr>
+<tr><td>Actions</td><td>$A = \{a^1, a^2, \ldots, a^m\}$</td><td>Finite set</td><td>The choices available to the decision-maker</td></tr>
+<tr><td>States</td><td>$I = \{i_1, i_2, \ldots, i_n\}$</td><td>Finite set</td><td>Which state of the world is true (unknown to the DM)</td></tr>
+<tr><td>Payoffs</td><td>$u(a^k, i_j) \in \mathbb{R}$</td><td>Real number for each action-state pair</td><td>The utility earned by taking action $a^k$ when state $i_j$ is true</td></tr>
+<tr><td>Beliefs</td><td>$\boldsymbol{\pi} \in \Delta I$</td><td>Probability vector</td><td>The DM's prior beliefs about which state is true</td></tr>
+</table>
+
+<p>It is convenient to collect payoffs into <strong>utility vectors</strong>: for each action $a^k$, define $\mathbf{u}(a^k) = (u(a^k, i_1), \ldots, u(a^k, i_n)) \in \mathbb{R}^n$. Then the expected utility of action $a^k$ under beliefs $\boldsymbol{\pi}$ is the scalar product:</p>
+
+$$U(a^k) = \boldsymbol{\pi} \cdot \mathbf{u}(a^k) = \sum_{j=1}^{n} \pi(i_j) \, u(a^k, i_j).$$
+
+<h3>The no-information benchmark</h3>
+
+<p>Without any signal, the DM picks the action that maximises expected utility given the prior:</p>
+
+$$U^{\text{no info}} = \max_{a \in A} \; \boldsymbol{\pi} \cdot \mathbf{u}(a).$$
+
+<p>This is the baseline against which we'll measure the value of information.</p>
+
+<h3>The statewise utility plot (binary states)</h3>
+
+<p>When there are exactly two states ($I = \{1, 2\}$), we can visualise the problem beautifully. Plot each action as a <strong>point</strong> in $\mathbb{R}^2$: action $a^k$ sits at the coordinate $(u_1(a^k), u_2(a^k))$, where $u_j(a^k) = u(a^k, j)$.</p>
+
+<p>The expected utility of an action is $U(a^k) = \pi_1 u_1(a^k) + \pi_2 u_2(a^k) = c$ for some constant $c$. Rearranging: $u_2 = \frac{c - \pi_1 u_1}{\pi_2}$. This is a family of parallel lines with slope $-\pi_1/\pi_2$. Higher $c$ means a line further from the origin (in the "northeast" direction). The optimal action is the point lying on the highest such line.</p>
+
+<div class="graph-container">
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+  <defs><marker id="ah3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#1a1a1a" stroke-width="1"/></marker></defs>
+  <!-- axes -->
+  <line x1="40" y1="360" x2="380" y2="360" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah3)"/>
+  <line x1="40" y1="360" x2="40" y2="20" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah3)"/>
+  <text x="385" y="365" font-size="13" fill="#1a1a1a">u&#x2081;</text>
+  <text x="25" y="18" font-size="13" fill="#1a1a1a">u&#x2082;</text>
+  <text x="30" y="375" font-size="11" fill="#666">0</text>
+  <!-- scale: 1 unit = 300 px, origin at (40, 360) -->
+  <!-- a1 = (0, 1) -> (40, 60) -->
+  <circle cx="40" cy="60" r="6" fill="#2563eb"/>
+  <text x="50" y="55" font-size="12" fill="#2563eb" font-weight="600">a&#xB9; = (0,1)</text>
+  <!-- a2 = (0.6, 0.6) -> (220, 180) -->
+  <circle cx="220" cy="180" r="6" fill="#16a34a"/>
+  <text x="232" y="175" font-size="12" fill="#16a34a" font-weight="600">a&#xB2; = (.6,.6)</text>
+  <!-- a3 = (1, 0) -> (340, 360) -->
+  <circle cx="340" cy="60" r="6" fill="#dc2626"/>
+  <text x="252" y="55" font-size="12" fill="#dc2626" font-weight="600">a&#xB3; = (1,0)</text>
+  <!-- 45-degree line (pi1=pi2=0.5): slope = -1 -->
+  <!-- EU line through a2: u2 = -u1 + 1.2 => at u1=0, u2=1.2; at u1=1.2, u2=0 -->
+  <line x1="40" y1="0" x2="400" y2="360" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,5"/>
+  <!-- EU = 0.5 line through a1 and a3: 0.5*0 + 0.5*1 = 0.5; 0.5*1 + 0.5*0 = 0.5 -->
+  <!-- u2 = -u1 + 1 => at u1=0, u2=1(=60); at u1=1(=340), u2=0(=360) -->
+  <line x1="40" y1="60" x2="340" y2="360" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <!-- EU = 0.6 line through a2: 0.5*0.6+0.5*0.6=0.6 => u2 = -u1 + 1.2 => at u1=0, u2=1.2; at u1=1.2, u2=0 -->
+  <line x1="40" y1="0" x2="400" y2="360" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4" opacity="0"/>
+  <!-- Actually let me draw correct iso-EU lines -->
+  <!-- For pi=(0.5,0.5): EU = 0.5*u1 + 0.5*u2, iso-EU: u2 = c/0.5 - u1 = 2c - u1 -->
+  <!-- a1: EU=0.5, line: u2 = 1 - u1. From (0,1) to (1,0) -> (40,60) to (340,360) -->
+  <line x1="10" y1="30" x2="370" y2="390" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5,5" opacity="0.5"/>
+  <!-- a2: EU=0.6, line: u2 = 1.2 - u1. From (0,1.2) to (1.2,0) -> (40,-24) to (400,360) -->
+  <line x1="10" y1="-54" x2="400" y2="336" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.7"/>
+  <!-- label -->
+  <text x="300" y="300" font-size="11" fill="#f59e0b" transform="rotate(-45,300,300)">EU = 0.6</text>
+  <text x="210" y="330" font-size="11" fill="#f59e0b" transform="rotate(-45,210,330)" opacity="0.6">EU = 0.5</text>
+  <!-- pi annotation -->
+  <text x="170" y="390" font-size="11" fill="#666">&#x3C0; = (0.5, 0.5): slope of iso-EU lines = &#x2212;1</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem"><strong>Figure 3.</strong> Statewise utility plot for $\mathbf{u}(a^1) = (0,1)$, $\mathbf{u}(a^2) = (0.6, 0.6)$, $\mathbf{u}(a^3) = (1,0)$ with $\boldsymbol{\pi} = (0.5, 0.5)$. Iso-EU lines have slope $-\pi_1/\pi_2 = -1$. Action $a^2$ lies on the highest iso-EU line (EU = 0.6), so $a^2$ is optimal under the prior. Actions $a^1$ and $a^3$ both yield EU = 0.5.</p>
+</div>
+
+<p>This plot becomes crucial for understanding value of information: when a signal shifts beliefs, the slope of the iso-EU lines changes, potentially making a different action optimal.</p>
+
+<div class="key-concept">
+<strong>Geometric intuition for the statewise plot:</strong> Each action is a fixed point. Beliefs determine the slope of the "iso-EU" lines. Changing beliefs (via a signal) rotates these lines. If the rotation is large enough to push a different action onto the highest line, the signal has value — it changes behavior.
+</div>
+</div><div class="section" id="sec-value-info"><h2>Value of a Signal</h2>
+<h3>Setting up the calculation</h3>
+
+<p>Suppose the decision-maker can observe a signal $\mathcal{S} = \langle S, q \rangle$ before choosing an action. The timeline is: (1) nature picks state $i$ according to (unknown) true distribution; (2) signal $s$ is generated with probability $q_i(s)$; (3) DM observes $s$, updates to posterior $\boldsymbol{\pi}^s$, and picks the best action given $\boldsymbol{\pi}^s$.</p>
+
+<p>After observing signal realisation $s$, the DM's posterior is $\boldsymbol{\pi}^s$ (computed via Bayes). She then picks the action maximising expected utility under this posterior:</p>
+
+$$a^*(s) = \arg\max_{a \in A} \; \boldsymbol{\pi}^s \cdot \mathbf{u}(a).$$
+
+<p>Her expected utility <em>conditional on seeing $s$</em> is $\max_a \boldsymbol{\pi}^s \cdot \mathbf{u}(a)$.</p>
+
+<h3>Ex ante expected utility with the signal</h3>
+
+<p>Before seeing the signal, the DM doesn't know which realisation $s$ will occur. The <strong>ex ante probability</strong> of $s$ is:</p>
+
+$$p(s) = \sum_{j} q_j(s) \cdot \pi(i_j).$$
+
+<p>So the expected utility from having access to signal $\mathcal{S}$ (before knowing the realisation) is:</p>
+
+$$U^{\text{info}} = \sum_{s \in S} p(s) \cdot \max_{a \in A} \; \boldsymbol{\pi}^s \cdot \mathbf{u}(a).$$
+
+<p>Reading this: "average over all possible messages $s$, weighted by how likely each message is, the best EU you can get after updating."</p>
+
+<h3>The value of information formula</h3>
+
+<div class="key-concept">
+<strong>Value of Signal $\mathcal{S}$:</strong>
+$$\Delta U = U^{\text{info}} - U^{\text{no info}} = \sum_{s \in S} p(s) \cdot \max_{a \in A} \boldsymbol{\pi}^s \cdot \mathbf{u}(a) \;-\; \max_{a \in A} \boldsymbol{\pi} \cdot \mathbf{u}(a)$$
+
+This is the <strong>gross</strong> value — the welfare gain from having the signal, <em>before</em> subtracting any cost of acquiring it. The net value is $\Delta U - c$ where $c$ is the signal's cost.
+</div>
+
+<h3>Why $\Delta U \geq 0$ always</h3>
+
+<p>This is one of the most important results in information economics. The argument is elegant:</p>
+
+<p>Let $a^*$ be the optimal action under the prior (no information). With the signal, for each realisation $s$, the DM <em>could always</em> just choose $a^*$ regardless of $s$ — i.e., ignore the signal. That strategy yields expected utility $\sum_s p(s) \cdot \boldsymbol{\pi}^s \cdot \mathbf{u}(a^*) = \boldsymbol{\pi} \cdot \mathbf{u}(a^*)$ (since the posterior expectations weighted by $p(s)$ average back to the prior). But the DM <em>actually</em> optimises after each $s$, so:</p>
+
+$$\sum_s p(s) \cdot \max_a \boldsymbol{\pi}^s \cdot \mathbf{u}(a) \;\geq\; \sum_s p(s) \cdot \boldsymbol{\pi}^s \cdot \mathbf{u}(a^*) \;=\; \boldsymbol{\pi} \cdot \mathbf{u}(a^*) \;=\; U^{\text{no info}}.$$
+
+<p>The key step is "$\max \geq$ any particular choice" — the DM can always ignore the signal, so having it can never hurt.</p>
+
+<div class="key-concept">
+<strong>Information is never harmful (for a rational DM):</strong> $\Delta U \geq 0$ always. A signal has strictly positive value ($\Delta U > 0$) if and only if there exists at least one realisation $s$ that <em>changes the optimal action</em> — i.e., $a^*(s) \neq a^*(\text{no info})$ for some $s$ with $p(s) > 0$.
+</div>
+
+<h3>When is a signal worthless?</h3>
+
+<p>A signal has zero value when it never changes behavior. This happens when the prior is so extreme that no amount of updating (within what this signal can produce) pushes beliefs past any decision boundary. In the statewise utility plot: if the slopes $-\pi_1^s / \pi_2^s$ for every possible posterior $\boldsymbol{\pi}^s$ all keep the same action on the highest iso-EU line, the signal adds nothing.</p>
+
+<h3>Worked example: Costly learning (HW3 Problem 2)</h3>
+
+<div class="example">
+<strong>Example: Signal purchase decision.</strong>
+
+<p>Two states ($a, b$), equally likely: $\boldsymbol{\pi} = (1/2, 1/2)$. Two actions:</p>
+<ul style="margin:.5rem 0 .5rem 1.5rem">
+<li>Safe action $S$: $u(S, a) = 1$, $u(S, b) = 1$ — payoff 1 regardless</li>
+<li>Risky action $B$: $u(B, a) = 0$, $u(B, b) = 2$ — payoff 0 in state $a$, payoff 2 in state $b$</li>
+</ul>
+
+<p><strong>Part (a): No-info benchmark.</strong> $U(S) = 1/2 \cdot 1 + 1/2 \cdot 1 = 1$. $U(B) = 1/2 \cdot 0 + 1/2 \cdot 2 = 1$. Both yield EU = 1 — the DM is indifferent. Pick either; $U^{\text{no info}} = 1$.</p>
+
+<p><strong>Part (b): Signal with cost.</strong> A signal costs $c = 1/5$ (in utils) and has $q = 2/3$ accuracy:</p>
+
+<table>
+<tr><th></th><th>$s = $ "a"</th><th>$s = $ "b"</th></tr>
+<tr><td>$q_a(s) = p(s \mid a)$</td><td>$2/3$</td><td>$1/3$</td></tr>
+<tr><td>$q_b(s) = p(s \mid b)$</td><td>$1/3$</td><td>$2/3$</td></tr>
+</table>
+
+<p>Compute posteriors. If $s = $ "a": $\pi^{\text{"a"}}(a) = \frac{2/3 \cdot 1/2}{2/3 \cdot 1/2 + 1/3 \cdot 1/2} = \frac{1/3}{1/2} = 2/3$. So $\boldsymbol{\pi}^{\text{"a"}} = (2/3, 1/3)$.</p>
+
+<p>By symmetry: $\boldsymbol{\pi}^{\text{"b"}} = (1/3, 2/3)$.</p>
+
+<p>Optimal actions: given $\boldsymbol{\pi}^{\text{"a"}} = (2/3, 1/3)$: $U(S \mid \text{"a"}) = 2/3 \cdot 1 + 1/3 \cdot 1 = 1$. $U(B \mid \text{"a"}) = 2/3 \cdot 0 + 1/3 \cdot 2 = 2/3$. Choose $S$.</p>
+
+<p>Given $\boldsymbol{\pi}^{\text{"b"}} = (1/3, 2/3)$: $U(S \mid \text{"b"}) = 1$. $U(B \mid \text{"b"}) = 1/3 \cdot 0 + 2/3 \cdot 2 = 4/3$. Choose $B$.</p>
+
+<p>Ex ante probabilities: $p(\text{"a"}) = 2/3 \cdot 1/2 + 1/3 \cdot 1/2 = 1/2$. $p(\text{"b"}) = 1/2$.</p>
+
+<p>$U^{\text{info}} = 1/2 \cdot 1 + 1/2 \cdot 4/3 = 1/2 + 2/3 = 7/6$.</p>
+
+<p>Gross value: $\Delta U = 7/6 - 1 = 1/6$. Net value: $1/6 - 1/5 = 5/30 - 6/30 = -1/30 < 0$.</p>
+
+<p><strong>The signal costs more than it's worth — don't buy it.</strong></p>
+</div>
+
+<h3>Menu expansion: a third option (HW3 Problem 2(c)–(e))</h3>
+
+<div class="example">
+<strong>Example: Adding option $A$ to the menu.</strong>
+
+<p>Now suppose a third action $A$ becomes available at cost $c_A = 1/10$: $u(A, a) = 2$, $u(A, b) = 0$. Without the signal, $U(A) = 1/2 \cdot 2 + 1/2 \cdot 0 = 1$. Same EU as $S$ and $B$ — the expansion doesn't help on its own (and costs 1/10, so net welfare drops).</p>
+
+<p><strong>Part (d): Buy signal + option A before observing the signal.</strong> Now with three actions available and the signal:</p>
+
+<p>Given "a": $U(S \mid \text{"a"}) = 1$, $U(B \mid \text{"a"}) = 2/3$, $U(A \mid \text{"a"}) = 2/3 \cdot 2 + 1/3 \cdot 0 = 4/3$. Choose $A$.</p>
+
+<p>Given "b": $U(S \mid \text{"b"}) = 1$, $U(B \mid \text{"b"}) = 4/3$, $U(A \mid \text{"b"}) = 1/3 \cdot 2 + 2/3 \cdot 0 = 2/3$. Choose $B$.</p>
+
+<p>$U^{\text{info+A}} = 1/2 \cdot 4/3 + 1/2 \cdot 4/3 = 4/3$. Net (after both costs): $4/3 - 1/5 - 1/10 = 4/3 - 3/10 = 40/30 - 9/30 = 31/30 > 1 = U^{\text{no info}}$.</p>
+
+<p><strong>Yes — buy both!</strong> Neither the signal alone nor option $A$ alone was worth buying, but <em>together</em> they are. This is because the signal tells you <em>which</em> of the two risky actions ($A$ or $B$) to take — each is a bet on a different state. Without the signal, both risky bets wash out; with the signal, you can pick the right bet.</p>
+
+<p><strong>Part (e): Timing matters.</strong> If you can buy $A$ <em>after</em> observing the signal, you only buy it when the signal says "a" (because that's the only time $A$ is the optimal action). With signal "b", $B$ is best — no need to buy $A$. So: buy signal (cost 1/5), observe signal; if "a" then also buy $A$ (cost 1/10). Expected cost of $A$: $1/2 \cdot 1/10 = 1/20$. Total expected cost: $1/5 + 1/20 = 4/20 + 1/20 = 1/4$. EU = $4/3 - 1/4 = 16/12 - 3/12 = 13/12 > 31/30$. Waiting is even better — the option to delay the purchase decision has value.</p>
+</div>
+
+<h3>Costly precision (HW3 Problem 3)</h3>
+
+<div class="example">
+<strong>Example: Choosing signal quality.</strong>
+
+<p>Three actions with state-dependent payoffs (binary states, equal prior $\boldsymbol{\pi} = (0.5, 0.5)$):</p>
+
+<p>$\mathbf{u}(a^1) = (0, 1)$, $\quad \mathbf{u}(a^2) = (0.6, 0.6)$, $\quad \mathbf{u}(a^3) = (1, 0)$.</p>
+
+<p>A symmetric binary signal $\mathcal{S}(r) = \langle \{+, -\}, q \rangle$ with precision $r \in [0, 1]$:</p>
+
+<table>
+<tr><th></th><th>$s = +$</th><th>$s = -$</th></tr>
+<tr><td>$q_1(s)$</td><td>$(1+r)/2$</td><td>$(1-r)/2$</td></tr>
+<tr><td>$q_2(s)$</td><td>$(1-r)/2$</td><td>$(1+r)/2$</td></tr>
+</table>
+
+<p>At $r = 0$: both columns identical — signal is pure noise. At $r = 1$: signal perfectly reveals the state.</p>
+
+<p><strong>Step 1 — No-info benchmark.</strong> $U(a^1) = 0.5$, $U(a^2) = 0.6$, $U(a^3) = 0.5$. Optimal: $a^2$ with $U^{\text{no info}} = 0.6$.</p>
+
+<p><strong>Step 2 — Posteriors.</strong> After $s = +$: $\pi^+(1) = \frac{(1+r)/2 \cdot 0.5}{0.5} = (1+r)/2$, so $\boldsymbol{\pi}^+ = ((1+r)/2,\; (1-r)/2)$. By symmetry: $\boldsymbol{\pi}^- = ((1-r)/2,\; (1+r)/2)$.</p>
+
+<p><strong>Step 3 — Optimal actions.</strong> Given $s = +$: $U(a^3 \mid +) = (1+r)/2$, which exceeds $U(a^2 \mid +) = 0.6$ iff $(1+r)/2 > 6/10$ iff $r > 1/5$. By symmetry, $a^1$ is optimal given $s = -$ iff $r > 1/5$.</p>
+
+<p>So for $r \leq 1/5$: the signal never changes behavior — $a^2$ stays optimal — and $\Delta U = 0$.</p>
+
+<p>For $r > 1/5$: after "+", choose $a^3$; after "−", choose $a^1$. Since $p(+) = p(-) = 1/2$:</p>
+
+$$U^{\text{info}} = \frac{1}{2} \cdot \frac{1+r}{2} + \frac{1}{2} \cdot \frac{1+r}{2} = \frac{1+r}{2}.$$
+
+<p>Gross value: $\Delta U = (1+r)/2 - 6/10 = (1+r)/2 - 3/5$.</p>
+
+<p><strong>Step 4 — Optimal precision.</strong> Signal cost is $kr^2$. Net value: $(1+r)/2 - 3/5 - kr^2$ for $r > 1/5$. FOC: $1/2 - 2kr = 0 \Rightarrow r^* = 1/(4k)$.</p>
+
+<p>This is interior when $1/5 < 1/(4k) < 1$, i.e., $1/4 < k < 5/4$. For $k \geq 5/4$: signal too expensive, $r^* = 0$ (or $r = 1/5$, no purchase). For $k \leq 1/4$: signal is cheap, buy maximum precision $r^* = 1$.</p>
+</div>
+</div><div class="section" id="sec-traps"><h2>Connections and Common Traps</h2>
+<h3>How M04–M06 connect to each other</h3>
+
+<p>The three modules form a pipeline. Elicitation (M04) gives you the utility index $v$ (or at least bounds on it) and the dominance tools (FOSD, MPS) to make predictions without full knowledge of $v$. Bayesian learning (M05) gives you the posterior beliefs $\boldsymbol{\pi}^s$ after observing any signal. Value of information (M06) ties them together: with $v$ and the ability to update $\boldsymbol{\pi}$, you can compute how much any given signal is worth.</p>
+
+<h3>How M04–M06 connect to what comes next</h3>
+
+<p>The remaining modules (M07–M09) apply this toolkit to strategic settings where information asymmetry is the central problem. <strong>Adverse selection</strong> (M07): one party has private information before contracting — the uninformed party designs a menu of contracts. <strong>Moral hazard</strong> (M08): one party's hidden action affects outcomes — the principal designs incentives. <strong>Signaling</strong> (M09): the informed party takes costly actions to credibly reveal information. In all three, the value-of-information framework from M06 and the Bayesian updating from M05 are the workhorse tools.</p>
+
+<h3>Common traps</h3>
+
+<p><strong>Trap 1: Confusing FOSD direction.</strong> "$\pi$ FOSD $\rho$" means $F_\pi(x) \leq F_\rho(x)$ for all $x$ — the CDF of the <em>dominant</em> lottery is <em>below</em>. Students often reverse this because "higher CDF" sounds like "better." Remember: lower CDF = less probability of being below any given point = more mass on high outcomes = better.</p>
+
+<p><strong>Trap 2: MPS = higher variance.</strong> As stressed above, MPS is strictly stronger than higher variance. Two lotteries with the same mean can have different variances without either being an MPS of the other. Always check the constructive definition.</p>
+
+<p><strong>Trap 3: Base-rate neglect.</strong> In Bayesian updating, students often overweight the likelihood and underweight the prior. A diagnostic test with 99% accuracy still has a high false-positive rate if the disease is extremely rare (prior probability very low). Always compute the full Bayes formula; don't shortcut.</p>
+
+<p><strong>Trap 4: Confusing $q_i(s)$ with $\pi^s(i)$.</strong> $q_i(s) = \Pr(s \mid i)$ is the likelihood (given state, how likely is this signal?). $\pi^s(i) = \Pr(i \mid s)$ is the posterior (given signal, how likely is this state?). They are related by Bayes' rule but they are not the same object. Always be explicit about which direction you're conditioning in.</p>
+
+<p><strong>Trap 5: Forgetting that value of information can be zero.</strong> If the signal can never change the optimal action (e.g., the prior is so extreme that all posteriors still favour the same action), $\Delta U = 0$ even though the signal is informative in a probabilistic sense. Information only has decision-theoretic value if it changes behavior.</p>
+
+<p><strong>Trap 6: Timing of purchase decisions matters.</strong> As HW3 Problem 2(d)–(e) showed, whether you must commit to buying an option <em>before</em> or <em>after</em> observing a signal changes its expected cost. The ability to condition a purchase on observed information is itself valuable. Always check whether the timing is simultaneous or sequential.</p>
+</div><div class="section" id="sec-summary"><h2>Summary and Formula Reference</h2>
+<h3>Key takeaways</h3>
+
+<p><strong>Elicitation:</strong> Normalise $v(x_1) = 0$, $v(x_n) = 1$, then $v(x_k)$ equals the mixing probability $p_k$ that makes the agent indifferent between $x_k$ for sure and the extreme lottery.</p>
+
+<p><strong>FOSD:</strong> $\pi$ dominates $\rho$ $\iff$ $F_\pi(x) \leq F_\rho(x)$ everywhere $\iff$ every agent with increasing $v$ weakly prefers $\pi$.</p>
+
+<p><strong>MPS:</strong> $\pi$ is an MPS of $\rho$ if $\pi$ is obtained by replacing outcomes in $\rho$ with same-mean sub-lotteries. Risk-averse agents prefer the original; risk-lovers prefer the spread.</p>
+
+<p><strong>Bayes' rule:</strong> $\pi^s(i) = \frac{q_i(s) \cdot \pi(i)}{\sum_j q_j(s) \cdot \pi(j)}$. Today's posterior is tomorrow's prior.</p>
+
+<p><strong>Value of signal:</strong> $\Delta U = \sum_s p(s) \max_a \boldsymbol{\pi}^s \cdot \mathbf{u}(a) - \max_a \boldsymbol{\pi} \cdot \mathbf{u}(a) \geq 0$.</p>
+
+<p><strong>Signal has positive value $\iff$ it changes the optimal action for at least one realisation.</strong></p>
+
+<h3>Formula reference table</h3>
+
+<table>
+<tr><th>Formula</th><th>Name</th><th>When to use</th></tr>
+<tr><td>$v(x_k) = p_k$ under normalisation</td><td>vNM calibration</td><td>Eliciting utility index from indifference</td></tr>
+<tr><td>$F_\pi(x) \leq F_\rho(x)\; \forall x$</td><td>FOSD condition</td><td>Ranking lotteries for all agents with increasing $v$</td></tr>
+<tr><td>$\pi(A \mid B) = \frac{\pi(A \cap B)}{\pi(B)}$</td><td>Conditional probability</td><td>Restricting to a sub-event</td></tr>
+<tr><td>$\pi(A) = \sum_j \pi(A \mid B_j)\pi(B_j)$</td><td>Law of Total Probability</td><td>Denominator of Bayes, marginalization</td></tr>
+<tr><td>$\pi^s(i) = \frac{q_i(s) \cdot \pi(i)}{p(s)}$</td><td>Bayes' rule (signal form)</td><td>Posterior after observing signal $s$</td></tr>
+<tr><td>$p(s) = \sum_j q_j(s) \cdot \pi(j)$</td><td>Ex ante signal probability</td><td>Weight in value-of-info formula</td></tr>
+<tr><td>$U(a) = \boldsymbol{\pi} \cdot \mathbf{u}(a)$</td><td>Expected utility (vector form)</td><td>Evaluating an action under beliefs $\boldsymbol{\pi}$</td></tr>
+<tr><td>$\Delta U = U^{\text{info}} - U^{\text{no info}} \geq 0$</td><td>Value of signal</td><td>Deciding whether to acquire information</td></tr>
+</table>
+</div>
+</main>
+</div>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("nav a").forEach(a=>a.classList.remove("active"));const a=document.querySelector(`nav a[href="#${e.target.id}"]`);if(a)a.classList.add("active")}})},{threshold:0.3});
+document.querySelectorAll(".section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

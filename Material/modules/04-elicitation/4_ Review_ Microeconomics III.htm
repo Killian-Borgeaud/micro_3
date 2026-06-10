@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-GB"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><style type="text/css">:root{--toastify-color-light: #fff;--toastify-color-dark: #121212;--toastify-color-info: #3498db;--toastify-color-success: #07bc0c;--toastify-color-warning: #f1c40f;--toastify-color-error: hsl(6, 78%, 57%);--toastify-color-transparent: rgba(255, 255, 255, .7);--toastify-icon-color-info: var(--toastify-color-info);--toastify-icon-color-success: var(--toastify-color-success);--toastify-icon-color-warning: var(--toastify-color-warning);--toastify-icon-color-error: var(--toastify-color-error);--toastify-container-width: fit-content;--toastify-toast-width: 320px;--toastify-toast-offset: 16px;--toastify-toast-top: max(var(--toastify-toast-offset), env(safe-area-inset-top));--toastify-toast-right: max(var(--toastify-toast-offset), env(safe-area-inset-right));--toastify-toast-left: max(var(--toastify-toast-offset), env(safe-area-inset-left));--toastify-toast-bottom: max(var(--toastify-toast-offset), env(safe-area-inset-bottom));--toastify-toast-background: #fff;--toastify-toast-padding: 14px;--toastify-toast-min-height: 64px;--toastify-toast-max-height: 800px;--toastify-toast-bd-radius: 6px;--toastify-toast-shadow: 0px 4px 12px rgba(0, 0, 0, .1);--toastify-font-family: sans-serif;--toastify-z-index: 9999;--toastify-text-color-light: #757575;--toastify-text-color-dark: #fff;--toastify-text-color-info: #fff;--toastify-text-color-success: #fff;--toastify-text-color-warning: #fff;--toastify-text-color-error: #fff;--toastify-spinner-color: #616161;--toastify-spinner-color-empty-area: #e0e0e0;--toastify-color-progress-light: linear-gradient(to right, #4cd964, #5ac8fa, #007aff, #34aadc, #5856d6, #ff2d55);--toastify-color-progress-dark: #bb86fc;--toastify-color-progress-info: var(--toastify-color-info);--toastify-color-progress-success: var(--toastify-color-success);--toastify-color-progress-warning: var(--toastify-color-warning);--toastify-color-progress-error: var(--toastify-color-error);--toastify-color-progress-bgo: .2}.Toastify__toast-container{z-index:var(--toastify-z-index);-webkit-transform:translate3d(0,0,var(--toastify-z-index));position:fixed;width:var(--toastify-container-width);box-sizing:border-box;color:#fff;display:flex;flex-direction:column}.Toastify__toast-container--top-left{top:var(--toastify-toast-top);left:var(--toastify-toast-left)}.Toastify__toast-container--top-center{top:var(--toastify-toast-top);left:50%;transform:translate(-50%);align-items:center}.Toastify__toast-container--top-right{top:var(--toastify-toast-top);right:var(--toastify-toast-right);align-items:end}.Toastify__toast-container--bottom-left{bottom:var(--toastify-toast-bottom);left:var(--toastify-toast-left)}.Toastify__toast-container--bottom-center{bottom:var(--toastify-toast-bottom);left:50%;transform:translate(-50%);align-items:center}.Toastify__toast-container--bottom-right{bottom:var(--toastify-toast-bottom);right:var(--toastify-toast-right);align-items:end}.Toastify__toast{--y: 0;position:relative;touch-action:none;width:var(--toastify-toast-width);min-height:var(--toastify-toast-min-height);box-sizing:border-box;margin-bottom:1rem;padding:var(--toastify-toast-padding);border-radius:var(--toastify-toast-bd-radius);box-shadow:var(--toastify-toast-shadow);max-height:var(--toastify-toast-max-height);font-family:var(--toastify-font-family);z-index:0;display:flex;flex:1 auto;align-items:center;word-break:break-word}@media only screen and (max-width: 480px){.Toastify__toast-container{width:100vw;left:env(safe-area-inset-left);margin:0}.Toastify__toast-container--top-left,.Toastify__toast-container--top-center,.Toastify__toast-container--top-right{top:env(safe-area-inset-top);transform:translate(0)}.Toastify__toast-container--bottom-left,.Toastify__toast-container--bottom-center,.Toastify__toast-container--bottom-right{bottom:env(safe-area-inset-bottom);transform:translate(0)}.Toastify__toast-container--rtl{right:env(safe-area-inset-right);left:initial}.Toastify__toast{--toastify-toast-width: 100%;margin-bottom:0;border-radius:0}}.Toastify__toast-container[data-stacked=true]{width:var(--toastify-toast-width)}.Toastify__toast--stacked{position:absolute;width:100%;transform:translate3d(0,var(--y),0) scale(var(--s));transition:transform .3s}.Toastify__toast--stacked[data-collapsed] .Toastify__toast-body,.Toastify__toast--stacked[data-collapsed] .Toastify__close-button{transition:opacity .1s}.Toastify__toast--stacked[data-collapsed=false]{overflow:visible}.Toastify__toast--stacked[data-collapsed=true]:not(:last-child)>*{opacity:0}.Toastify__toast--stacked:after{content:"";position:absolute;left:0;right:0;height:calc(var(--g) * 1px);bottom:100%}.Toastify__toast--stacked[data-pos=top]{top:0}.Toastify__toast--stacked[data-pos=bot]{bottom:0}.Toastify__toast--stacked[data-pos=bot].Toastify__toast--stacked:before{transform-origin:top}.Toastify__toast--stacked[data-pos=top].Toastify__toast--stacked:before{transform-origin:bottom}.Toastify__toast--stacked:before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;transform:scaleY(3);z-index:-1}.Toastify__toast--rtl{direction:rtl}.Toastify__toast--close-on-click{cursor:pointer}.Toastify__toast-icon{margin-inline-end:10px;width:22px;flex-shrink:0;display:flex}.Toastify--animate{animation-fill-mode:both;animation-duration:.5s}.Toastify--animate-icon{animation-fill-mode:both;animation-duration:.3s}.Toastify__toast-theme--dark{background:var(--toastify-color-dark);color:var(--toastify-text-color-dark)}.Toastify__toast-theme--light,.Toastify__toast-theme--colored.Toastify__toast--default{background:var(--toastify-color-light);color:var(--toastify-text-color-light)}.Toastify__toast-theme--colored.Toastify__toast--info{color:var(--toastify-text-color-info);background:var(--toastify-color-info)}.Toastify__toast-theme--colored.Toastify__toast--success{color:var(--toastify-text-color-success);background:var(--toastify-color-success)}.Toastify__toast-theme--colored.Toastify__toast--warning{color:var(--toastify-text-color-warning);background:var(--toastify-color-warning)}.Toastify__toast-theme--colored.Toastify__toast--error{color:var(--toastify-text-color-error);background:var(--toastify-color-error)}.Toastify__progress-bar-theme--light{background:var(--toastify-color-progress-light)}.Toastify__progress-bar-theme--dark{background:var(--toastify-color-progress-dark)}.Toastify__progress-bar--info{background:var(--toastify-color-progress-info)}.Toastify__progress-bar--success{background:var(--toastify-color-progress-success)}.Toastify__progress-bar--warning{background:var(--toastify-color-progress-warning)}.Toastify__progress-bar--error{background:var(--toastify-color-progress-error)}.Toastify__progress-bar-theme--colored.Toastify__progress-bar--info,.Toastify__progress-bar-theme--colored.Toastify__progress-bar--success,.Toastify__progress-bar-theme--colored.Toastify__progress-bar--warning,.Toastify__progress-bar-theme--colored.Toastify__progress-bar--error{background:var(--toastify-color-transparent)}.Toastify__close-button{color:#fff;position:absolute;top:6px;right:6px;background:transparent;outline:none;border:none;padding:0;cursor:pointer;opacity:.7;transition:.3s ease;z-index:1}.Toastify__toast--rtl .Toastify__close-button{left:6px;right:unset}.Toastify__close-button--light{color:#000;opacity:.3}.Toastify__close-button>svg{fill:currentColor;height:16px;width:14px}.Toastify__close-button:hover,.Toastify__close-button:focus{opacity:1}@keyframes Toastify__trackProgress{0%{transform:scaleX(1)}to{transform:scaleX(0)}}.Toastify__progress-bar{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:1;opacity:.7;transform-origin:left}.Toastify__progress-bar--animated{animation:Toastify__trackProgress linear 1 forwards}.Toastify__progress-bar--controlled{transition:transform .2s}.Toastify__progress-bar--rtl{right:0;left:initial;transform-origin:right;border-bottom-left-radius:initial}.Toastify__progress-bar--wrp{position:absolute;overflow:hidden;bottom:0;left:0;width:100%;height:5px;border-bottom-left-radius:var(--toastify-toast-bd-radius);border-bottom-right-radius:var(--toastify-toast-bd-radius)}.Toastify__progress-bar--wrp[data-hidden=true]{opacity:0}.Toastify__progress-bar--bg{opacity:var(--toastify-color-progress-bgo);width:100%;height:100%}.Toastify__spinner{width:20px;height:20px;box-sizing:border-box;border:2px solid;border-radius:100%;border-color:var(--toastify-spinner-color-empty-area);border-right-color:var(--toastify-spinner-color);animation:Toastify__spin .65s linear infinite}@keyframes Toastify__bounceInRight{0%,60%,75%,90%,to{animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;transform:translate3d(3000px,0,0)}60%{opacity:1;transform:translate3d(-25px,0,0)}75%{transform:translate3d(10px,0,0)}90%{transform:translate3d(-5px,0,0)}to{transform:none}}@keyframes Toastify__bounceOutRight{20%{opacity:1;transform:translate3d(-20px,var(--y),0)}to{opacity:0;transform:translate3d(2000px,var(--y),0)}}@keyframes Toastify__bounceInLeft{0%,60%,75%,90%,to{animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;transform:translate3d(-3000px,0,0)}60%{opacity:1;transform:translate3d(25px,0,0)}75%{transform:translate3d(-10px,0,0)}90%{transform:translate3d(5px,0,0)}to{transform:none}}@keyframes Toastify__bounceOutLeft{20%{opacity:1;transform:translate3d(20px,var(--y),0)}to{opacity:0;transform:translate3d(-2000px,var(--y),0)}}@keyframes Toastify__bounceInUp{0%,60%,75%,90%,to{animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;transform:translate3d(0,3000px,0)}60%{opacity:1;transform:translate3d(0,-20px,0)}75%{transform:translate3d(0,10px,0)}90%{transform:translate3d(0,-5px,0)}to{transform:translateZ(0)}}@keyframes Toastify__bounceOutUp{20%{transform:translate3d(0,calc(var(--y) - 10px),0)}40%,45%{opacity:1;transform:translate3d(0,calc(var(--y) + 20px),0)}to{opacity:0;transform:translate3d(0,-2000px,0)}}@keyframes Toastify__bounceInDown{0%,60%,75%,90%,to{animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;transform:translate3d(0,-3000px,0)}60%{opacity:1;transform:translate3d(0,25px,0)}75%{transform:translate3d(0,-10px,0)}90%{transform:translate3d(0,5px,0)}to{transform:none}}@keyframes Toastify__bounceOutDown{20%{transform:translate3d(0,calc(var(--y) - 10px),0)}40%,45%{opacity:1;transform:translate3d(0,calc(var(--y) + 20px),0)}to{opacity:0;transform:translate3d(0,2000px,0)}}.Toastify__bounce-enter--top-left,.Toastify__bounce-enter--bottom-left{animation-name:Toastify__bounceInLeft}.Toastify__bounce-enter--top-right,.Toastify__bounce-enter--bottom-right{animation-name:Toastify__bounceInRight}.Toastify__bounce-enter--top-center{animation-name:Toastify__bounceInDown}.Toastify__bounce-enter--bottom-center{animation-name:Toastify__bounceInUp}.Toastify__bounce-exit--top-left,.Toastify__bounce-exit--bottom-left{animation-name:Toastify__bounceOutLeft}.Toastify__bounce-exit--top-right,.Toastify__bounce-exit--bottom-right{animation-name:Toastify__bounceOutRight}.Toastify__bounce-exit--top-center{animation-name:Toastify__bounceOutUp}.Toastify__bounce-exit--bottom-center{animation-name:Toastify__bounceOutDown}@keyframes Toastify__zoomIn{0%{opacity:0;transform:scale3d(.3,.3,.3)}50%{opacity:1}}@keyframes Toastify__zoomOut{0%{opacity:1}50%{opacity:0;transform:translate3d(0,var(--y),0) scale3d(.3,.3,.3)}to{opacity:0}}.Toastify__zoom-enter{animation-name:Toastify__zoomIn}.Toastify__zoom-exit{animation-name:Toastify__zoomOut}@keyframes Toastify__flipIn{0%{transform:perspective(400px) rotateX(90deg);animation-timing-function:ease-in;opacity:0}40%{transform:perspective(400px) rotateX(-20deg);animation-timing-function:ease-in}60%{transform:perspective(400px) rotateX(10deg);opacity:1}80%{transform:perspective(400px) rotateX(-5deg)}to{transform:perspective(400px)}}@keyframes Toastify__flipOut{0%{transform:translate3d(0,var(--y),0) perspective(400px)}30%{transform:translate3d(0,var(--y),0) perspective(400px) rotateX(-20deg);opacity:1}to{transform:translate3d(0,var(--y),0) perspective(400px) rotateX(90deg);opacity:0}}.Toastify__flip-enter{animation-name:Toastify__flipIn}.Toastify__flip-exit{animation-name:Toastify__flipOut}@keyframes Toastify__slideInRight{0%{transform:translate3d(110%,0,0);visibility:visible}to{transform:translate3d(0,var(--y),0)}}@keyframes Toastify__slideInLeft{0%{transform:translate3d(-110%,0,0);visibility:visible}to{transform:translate3d(0,var(--y),0)}}@keyframes Toastify__slideInUp{0%{transform:translate3d(0,110%,0);visibility:visible}to{transform:translate3d(0,var(--y),0)}}@keyframes Toastify__slideInDown{0%{transform:translate3d(0,-110%,0);visibility:visible}to{transform:translate3d(0,var(--y),0)}}@keyframes Toastify__slideOutRight{0%{transform:translate3d(0,var(--y),0)}to{visibility:hidden;transform:translate3d(110%,var(--y),0)}}@keyframes Toastify__slideOutLeft{0%{transform:translate3d(0,var(--y),0)}to{visibility:hidden;transform:translate3d(-110%,var(--y),0)}}@keyframes Toastify__slideOutDown{0%{transform:translate3d(0,var(--y),0)}to{visibility:hidden;transform:translate3d(0,500px,0)}}@keyframes Toastify__slideOutUp{0%{transform:translate3d(0,var(--y),0)}to{visibility:hidden;transform:translate3d(0,-500px,0)}}.Toastify__slide-enter--top-left,.Toastify__slide-enter--bottom-left{animation-name:Toastify__slideInLeft}.Toastify__slide-enter--top-right,.Toastify__slide-enter--bottom-right{animation-name:Toastify__slideInRight}.Toastify__slide-enter--top-center{animation-name:Toastify__slideInDown}.Toastify__slide-enter--bottom-center{animation-name:Toastify__slideInUp}.Toastify__slide-exit--top-left,.Toastify__slide-exit--bottom-left{animation-name:Toastify__slideOutLeft;animation-timing-function:ease-in;animation-duration:.3s}.Toastify__slide-exit--top-right,.Toastify__slide-exit--bottom-right{animation-name:Toastify__slideOutRight;animation-timing-function:ease-in;animation-duration:.3s}.Toastify__slide-exit--top-center{animation-name:Toastify__slideOutUp;animation-timing-function:ease-in;animation-duration:.3s}.Toastify__slide-exit--bottom-center{animation-name:Toastify__slideOutDown;animation-timing-function:ease-in;animation-duration:.3s}@keyframes Toastify__spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="apple-itunes-app" content="app-id=480883488"><link rel="manifest" href="https://learning.unisg.ch/web-app-manifest/manifest.json">
+  <meta name="sentry-trace" content="9dc4d906262043319abd2d459ad671ee-89ce90c0bdf841ff-0">
+  <title>4: Review: Microeconomics III</title>
+
+  <link rel="preload" href="https://du11hjcvx0uqb.cloudfront.net/dist/fonts/lato/extended/Lato-Regular-bd03a2cc27.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="https://du11hjcvx0uqb.cloudfront.net/dist/fonts/lato/extended/Lato-Bold-cccb897485.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="https://du11hjcvx0uqb.cloudfront.net/dist/fonts/lato/extended/Lato-Italic-4eb103b4d1.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/fonts-eb4a10fb18.css" media="screen">
+  <link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/variables-9dec371ad57e3dd0396f0b2eddb63479.css" media="all">
+  <link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/common-a3f1d9bfbb.css" media="all">
+  <link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/quizzes-0d394857b2.css" media="screen"><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/learning_outcomes-9835bfce9b.css" media="screen"><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/new_user_tutorials-6b15f87caf.css" media="screen">
+  <link rel="apple-touch-icon" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884861/HSG_Logo_DE_RGB.png">
+  <link rel="icon" type="image/x-icon" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884860/HSG_Logo_DE_RGB.png">
+  <link rel="preload" href="https://du11hjcvx0uqb.cloudfront.net/dist/javascripts/translations/en-GB-3856077f0e.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/app.css" media="all">
+  
+  <script>if (navigator.userAgent.match(/(MSIE|Trident\/)/)) location.replace('/ie-is-not-supported.html')</script>
+  <script>
+    INST = {"environment":"production","allowMediaComments":true,"kalturaSettings":{"domain":"eu.nv.instructuremedia.com","resource_domain":"eu.nv.instructuremedia.com","rtmp_domain":"dub.rtmp.instructuremedia.com","partner_id":"5","subpartner_id":"0","player_ui_conf":"0","kcw_ui_conf":"0","upload_ui_conf":"0","max_file_size_bytes":534773760,"do_analytics":false,"hide_rte_button":false,"js_uploader":true},"disableGooglePreviews":true,"logPageViews":true,"editorButtons":[{"name":"Commons Favourites","id":1,"favorite":false,"url":"https://commons-fra-prod.instructure.com/api/lti/favorite-resources","icon_url":"https://commons-fra-prod.instructure.com/img/icon_commons.png","canvas_icon_class":null,"width":800,"height":400,"use_tray":true,"on_by_default":false,"description":"\u003cp\u003eFind and share course content\u003c/p\u003e\n"},{"name":"Office365","id":4,"favorite":false,"url":"https://office365-dub-prod.instructure.com/lti/rce-content-item","icon_url":"https://office365-dub-prod.instructure.com/images/office365_icon.png","canvas_icon_class":null,"width":900,"height":600,"use_tray":false,"on_by_default":false,"description":"\u003cp\u003eAllows you to pull in documents from Office 365 to Canvas\u003c/p\u003e\n"},{"name":"Padlet 1.3","id":31254,"favorite":false,"url":"https://padlet.com/api/hooks/lti/launch","icon_url":"https://learning.unisg.ch/lti/tool_default_icon?name=Padlet+Tool","canvas_icon_class":null,"width":744,"height":800,"use_tray":false,"on_by_default":false,"description":"\u003cp\u003ePadlet LTI 1.3 Tool\u003c/p\u003e\n"},{"name":"FeedbackFruits","id":35540,"favorite":false,"url":"https://api.feedbackfruits.com/v1/lti/launch","icon_url":"https://api.feedbackfruits.com/assets/feedbackfruits-7c69ba9d.png","canvas_icon_class":{"enabled":true,"placement":"editor_button","message_type":"LtiDeepLinkingRequest","target_link_uri":"https://api.feedbackfruits.com/v1/lti/launch?type=page"},"width":800,"height":600,"use_tray":null,"on_by_default":false,"description":"\u003cp\u003eTools to support teachers teaching\u003c/p\u003e\n"}]};
+    ENV = {"ASSET_HOST":"https://du11hjcvx0uqb.cloudfront.net","active_brand_config_json_url":"https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/a50256bf2fb02d981838db0372736b51/variables-9dec371ad57e3dd0396f0b2eddb63479.json","active_brand_config":{"md5":"a50256bf2fb02d981838db0372736b51","variables":{"ic-brand-primary":"#00802F","ic-brand-font-color-dark":"#000000","ic-link-color":"#00802F","ic-brand-button--secondary-bgd":"#ACCC3D","ic-brand-global-nav-bgd":"#ffffff","ic-brand-global-nav-ic-icon-svg-fill":"#666666","ic-brand-global-nav-menu-item__text-color":"#666666","ic-brand-global-nav-logo-bgd":"#ffffff","ic-brand-header-image":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/889619/HSG_Logo_DE_RGB.png","ic-brand-mobile-global-nav-logo":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884865/HSG_Logo_DE_RGB.png","ic-brand-favicon":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884860/HSG_Logo_DE_RGB.png","ic-brand-apple-touch-icon":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884861/HSG_Logo_DE_RGB.png","ic-brand-msapplication-tile-color":"#ffffff","ic-brand-msapplication-tile-square":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884862/HSG_Logo_DE_RGB.png","ic-brand-msapplication-tile-wide":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884866/HSG_Logo_DE_RGB.png","ic-brand-right-sidebar-logo":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884863/HSG_Logo_DE_RGB.png","ic-brand-Login-body-bgd-color":"#00802F","ic-brand-Login-body-bgd-image":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/16/Fahnen%2008gross.jpg","ic-brand-Login-body-bgd-shadow-color":"#666666","ic-brand-Login-logo":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/884864/HSG_Logo_DE_RGB.png","ic-brand-Login-Content-bgd-color":"#ffffff","ic-brand-Login-Content-inner-border":"#ffffff","ic-brand-Login-Content-label-text-color":"#666666","ic-brand-Login-Content-password-text-color":"#666666","ic-brand-Login-footer-link-color":"#666666"},"share":false,"name":null,"created_at":"2025-09-16T10:38:36+02:00","js_overrides":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/3626781/CANVAS_JS_Desktop_Confing.js","css_overrides":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/1843055/app.css","mobile_js_overrides":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/3626783/CANVAS_JS_Mobile_Confing.js","mobile_css_overrides":"https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_137270000000000001/attachments/1843057/app.css","parent_md5":null},"confetti_branding_enabled":false,"url_to_what_gets_loaded_inside_the_tinymce_editor_css":["https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/a50256bf2fb02d981838db0372736b51/variables-9dec371ad57e3dd0396f0b2eddb63479.css","https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/new_styles_normal_contrast/bundles/what_gets_loaded_inside_the_tinymce_editor-a9d2316957.css","https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/no_variables/bundles/fonts-eb4a10fb18.css"],"url_for_high_contrast_tinymce_editor_css":["https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/default/variables-high_contrast-9dec371ad57e3dd0396f0b2eddb63479.css","https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/new_styles_high_contrast/bundles/what_gets_loaded_inside_the_tinymce_editor-97ab6cfd40.css","https://du11hjcvx0uqb.cloudfront.net/dist/brandable_css/no_variables/bundles/fonts-eb4a10fb18.css"],"captcha_site_key":"6LftyLgZAAAAAC10tel8XGucbApMIY8-uFB_yVcN","current_user_id":"129477","current_user_global_id":"137270000000129477","current_user_uuid":"iNkcTYKckoWeqODVtWzvbPlNpfqSKvcmjSTNr0eS","current_user_usage_metrics_id":"c75b8a1ed0e7f23f2d9d6b132a8a126a0f403d0a5b451660285ec0e9413deebb","current_user_roles":["user","student"],"current_user_is_student":true,"current_user_types":[],"current_user_disabled_inbox":false,"current_user_visited_tabs":null,"discussions_reporting":true,"files_domain":"cluster58.canvas-user-content.com","group_information":null,"DOMAIN_ROOT_ACCOUNT_ID":"137270000000000001","DOMAIN_ROOT_ACCOUNT_UUID":"J86PfptZ1EQqM4x87dXyfaiBcnvMORLOKBZJOVbV","CAREER_THEME_URL":null,"CAREER_DARK_THEME_URL":null,"k12":false,"help_link_name":"Help","help_link_icon":"help","ADA_CHATBOT_ENABLED":false,"use_high_contrast":false,"auto_show_cc":false,"disable_celebrations":false,"disable_keyboard_shortcuts":false,"LTI_LAUNCH_FRAME_ALLOWANCES":["geolocation *","microphone *","camera *","midi *","encrypted-media *","autoplay *","clipboard-write *","display-capture *","fullscreen *"],"DEEP_LINKING_POST_MESSAGE_ORIGIN":"https://learning.unisg.ch","comment_library_suggestions_enabled":false,"SETTINGS":{"open_registration":false,"collapse_global_nav":false,"release_notes_badge_disabled":false,"can_add_pronouns":false,"show_sections_in_course_tray":true,"enable_content_a11y_checker":true,"suppress_assignments":false},"RAILS_ENVIRONMENT":"production","use_dyslexic_font":false,"widget_dashboard_overridable":false,"IN_PACED_COURSE":false,"SENTRY_FRONTEND":{"dsn":"https://355a1d96717e4038ac25aa852fa79a8f@relay-dub.sentry.insops.net/388","org_slug":"instructure","base_url":"https://sentry.insops.net","normalized_route":"/courses/{course_id}/quizzes/{id}","errors_sample_rate":"0.005","traces_sample_rate":"0.005","url_deny_pattern":"instructure-uploads.*amazonaws.com","revision":"canvas-lms@20260520.302"},"DATA_COLLECTION_ENDPOINT":"https://canvas-frontend-data-dub-prod.inscloudgate.net/submit","DOMAIN_ROOT_ACCOUNT_SFID":"001A0000015ElfUIAS","DIRECT_SHARE_ENABLED":false,"CAN_VIEW_CONTENT_SHARES":false,"FEATURES":{"account_level_blackout_dates":false,"assignment_edit_placement_not_on_announcements":false,"a11y_checker_ga2_features":true,"block_content_editor_toolbar_reorder":false,"commons_new_quizzes":true,"courses_popout_sisid":true,"create_external_apps_side_tray_overrides":false,"dashboard_graphql_integration":false,"developer_key_user_agent_alert":true,"disallow_threaded_replies_fix_alert":true,"disallow_threaded_replies_manage":true,"discussion_ai_survey_link":false,"discussion_checkpoints":false,"discussion_permalink":true,"enhanced_course_creation_account_fetching":false,"explicit_latex_typesetting":false,"feature_flag_ui_sorting":true,"files_a11y_rewrite":true,"files_a11y_rewrite_toggle":true,"files_a11y_folder_duplicates":true,"horizon_course_setting":false,"instui_for_import_page":true,"instui_header":false,"media_links_use_attachment_id":true,"multiselect_gradebook_filters":true,"new_quizzes_media_type":true,"new_quizzes_navigation_updates":true,"permanent_page_links":true,"rce_a11y_resize":true,"rce_find_replace":true,"render_both_to_do_lists":false,"scheduled_feedback_releases":true,"speedgrader_studio_media_capture":true,"validate_call_to_action":false,"block_content_editor_ai_alt_text":true,"ux_list_concluded_courses_in_bp":true,"accessibility_automatic_scanning":false,"account_level_mastery_scales":false,"ams_root_account_integration":false,"ams_advanced_content_organization":false,"buttons_and_icons_root_account":false,"canvas_apps_sub_account_access":true,"cookie_consent_necessary":false,"course_pace_allow_bulk_pace_assign":false,"course_pace_download_document":false,"course_pace_draft_state":false,"course_pace_pacing_status_labels":false,"course_pace_pacing_with_mastery_paths":false,"course_pace_time_selection":false,"course_pace_weighted_assignments":false,"course_paces_skip_selected_days":false,"create_course_subaccount_picker":true,"disable_iframe_sandbox_file_show":false,"extended_submission_state":false,"file_verifiers_for_quiz_links":true,"grading_rubrics_pagination":false,"institutional_tags":false,"instui_nav":false,"login_registration_ui_identity":true,"lock_lti_registrations":true,"lti_apps_page_instructors":false,"lti_asset_processor":true,"lti_asset_processor_discussions":false,"lti_deactivate_registrations":false,"lti_link_to_apps_from_developer_keys":true,"lti_registrations_next":true,"lti_registrations_templates":false,"lti_registrations_usage_data":true,"lti_registrations_usage_data_dev":false,"lti_registrations_usage_data_low_usage":false,"lti_registrations_usage_tab":false,"lti_toggle_placements":true,"substitution_variable_display":false,"mobile_offline_mode":false,"modules_requirements_allow_percentage":false,"nav_menu_links":false,"non_scoring_rubrics":true,"pendo_extended":false,"product_tours":false,"rce_asr_captioning_improvements":false,"rce_lite_enabled_speedgrader_comments":true,"rce_transform_loaded_content":false,"react_discussions_post":true,"restrict_student_access":false,"rubric_criterion_range":true,"scheduled_page_publication":true,"send_usage_metrics":false,"send_usage_metrics_after_consent":false,"top_navigation_placement":false,"youtube_migration":false,"educator_dashboard":false,"widget_dashboard":true,"default_discussion_options":false,"course_navigation_and_feature_options_permissions":false,"account_survey_notifications":false,"embedded_release_notes":false,"canvas_k6_theme":false,"lti_asset_processor_course":false,"new_math_equation_handling":true,"youtube_overlay":false,"rce_studio_embed_improvements":true,"a11y_checker_ai_table_caption_generation":false,"a11y_checker_ai_alt_text_generation":false,"a11y_checker_close_issues":true,"a11y_checker_additional_resources":true,"peer_review_allocation_and_grading":false},"EXPECTED_USAGE_METRICS_BEHAVIOR":"no_track_usage","PRE_COOKIE_CONSENT":"false","current_user":{"id":"129477","anonymous_id":"2rwl","display_name":"Killian Borgeaud","avatar_image_url":"https://learning.unisg.ch/images/thumbnails/3618036/tTosizAcWrpW6fHeC1bDafe3jkcmYBFe5su9M9z5","html_url":"https://learning.unisg.ch/about/129477","pronouns":null,"avatar_is_fallback":false,"email":"killian.borgeaud@student.unisg.ch"},"current_user_is_admin":false,"page_view_update_url":"/page_views/73b9f221-4891-4f71-a522-2af62774448d?page_view_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpIjoiNzNiOWYyMjEtNDg5MS00ZjcxLWE1MjItMmFmNjI3NzQ0NDhkIiwidSI6MTM3MjcwMDAwMDAwMTI5NDc3LCJjIjoiMjAyNi0wNS0yNVQxMjo0MTozMy4zOFoifQ.OfDeRPzqkrHpfH-rcyc7Pu2IeFketxr2k3BAXK2y_Kw","context_asset_string":"course_26395","ping_url":"https://learning.unisg.ch/api/v1/courses/26395/ping","TIMEZONE":"Europe/Zurich","CONTEXT_TIMEZONE":"Europe/Zurich","LOCALES":["en-GB","en"],"BIGEASY_LOCALE":"en_GB","FULLCALENDAR_LOCALE":"en-gb","MOMENT_LOCALE":"en-gb","rce_auto_save_max_age_ms":86400000,"K5_USER":false,"USE_CLASSIC_FONT":false,"K5_HOMEROOM_COURSE":false,"K5_SUBJECT_COURSE":false,"LOCALE_TRANSLATION_FILE":"https://du11hjcvx0uqb.cloudfront.net/dist/javascripts/translations/en-GB-3856077f0e.json","ACCOUNT_ID":"15","user_cache_key":"85ea831187eab3da1e1dc0155f2e13d87eb8d0cd4c5d3e2048bf8525592d076bf3160c13643e864f3fcc6470bf453bff1c47ce6eddebe32f06bb1d5fe4da136c","horizon_course":false,"HORIZON_ACCOUNT":false,"current_context":{"id":"26395","name":"Microeconomics III","type":"Course","url":"https://learning.unisg.ch/courses/26395"},"RICH_CONTENT_APP_HOST":"rich-content-dub.inscloudgate.net","JWT":"ZXlKaGJHY2lPaUprYVhJaUxDSmxibU1pT2lKQk1qVTJSME5OSWl3aWNtVm5hVzl1SWpvaVpYVXRkMlZ6ZEMweElpd2laVzUyYVhKdmJtMWxiblFpT2lKd2NtOWtkV04wYVc5dUluMC4uamN6R3otVWd0VkZOVWNKbC5WRjRpbGF1THhka2plcW1ZeklBcW81QWNEcVBEeTR5c0YxMEI2STY4VmR4Rko4ZW9rbU1CQlVhZEI2ZE9iV05yNXk0MTY2WEt4bFVianJndkRvaDQ1UUpmOFVRX2Nybzk2djZxYmlJX21SNGxOZnl6Tk1HbFhKUjUzQTFQU2tud1ZxZFNHN2R5WGdGOW00eDFySHhWNkJvckgyTjRieFd1eUE1Mlc1eTRYaXZicU8wUlhyT0g1U0VXWnRsOHZmQUFETVB2QlBQTXlnQk9qMmExZlBIMnZ3M1VuUnZyRk1jbTJ0blRTaVFwaTh6RVNCS3pKa2NoOWFNVGhLN1BKTVZGN1VNQjAwN0pjX01saTNVSGxsemFOYzVHMG5QbWpUUUVXRGhKRGdOYUMteHVCaGMyZ09RNzFQRUE0ejBoc0wxZEVKa1hlbUFSZnNkTGVXbGMyZWlvUlhta0xlLUlYcnMxa0laLTg3WVRlVVMxR0tjOXBfUTBZRy1WZmpIU2ZSWmE4SzMtQzZzT3ZmYUo0b29PcHZNY0JSbmxYek9JLWpOdVlTSEJabUkwdUc0UzlUcXhXNDFoSFlDUl9hVE1aWE1ibjhtVHBEZUM3b01tNFNIQ2NyTnVhVUlnSi1YNTdRZGthcDhmRXluRFlobHdLaWJ6N2tSdHlNeHY1d1k3QkF2SjhPX3VfeFJpNlRESlY2MDRWRVN4ZlZqNWJXUDVqRF81WDcwYVJQY1FyYjFLU1BBam83ZkxhYXdtd0FCRVN4UXFueVd3NzlrVVp5NkxZa2xXRk9VRUo2MFpudkZmbnpvLUFCOTlHeHpaYTRScEdiSFdXR1hRMkZ2THlVa2dtV3JNcmhmY2R5VkplQU04Q2tHdWFBeEFJLVZyb2lCMnV4UE1nYU1UMFVOQi1jQndKMHZFZjVhR3FhenJWbEhOTjBNMWdJUEpvekVtb3cwZ19HY0xabEtiN1JsQk5YUkFPUXN2X203MUVzbkxoTFVvb3RJaUQ4bDl0bnoySHRSUFNvd2dGeUNoMkpvYUFBV3ktb2Z3elIzM2xJX2dWUG8xS19ELVNkYnVKczMyUjh2eVdSOVBpWGh5VkNyN1N6YnV4MDYteTJpeERDbmRZZ1VXQ1ZlQWRIUnRXR2xlSGVYdGNlVTllMXN5Y1RKMUpHMkFSbHh1bGxaZ0RBVUNRTWdXODJ4NHdrTERpb0p3V1VTYnRKdXVObXJhV1g0SU5RZTlmREJNZmVTaXdMZHA4QS5qU0d5MzFlaTRFUVp3aEY5QlpkMU5R","RICH_CONTENT_CAN_UPLOAD_FILES":false,"RICH_CONTENT_CAN_EDIT_FILES":false,"RICH_CONTENT_FILES_TAB_DISABLED":false,"RICH_CONTENT_INST_RECORD_TAB_DISABLED":false,"SUBMISSION_DOWNLOAD_DIALOG_TITLE":"Download all quiz file upload submissions","UPLOAD_URL":"/api/v1/courses/26395/quizzes/43169/submissions/self/files","SUBMISSION_VERSIONS_URL":"https://learning.unisg.ch/courses/26395/quizzes/43169/submission_versions","QUIZ_SUBMISSION_EVENTS_URL":"https://learning.unisg.ch/api/v1/courses/26395/quizzes/43169/submissions/1021892/events","SECTION_LIST":[{"id":"22646","name":"Microeconomics III","start_at":null,"end_at":null,"override_course_and_term_dates":null}],"ATTACHMENTS":{},"CONTEXT_ACTION_SOURCE":"quizzes","COURSE_ID":"26395","LOCKDOWN_BROWSER":false,"ALLOW_ASSIGN_TO_DIFFERENTIATION_TAGS":false,"CAN_MANAGE_DIFFERENTIATION_TAGS":false,"QUIZ":{"id":"43169","title":"4: Review","html_url":"https://learning.unisg.ch/courses/26395/quizzes/43169","mobile_url":"https://learning.unisg.ch/courses/26395/quizzes/43169?force_user=1\u0026persist_headless=1","description":"","quiz_type":"practice_quiz","time_limit":null,"timer_autosubmit_disabled":false,"shuffle_answers":true,"show_correct_answers":true,"scoring_policy":"keep_highest","allowed_attempts":-1,"one_question_at_a_time":false,"question_count":5,"points_possible":5.0,"cant_go_back":false,"ip_filter":null,"due_at":null,"lock_at":null,"unlock_at":null,"published":true,"locked_for_user":false,"hide_results":null,"show_correct_answers_at":null,"hide_correct_answers_at":null,"all_dates":[{"due_at":null,"unlock_at":null,"lock_at":null,"title":"Everyone","base":true}],"can_update":false,"require_lockdown_browser":false,"require_lockdown_browser_for_results":false,"require_lockdown_browser_monitor":false,"lockdown_browser_monitor_data":"","permissions":{"read":true,"create":false,"manage":false,"update":false,"submit":true,"preview":false,"delete":false,"read_statistics":false,"grade":false,"review_grades":false,"view_answer_audits":false,"manage_assign_to":false},"quiz_reports_url":"https://learning.unisg.ch/api/v1/courses/26395/quizzes/43169/reports","quiz_statistics_url":"https://learning.unisg.ch/api/v1/courses/26395/quizzes/43169/statistics","important_dates":false,"quiz_submission_versions_html_url":"https://learning.unisg.ch/courses/26395/quizzes/43169/submission_versions","assignment_id":null,"one_time_results":false,"visible_to_everyone":true,"assignment_group_id":"78808","show_correct_answers_last_attempt":false,"version_number":2,"has_access_code":false,"post_to_sis":null,"migration_id":"gc5199042da7d8e5e143500925e2259f7","in_paced_course":false},"QUIZ_DETAILS_URL":"https://learning.unisg.ch/courses/26395/quizzes/43169/managed_quiz_data","QUIZZES_URL":"https://learning.unisg.ch/courses/26395/quizzes","MAX_GROUP_CONVERSATION_SIZE":100,"VALID_DATE_RANGE":{"start_at":{"date":"2026-01-04T23:00:00Z","date_context":"term"},"end_at":{"date":"2027-02-27T23:00:00Z","date_context":"term"}},"HAS_GRADING_PERIODS":false,"DUE_DATE_REQUIRED_FOR_ACCOUNT":false,"PERMISSIONS":{"manage_rubrics":false},"context_rubric_associations_url":"/courses/26395/rubric_associations","IS_SURVEY":false,"badge_counts":{"submissions":15},"notices":[],"active_context_tab":"quizzes"};
+    BRANDABLE_CSS_HANDLEBARS_INDEX = [["new_styles_normal_contrast","new_styles_high_contrast","new_styles_normal_contrast_rtl","new_styles_high_contrast_rtl","new_styles_normal_contrast_dyslexic","new_styles_high_contrast_dyslexic","new_styles_normal_contrast_dyslexic_rtl","new_styles_high_contrast_dyslexic_rtl"],{"10":["908ffbc673",0,"d5c9044c6e",2,0,0,2,2],"15":["c8540c43a4",0,"0a2196be1d",2,0,0,2,2],"19":["df5777ed9c"],"61":["a59552c3a9","f422322d14","02f07b6f81","11cd014ca5",0,1,2,3],"67":["5ccf03149a",0,"8353320b7e",2,0,0,2,2],"71":["fbcc288ac6","a8457d691f","4d67034074","0af11e68eb",0,1,2,3],"06":["ba28819778",0,"96b99aafe5",2,0,0,2,2],"f0":["b349f31f5e",0,0,0,0,0,0,0],"c8":["e491a7fa98","a8dd47600a","7dea8eec45","7fa17eb83a",0,1,2,3],"1e":["a09f0d6787","4259d41d1d","980eba8f31","eebc7f4cb4",0,1,2,3],"0c":["4dae5befd2",0,"c18876be89",2,0,0,2,2],"da":["b5a7f9cd8f","6e65f5abf7","773390ae11","6481b459be",0,1,2,3],"1d":["2128789890",0,"e568085637",2,0,0,2,2],"08":["64bff5a97d"],"e2":["79d37f210d"],"9f":["d39b291ba6",0,0,0,0,0,0,0],"2b":["a296da0dea","ba8d07e773","b5215c2cd5","7534d3090c",0,1,2,3],"2c":["8a926fc28b",0,0,0,0,0,0,0],"c2":["402203a2ae"],"9c":["15ece4dc59",0,"232d77deea",2,0,0,2,2],"c5":["b5d5bef953","09b4a0b487","27a133737e","2098769aea",0,1,2,3],"f2":["51574f9b13"]}]
+      REMOTES = {};
+  </script>
+  <script type="text/javascript">
+    window.CANVAS_COOKIE_CONSENT_STATE = false;
+  </script>
+  <script src="4_%20Review_%20Microeconomics%20III_files/variables-9dec371ad57e3dd0396f0b2eddb63479.js" defer="defer"></script><script src="4_%20Review_%20Microeconomics%20III_files/Zurich-df183a075c.js" defer="defer"></script><script src="4_%20Review_%20Microeconomics%20III_files/Zurich-df183a075c.js" defer="defer"></script><script src="4_%20Review_%20Microeconomics%20III_files/en_GB-31745e04c9.js" defer="defer"></script><script src="4_%20Review_%20Microeconomics%20III_files/en-gb-chunk-f96b3a4e2594b59c.js" defer="defer"></script>
+  <script src="4_%20Review_%20Microeconomics%20III_files/react-entry-be1bde4765d8e661.js" crossorigin="anonymous" defer="defer"></script><script src="4_%20Review_%20Microeconomics%20III_files/main-entry-0cfd0256714d00d4.js" crossorigin="anonymous" defer="defer"></script>
+<script>
+//<![CDATA[
+(window.bundles || (window.bundles = [])).push('quiz_show');
+(window.bundles || (window.bundles = [])).push('quiz_submission');
+(window.bundles || (window.bundles = [])).push('navigation_header');
+//]]>
+</script>
+  
+<style type="text/css"></style><script type="text/javascript" src="4_%20Review_%20Microeconomics%20III_files/BlueCanvas.min.js"></script><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/messageStudentsDialog-79d37f210d.css" data-loaded-by-brandablecss="true"><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/PaginatedView-8a926fc28b.css" data-loaded-by-brandablecss="true"><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/TreeBrowser-b5d5bef953.css" data-loaded-by-brandablecss="true"><link rel="stylesheet" href="4_%20Review_%20Microeconomics%20III_files/MoveOutcomeDialog-d39b291ba6.css" data-loaded-by-brandablecss="true"><style type="text/css">.draggable.dragging {
+  background: white;
+  box-shadow: 2px 2px 4px grey;
+  padding: 1rem;
+}
+
+.draggable.dragging.generated-criterion-row {
+  background:
+    linear-gradient(#f9f7fb, #f9f7fb) padding-box,
+    linear-gradient(to bottom, #7f61b3, #32759c) border-box;
+  border-radius: 0.25rem;
+  border: 2px solid transparent;
+  box-shadow: 2px 2px 4px grey;
+  padding: 1rem;
+}
+
+/* IgniteAI branding for generated rows */
+.generated-criterion-row {
+  background:
+    linear-gradient(#f9f7fb, #f9f7fb) padding-box,
+    linear-gradient(to bottom, #7f61b3, #32759c) border-box;
+  border-radius: 0.25rem;
+  border: 2px solid transparent;
+}
+
+.criterion-row {
+  padding: 1rem 0.75rem;
+  margin-bottom: 0.125rem;
+}
+
+.divided-criterion-row {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Cell padding and alignment */
+.criterion-cell {
+  vertical-align: top;
+}
+
+.criterion-cell--drag {
+  width: 2rem;
+}
+
+.criterion-cell--actions {
+  padding-right: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.criterion-cell--ratings {
+  padding-top: 0;
+}
+
+.criterion-cell--description {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+  padding-left: 0;
+}
+
+/* Rating scale table: no visible headers or borders */
+.rating-scale-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.rating-scale-table th,
+.rating-scale-table td {
+  border: none;
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+</style><style data-emotion="css" data-s=""></style><script async="" src="4_%20Review_%20Microeconomics%20III_files/MathJax.js"></script><style type="text/css">.mejs-offscreen{clip:rect(1px 1px 1px 1px);clip:rect(1px,1px,1px,1px);clip-path:polygon(0px 0,0 0,0 0,0 0);position:absolute!important;height:1px;width:1px;overflow:hidden}.mejs-container{position:relative;background:#000;font-family:Helvetica,Arial,serif;text-align:left;vertical-align:top;text-indent:0}.mejs-fill-container,.mejs-fill-container .mejs-container{width:100%;height:100%}.mejs-fill-container{overflow:hidden}.mejs-container:focus{outline:0}.me-plugin{position:absolute}.mejs-embed,.mejs-embed body{width:100%;height:100%;margin:0;padding:0;background:#000;overflow:hidden}.mejs-fullscreen{overflow:hidden!important}.mejs-container-fullscreen{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;z-index:1000}.mejs-container-fullscreen .mejs-mediaelement,.mejs-container-fullscreen video{width:100%;height:100%}.mejs-clear{clear:both}.mejs-background{position:absolute;top:0;left:0}.mejs-mediaelement{position:absolute;top:0;left:0;width:100%;height:100%}.mejs-poster{position:absolute;top:0;left:0;background-size:contain;background-position:50% 50%;background-repeat:no-repeat}:root .mejs-poster img{display:none}.mejs-poster img{border:0;padding:0}.mejs-overlay{position:absolute;top:0;left:0}.mejs-overlay-play{cursor:pointer}.mejs-overlay-button{position:absolute;top:50%;left:50%;width:100px;height:100px;margin:-50px 0 0 -50px;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/ab412966d30a966c.svg) no-repeat}.no-svg .mejs-overlay-button{background-image:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/403b9897d2f9584a.png)}.mejs-overlay:hover .mejs-overlay-button{background-position:0 -100px}.mejs-overlay-loading{position:absolute;top:50%;left:50%;width:80px;height:80px;margin:-40px 0 0 -40px;background:#333;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(0,0,0,.9);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(50,50,50,.9)),to(rgba(0,0,0,.9)));background:-webkit-linear-gradient(top,rgba(50,50,50,.9),rgba(0,0,0,.9));background:-moz-linear-gradient(top,rgba(50,50,50,.9),rgba(0,0,0,.9));background:-o-linear-gradient(top,rgba(50,50,50,.9),rgba(0,0,0,.9));background:-ms-linear-gradient(top,rgba(50,50,50,.9),rgba(0,0,0,.9));background:linear-gradient(rgba(50,50,50,.9),rgba(0,0,0,.9))}.mejs-overlay-loading span{display:block;width:80px;height:80px;background:transparent url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/3d2aa6c0efad5113.gif) 50% 50% no-repeat}.mejs-container .mejs-controls{position:absolute;list-style-type:none;margin:0;padding:0;bottom:0;left:0;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(0,0,0,.7);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(50,50,50,.7)),to(rgba(0,0,0,.7)));background:-webkit-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-moz-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-o-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-ms-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:linear-gradient(rgba(50,50,50,.7),rgba(0,0,0,.7));height:30px;width:100%}.mejs-container .mejs-controls div{list-style-type:none;background-image:none;display:block;float:left;margin:0;padding:0;width:26px;height:26px;font-size:11px;line-height:11px;font-family:Helvetica,Arial,serif;border:0}.mejs-controls .mejs-button button{cursor:pointer;display:block;font-size:0;line-height:0;text-decoration:none;margin:7px 5px;padding:0;position:absolute;height:16px;width:16px;border:0;background:transparent url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/e63625629c427008.svg) no-repeat}.no-svg .mejs-controls .mejs-button button{background-image:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/21af56cf08cc9170.png)}.mejs-controls .mejs-button button:focus{outline:dotted 1px #999}.mejs-container .mejs-controls .mejs-time{color:#fff;display:block;height:17px;width:auto;padding:10px 3px 0;overflow:hidden;text-align:center;-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box}.mejs-container .mejs-controls .mejs-time a{color:#fff;font-size:11px;line-height:12px;display:block;float:left;margin:1px 2px 0 0;width:auto}.mejs-controls .mejs-play button{background-position:0 0}.mejs-controls .mejs-pause button{background-position:0 -16px}.mejs-controls .mejs-stop button{background-position:-112px 0}.mejs-controls div.mejs-time-rail{direction:ltr;width:200px;padding-top:5px}.mejs-controls .mejs-time-rail span,.mejs-controls .mejs-time-rail a{display:block;position:absolute;width:180px;height:10px;-webkit-border-radius:2px;-moz-border-radius:2px;border-radius:2px;cursor:pointer}.mejs-controls .mejs-time-rail .mejs-time-total{margin:5px;background:#333;background:rgba(50,50,50,.8);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(30,30,30,.8)),to(rgba(60,60,60,.8)));background:-webkit-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-moz-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-o-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-ms-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:linear-gradient(rgba(30,30,30,.8),rgba(60,60,60,.8))}.mejs-controls .mejs-time-rail .mejs-time-buffering{width:100%;background-image:-o-linear-gradient(-45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);background-image:-webkit-gradient(linear,0 100%,100% 0,color-stop(0.25,rgba(255,255,255,.15)),color-stop(0.25,transparent),color-stop(0.5,transparent),color-stop(0.5,rgba(255,255,255,.15)),color-stop(0.75,rgba(255,255,255,.15)),color-stop(0.75,transparent),to(transparent));background-image:-webkit-linear-gradient(-45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);background-image:-moz-linear-gradient(-45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);background-image:-ms-linear-gradient(-45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);background-image:linear-gradient(-45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);-webkit-background-size:15px 15px;-moz-background-size:15px 15px;-o-background-size:15px 15px;background-size:15px 15px;-webkit-animation:buffering-stripes 2s linear infinite;-moz-animation:buffering-stripes 2s linear infinite;-ms-animation:buffering-stripes 2s linear infinite;-o-animation:buffering-stripes 2s linear infinite;animation:buffering-stripes 2s linear infinite}@-webkit-keyframes buffering-stripes{from{background-position:0 0}to{background-position:30px 0}}@-moz-keyframes buffering-stripes{from{background-position:0 0}to{background-position:30px 0}}@-ms-keyframes buffering-stripes{from{background-position:0 0}to{background-position:30px 0}}@-o-keyframes buffering-stripes{from{background-position:0 0}to{background-position:30px 0}}@keyframes buffering-stripes{from{background-position:0 0}to{background-position:30px 0}}.mejs-controls .mejs-time-rail .mejs-time-loaded{background:#3caac8;background:rgba(60,170,200,.8);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(44,124,145,.8)),to(rgba(78,183,212,.8)));background:-webkit-linear-gradient(top,rgba(44,124,145,.8),rgba(78,183,212,.8));background:-moz-linear-gradient(top,rgba(44,124,145,.8),rgba(78,183,212,.8));background:-o-linear-gradient(top,rgba(44,124,145,.8),rgba(78,183,212,.8));background:-ms-linear-gradient(top,rgba(44,124,145,.8),rgba(78,183,212,.8));background:linear-gradient(rgba(44,124,145,.8),rgba(78,183,212,.8));width:0}.mejs-controls .mejs-time-rail .mejs-time-current{background:#fff;background:rgba(255,255,255,.8);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(255,255,255,.9)),to(rgba(200,200,200,.8)));background:-webkit-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-moz-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-o-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-ms-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:linear-gradient(rgba(255,255,255,.9),rgba(200,200,200,.8));width:0}.mejs-controls .mejs-time-rail .mejs-time-handle{display:none;position:absolute;margin:0;width:10px;background:#fff;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;cursor:pointer;border:solid 2px #333;top:-2px;text-align:center}.mejs-controls .mejs-time-rail .mejs-time-float{position:absolute;display:none;background:#eee;width:36px;height:17px;border:solid 1px #333;top:-26px;margin-left:-18px;text-align:center;color:#111}.mejs-controls .mejs-time-rail .mejs-time-float-current{margin:2px;width:30px;display:block;text-align:center;left:0}.mejs-controls .mejs-time-rail .mejs-time-float-corner{position:absolute;display:block;width:0;height:0;line-height:0;border:solid 5px #eee;border-color:#eee transparent transparent;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0;top:15px;left:13px}.mejs-long-video .mejs-controls .mejs-time-rail .mejs-time-float{width:48px}.mejs-long-video .mejs-controls .mejs-time-rail .mejs-time-float-current{width:44px}.mejs-long-video .mejs-controls .mejs-time-rail .mejs-time-float-corner{left:18px}.mejs-controls .mejs-fullscreen-button button{background-position:-32px 0}.mejs-controls .mejs-unfullscreen button{background-position:-32px -16px}.mejs-controls .mejs-volume-button{}.mejs-controls .mejs-mute button{background-position:-16px -16px}.mejs-controls .mejs-unmute button{background-position:-16px 0}.mejs-controls .mejs-volume-button{position:relative}.mejs-controls .mejs-volume-button .mejs-volume-slider{height:115px;width:25px;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);-webkit-border-radius:0;-moz-border-radius:0;border-radius:0;top:-115px;left:0;z-index:1;position:absolute;margin:0}.mejs-controls .mejs-volume-button:hover{-webkit-border-radius:0 0 4px 4px;-moz-border-radius:0 0 4px 4px;border-radius:0 0 4px 4px}.mejs-controls .mejs-volume-button .mejs-volume-slider .mejs-volume-total{position:absolute;left:11px;top:8px;width:2px;height:100px;background:#ddd;background:rgba(255,255,255,.5);margin:0}.mejs-controls .mejs-volume-button .mejs-volume-slider .mejs-volume-current{position:absolute;left:11px;top:8px;width:2px;height:100px;background:#ddd;background:rgba(255,255,255,.9);margin:0}.mejs-controls .mejs-volume-button .mejs-volume-slider .mejs-volume-handle{position:absolute;left:4px;top:-3px;width:16px;height:6px;background:#ddd;background:rgba(255,255,255,.9);cursor:N-resize;-webkit-border-radius:1px;-moz-border-radius:1px;border-radius:1px;margin:0}.mejs-controls a.mejs-horizontal-volume-slider{height:26px;width:56px;position:relative;display:block;float:left;vertical-align:middle}.mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-total{position:absolute;left:0;top:11px;width:50px;height:8px;margin:0;padding:0;font-size:1px;-webkit-border-radius:2px;-moz-border-radius:2px;border-radius:2px;background:#333;background:rgba(50,50,50,.8);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(30,30,30,.8)),to(rgba(60,60,60,.8)));background:-webkit-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-moz-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-o-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:-ms-linear-gradient(top,rgba(30,30,30,.8),rgba(60,60,60,.8));background:linear-gradient(rgba(30,30,30,.8),rgba(60,60,60,.8))}.mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-current{position:absolute;left:0;top:11px;width:50px;height:8px;margin:0;padding:0;font-size:1px;-webkit-border-radius:2px;-moz-border-radius:2px;border-radius:2px;background:#fff;background:rgba(255,255,255,.8);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(255,255,255,.9)),to(rgba(200,200,200,.8)));background:-webkit-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-moz-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-o-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:-ms-linear-gradient(top,rgba(255,255,255,.9),rgba(200,200,200,.8));background:linear-gradient(rgba(255,255,255,.9),rgba(200,200,200,.8))}.mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-handle{display:none}.mejs-controls .mejs-captions-button{position:relative}.mejs-controls .mejs-captions-button button{background-position:-48px 0}.mejs-controls .mejs-captions-button .mejs-captions-selector{position:absolute;bottom:26px;right:-51px;width:85px;height:100px;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);border:solid 1px transparent;padding:10px 10px 0;overflow:hidden;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0}.mejs-controls .mejs-captions-button .mejs-captions-selector ul{margin:0;padding:0;display:block;list-style-type:none!important;overflow:hidden}.mejs-controls .mejs-captions-button .mejs-captions-selector ul li{margin:0 0 6px;padding:0;list-style-type:none!important;display:block;color:#fff;overflow:hidden}.mejs-controls .mejs-captions-button .mejs-captions-selector ul li input{clear:both;float:left;margin:3px 3px 0 5px}.mejs-controls .mejs-captions-button .mejs-captions-selector ul li label{width:55px;float:left;padding:4px 0 0;line-height:15px;font-family:Helvetica,Arial,serif;font-size:10px}.mejs-controls .mejs-captions-button .mejs-captions-translations{font-size:10px;margin:0 0 5px}.mejs-chapters{position:absolute;top:0;left:0;border-right:solid 1px #fff;width:10000px;z-index:1}.mejs-chapters .mejs-chapter{position:absolute;float:left;background:#222;background:rgba(0,0,0,.7);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(50,50,50,.7)),to(rgba(0,0,0,.7)));background:-webkit-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-moz-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-o-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:-ms-linear-gradient(top,rgba(50,50,50,.7),rgba(0,0,0,.7));background:linear-gradient(rgba(50,50,50,.7),rgba(0,0,0,.7));filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, startColorstr=#323232, endColorstr=#000000);overflow:hidden;border:0}.mejs-chapters .mejs-chapter .mejs-chapter-block{font-size:11px;color:#fff;padding:5px;display:block;border-right:solid 1px #333;border-bottom:solid 1px #333;cursor:pointer}.mejs-chapters .mejs-chapter .mejs-chapter-block-last{border-right:0}.mejs-chapters .mejs-chapter .mejs-chapter-block:hover{background:#666;background:rgba(102,102,102,.7);background:-webkit-gradient(linear,0 0,0 100%,from(rgba(102,102,102,.7)),to(rgba(50,50,50,.6)));background:-webkit-linear-gradient(top,rgba(102,102,102,.7),rgba(50,50,50,.6));background:-moz-linear-gradient(top,rgba(102,102,102,.7),rgba(50,50,50,.6));background:-o-linear-gradient(top,rgba(102,102,102,.7),rgba(50,50,50,.6));background:-ms-linear-gradient(top,rgba(102,102,102,.7),rgba(50,50,50,.6));background:linear-gradient(rgba(102,102,102,.7),rgba(50,50,50,.6));filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, startColorstr=#666666, endColorstr=#323232)}.mejs-chapters .mejs-chapter .mejs-chapter-block .ch-title{font-size:12px;font-weight:700;display:block;white-space:nowrap;text-overflow:ellipsis;margin:0 0 3px;line-height:12px}.mejs-chapters .mejs-chapter .mejs-chapter-block .ch-timespan{font-size:12px;line-height:12px;margin:3px 0 4px;display:block;white-space:nowrap;text-overflow:ellipsis}.mejs-captions-layer{position:absolute;bottom:0;left:0;text-align:center;line-height:20px;font-size:16px;color:#fff}.mejs-captions-layer a{color:#fff;text-decoration:underline}.mejs-captions-layer[lang=ar]{font-size:20px;font-weight:400}.mejs-captions-position{position:absolute;width:100%;bottom:15px;left:0}.mejs-captions-position-hover{bottom:35px}.mejs-captions-text,.mejs__captions-text *{padding:0;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(20,20,20,.5);white-space:pre-wrap;-webkit-box-shadow:5px 0 0 rgba(20,20,20,.5),-5px 0 0 rgba(20,20,20,.5);box-shadow:5px 0 0 rgba(20,20,20,.5),-5px 0 0 rgba(20,20,20,.5)}.me-cannotplay{}.me-cannotplay a{color:#fff;font-weight:700}.me-cannotplay span{padding:15px;display:block}.mejs-controls .mejs-loop-off button{background-position:-64px -16px}.mejs-controls .mejs-loop-on button{background-position:-64px 0}.mejs-controls .mejs-backlight-off button{background-position:-80px -16px}.mejs-controls .mejs-backlight-on button{background-position:-80px 0}.mejs-controls .mejs-picturecontrols-button{background-position:-96px 0}.mejs-contextmenu{position:absolute;width:150px;padding:10px;border-radius:4px;top:0;left:0;background:#fff;border:solid 1px #999;z-index:1001}.mejs-contextmenu .mejs-contextmenu-separator{height:1px;font-size:0;margin:5px 6px;background:#333}.mejs-contextmenu .mejs-contextmenu-item{font-family:Helvetica,Arial,serif;font-size:12px;padding:4px 6px;cursor:pointer;color:#333}.mejs-contextmenu .mejs-contextmenu-item:hover{background:#2C7C91;color:#fff}.mejs-controls .mejs-sourcechooser-button{position:relative}.mejs-controls .mejs-sourcechooser-button button{background-position:-128px 0}.mejs-controls .mejs-sourcechooser-button .mejs-sourcechooser-selector{position:absolute;bottom:26px;right:-10px;width:130px;height:100px;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);border:solid 1px transparent;padding:10px;overflow:hidden;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0}.mejs-controls .mejs-sourcechooser-button .mejs-sourcechooser-selector ul{margin:0;padding:0;display:block;list-style-type:none!important;overflow:hidden}.mejs-controls .mejs-sourcechooser-button .mejs-sourcechooser-selector ul li{margin:0 0 6px;padding:0;list-style-type:none!important;display:block;color:#fff;overflow:hidden}.mejs-controls .mejs-sourcechooser-button .mejs-sourcechooser-selector ul li input{clear:both;float:left;margin:3px 3px 0 5px}.mejs-controls .mejs-sourcechooser-button .mejs-sourcechooser-selector ul li label{width:100px;float:left;padding:4px 0 0;line-height:15px;font-family:Helvetica,Arial,serif;font-size:10px}.mejs-postroll-layer{position:absolute;bottom:0;left:0;width:100%;height:100%;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);z-index:1000;overflow:hidden}.mejs-postroll-layer-content{width:100%;height:100%}.mejs-postroll-close{position:absolute;right:0;top:0;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);color:#fff;padding:4px;z-index:100;cursor:pointer}div.mejs-speed-button{width:46px!important;position:relative}.mejs-controls .mejs-button.mejs-speed-button button{background:transparent;width:36px;font-size:11px;line-height:normal;color:#fff}.mejs-controls .mejs-speed-button .mejs-speed-selector{position:absolute;top:-100px;left:-10px;width:60px;height:100px;background:url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/019e02a0194687d6.png);background:rgba(50,50,50,.7);border:solid 1px transparent;padding:0;overflow:hidden;-webkit-border-radius:0;-moz-border-radius:0;border-radius:0}.mejs-controls .mejs-speed-button .mejs-speed-selector ul li label.mejs-speed-selected{color:rgba(33,248,248,1)}.mejs-controls .mejs-speed-button .mejs-speed-selector ul{margin:0;padding:0;display:block;list-style-type:none!important;overflow:hidden}.mejs-controls .mejs-speed-button .mejs-speed-selector ul li{margin:0 0 6px;padding:0 10px;list-style-type:none!important;display:block;color:#fff;overflow:hidden}.mejs-controls .mejs-speed-button .mejs-speed-selector ul li input{clear:both;float:left;margin:3px 3px 0 5px}.mejs-controls .mejs-speed-button .mejs-speed-selector ul li label{width:60px;float:left;padding:4px 0 0;line-height:15px;font-family:Helvetica,Arial,serif;font-size:11px;color:#fff;margin-left:5px;cursor:pointer}.mejs-controls .mejs-speed-button .mejs-speed-selector ul li:hover{background-color:#c8c8c8!important;background-color:rgba(255,255,255,.4)!important}.mejs-controls .mejs-button.mejs-jump-forward-button{background:transparent url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/1b04fe65cf397777.png) no-repeat 3px 3px}.mejs-controls .mejs-button.mejs-jump-forward-button button{background:transparent;font-size:9px;line-height:normal;color:#fff}.mejs-controls .mejs-button.mejs-skip-back-button{background:transparent url(https://du11hjcvx0uqb.cloudfront.net/dist/webpack-production/83bc028944a3cf2a.png) no-repeat 3px 3px}.mejs-controls .mejs-button.mejs-skip-back-button button{background:transparent;font-size:9px;line-height:normal;color:#fff}</style><style type="text/css">/*
+ * Copyright (C) 2014 - present Instructure, Inc.
+ *
+ * This file is part of Canvas.
+ *
+ * Canvas is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU Affero General Public License as published by the Free
+ * Software Foundation, version 3 of the License.
+ *
+ * Canvas is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+ * A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+ * details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+/* customizations to mediaelementplayer css */
+
+/*
+  Because this file is not proccessed by our brandable_css sass pipeline,
+  it cannot use our sass-direction helpers. So we have to handle RTL manually
+  by putting direction-specific styles in [dir="ltr"] or [dir="rtl"] blocks.
+*/
+/* stylelint-disable property-disallowed-list, declaration-property-value-disallowed-list */
+
+/* good menu widths */
+.mejs-sourcechooser-selector {
+  width: 160px;
+}
+.mejs-sourcechooser-selector label {
+  width: 160px !important;
+}
+
+.mejs-captions-selector {
+  width: 105px;
+}
+[dir="ltr"]  .mejs-captions-selector { text-align: left }
+[dir="rtl"]  .mejs-captions-selector { text-align: right }
+
+.mejs-captions-selector label {
+  width: 70px !important;
+}
+
+/* Subtitile upload link */
+.mejs-captions-selector .upload-track {
+  color: white;
+  margin-top: 3px;
+  margin-bottom: 5px;
+}
+[dir="ltr"] .mejs-captions-selector .upload-track {
+  margin-right: 0px;
+  margin-left: 5px;
+  float: left;
+}
+[dir="rtl"] .mejs-captions-selector .upload-track {
+  margin-left: 0px;
+  margin-right: 5px;
+  float: right;
+}
+
+/* inherited caption "?" icon for tooltip */
+.mejs-captions-selector .track-tip-container {
+  position: absolute;
+  top: 5px;
+}
+
+/* "x" button to remove a subtitle */
+.mejs-captions-selector a[data-remove] {
+  position: absolute;
+  top: 5px;
+  color: white;
+}
+[dir="ltr"] .mejs-captions-selector a[data-remove] { right: 5px }
+[dir="rtl"] .mejs-captions-selector a[data-remove] { left: 5px }
+
+[dir="ltr"] .mejs-captions-selector .track-tip-container { right: 6px }
+[dir="rtl"] .mejs-captions-selector .track-tip-container { left: 6px }
+
+
+/* style menu items without a radio button */
+.mejs-button [role="menu"] {
+  padding: 0 !important;
+}
+ /* compensate for above 0 padding */
+ .mejs-button [role="menu"] ul li {
+  position: relative;
+  padding: 0 10px !important;
+}
+/* add a hover effect */
+.mejs-button [role="menu"] ul li:hover {
+  background-color: #c8c8c8 !important;
+  background-color: rgba(255, 255, 255, 0.4) !important;
+}
+.mejs-button [role="menu"] ul li input {
+  border: 0;
+  clip: rect(0 0 0 0);
+  position: absolute;
+  overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.mejs-button [role="menu"] ul li input[type="radio"]:not(:checked)+span {
+  display: none;
+}
+
+.mejs-button [role="menu"] ul li input[type="radio"]:checked+span {
+  display: inline;
+  position: absolute;
+  top: 5px;
+  left: 2px;
+}
+
+.mejs-button [role="menu"] ul li label {
+  cursor: pointer;
+}
+[dir="ltr"] .mejs-button [role="menu"] ul li label { margin-left: 5px }
+[dir="rtl"] .mejs-button [role="menu"] ul li label { margin-right: 5px }
+
+
+.mejs-button [role="menu"] label.mejs-selected {
+  color: #21f8f8 !important;
+}
+
+.mejs-button.mejs-speed-button .mejs-speed-selector{
+  height: 150px;
+}
+.mejs-button.mejs-speed-button .mejs-speed-selector li, label { margin-bottom: 0px; }
+
+/* stylelint-enable property-disallowed-list, declaration-property-value-disallowed-list */
+</style><style type="text/css">.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+</style><style type="text/css">#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 2px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 2001; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 2px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: 1em}
+.MathJax_MenuRadioCheck.RTL {right: 1em; left: auto}
+.MathJax_MenuLabel {padding: 2px 2em 4px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #CCCCCC; margin: 4px 1px 0px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: Highlight; color: HighlightText}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+</style><style type="text/css">.MathJax_Preview .MJXf-math {color: inherit!important}
+</style><style type="text/css">.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+</style><style type="text/css">#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+</style><style type="text/css">.MathJax_Preview {color: #888}
+#MathJax_Message {position: fixed; left: 1px; bottom: 2px; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><style type="text/css">.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover, .MJXp-munder {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > *, .MJXp-munder > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style><style type="text/css">.MathJax_SVG_Display {text-align: center; margin: 1em 0em; position: relative; display: block!important; text-indent: 0; max-width: none; max-height: none; min-width: 0; min-height: 0; width: 100%}
+.MathJax_SVG .MJX-monospace {font-family: monospace}
+.MathJax_SVG .MJX-sans-serif {font-family: sans-serif}
+#MathJax_SVG_Tooltip {background-color: InfoBackground; color: InfoText; border: 1px solid black; box-shadow: 2px 2px 5px #AAAAAA; -webkit-box-shadow: 2px 2px 5px #AAAAAA; -moz-box-shadow: 2px 2px 5px #AAAAAA; -khtml-box-shadow: 2px 2px 5px #AAAAAA; padding: 3px 4px; z-index: 401; position: absolute; left: 0; top: 0; width: auto; height: auto; display: none}
+.MathJax_SVG {display: inline; font-style: normal; font-weight: normal; line-height: normal; font-size: 100%; font-size-adjust: none; text-indent: 0; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0; min-height: 0; border: 0; padding: 0; margin: 0}
+.MathJax_SVG * {transition: none; -webkit-transition: none; -moz-transition: none; -ms-transition: none; -o-transition: none}
+.MathJax_SVG > div {display: inline-block}
+.mjx-svg-href {fill: blue; stroke: blue}
+.MathJax_SVG_Processing {visibility: hidden; position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: hidden; display: block!important}
+.MathJax_SVG_Processed {display: none!important}
+.MathJax_SVG_test {font-style: normal; font-weight: normal; font-size: 100%; font-size-adjust: none; text-indent: 0; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow: hidden; height: 1px}
+.MathJax_SVG_test.mjx-test-display {display: table!important}
+.MathJax_SVG_test.mjx-test-inline {display: inline!important; margin-right: -1px}
+.MathJax_SVG_test.mjx-test-default {display: block!important; clear: both}
+.MathJax_SVG_ex_box {display: inline-block!important; position: absolute; overflow: hidden; min-height: 0; max-height: none; padding: 0; border: 0; margin: 0; width: 1px; height: 60ex}
+.mjx-test-inline .MathJax_SVG_left_box {display: inline-block; width: 0; float: left}
+.mjx-test-inline .MathJax_SVG_right_box {display: inline-block; width: 0; float: right}
+.mjx-test-display .MathJax_SVG_right_box {display: table-cell!important; width: 10000em!important; min-width: 0; max-width: none; padding: 0; border: 0; margin: 0}
+.MathJax_SVG .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style></head>
+
+<body class="with-left-side course-menu-expanded with-right-side quizzes primary-nav-expanded full-width context-course_26395 responsive_student_grades_page ff no-touch"><div style="visibility: hidden; overflow: hidden; position: absolute; top: 0px; height: 1px; width: auto; padding: 0px; border: 0px; margin: 0px; text-align: left; text-indent: 0px; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal;"><div id="MathJax_SVG_Hidden"></div><svg><defs id="MathJax_SVG_glyphs"><path stroke-width="1" id="MJMATHI-3C0" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z"></path><path stroke-width="1" id="MJMATHI-3C1" d="M58 -216Q25 -216 23 -186Q23 -176 73 26T127 234Q143 289 182 341Q252 427 341 441Q343 441 349 441T359 442Q432 442 471 394T510 276Q510 219 486 165T425 74T345 13T266 -10H255H248Q197 -10 165 35L160 41L133 -71Q108 -168 104 -181T92 -202Q76 -216 58 -216ZM424 322Q424 359 407 382T357 405Q322 405 287 376T231 300Q217 269 193 170L176 102Q193 26 260 26Q298 26 334 62Q367 92 389 158T418 266T424 322Z"></path><path stroke-width="1" id="MJMATHI-75" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="MJMAIN-41" d="M255 0Q240 3 140 3Q48 3 39 0H32V46H47Q119 49 139 88Q140 91 192 245T295 553T348 708Q351 716 366 716H376Q396 715 400 709Q402 707 508 390L617 67Q624 54 636 51T687 46H717V0H708Q699 3 581 3Q458 3 437 0H427V46H440Q510 46 510 64Q510 66 486 138L462 209H229L209 150Q189 91 189 85Q189 72 209 59T259 46H264V0H255ZM447 255L345 557L244 256Q244 255 345 255H447Z"></path><path stroke-width="1" id="MJMAIN-75" d="M383 58Q327 -10 256 -10H249Q124 -10 105 89Q104 96 103 226Q102 335 102 348T96 369Q86 385 36 385H25V408Q25 431 27 431L38 432Q48 433 67 434T105 436Q122 437 142 438T172 441T184 442H187V261Q188 77 190 64Q193 49 204 40Q224 26 264 26Q290 26 311 35T343 58T363 90T375 120T379 144Q379 145 379 161T380 201T380 248V315Q380 361 370 372T320 385H302V431Q304 431 378 436T457 442H464V264Q464 84 465 81Q468 61 479 55T524 46H542V0Q540 0 467 -5T390 -11H383V58Z"></path><path stroke-width="1" id="MJMAIN-73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"></path><path stroke-width="1" id="MJMAIN-74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z"></path><path stroke-width="1" id="MJMAIN-65" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z"></path><path stroke-width="1" id="MJMAIN-6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path stroke-width="1" id="MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path stroke-width="1" id="MJMAIN-33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path><path stroke-width="1" id="MJMAIN-53" d="M55 507Q55 590 112 647T243 704H257Q342 704 405 641L426 672Q431 679 436 687T446 700L449 704Q450 704 453 704T459 705H463Q466 705 472 699V462L466 456H448Q437 456 435 459T430 479Q413 605 329 646Q292 662 254 662Q201 662 168 626T135 542Q135 508 152 480T200 435Q210 431 286 412T370 389Q427 367 463 314T500 191Q500 110 448 45T301 -21Q245 -21 201 -4T140 27L122 41Q118 36 107 21T87 -7T78 -21Q76 -22 68 -22H64Q61 -22 55 -16V101Q55 220 56 222Q58 227 76 227H89Q95 221 95 214Q95 182 105 151T139 90T205 42T305 24Q352 24 386 62T420 155Q420 198 398 233T340 281Q284 295 266 300Q261 301 239 306T206 314T174 325T141 343T112 367T85 402Q55 451 55 507Z"></path><path stroke-width="1" id="MJMAIN-68" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 124T102 167T103 217T103 272T103 329Q103 366 103 407T103 482T102 542T102 586T102 603Q99 622 88 628T43 637H25V660Q25 683 27 683L37 684Q47 685 66 686T103 688Q120 689 140 690T170 693T181 694H184V367Q244 442 328 442Q451 442 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path stroke-width="1" id="MJMAIN-61" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"></path><path stroke-width="1" id="MJMAIN-6B" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T97 124T98 167T98 217T98 272T98 329Q98 366 98 407T98 482T98 542T97 586T97 603Q94 622 83 628T38 637H20V660Q20 683 22 683L32 684Q42 685 61 686T98 688Q115 689 135 690T165 693T176 694H179V463L180 233L240 287Q300 341 304 347Q310 356 310 364Q310 383 289 385H284V431H293Q308 428 412 428Q475 428 484 431H489V385H476Q407 380 360 341Q286 278 286 274Q286 273 349 181T420 79Q434 60 451 53T500 46H511V0H505Q496 3 418 3Q322 3 307 0H299V46H306Q330 48 330 65Q330 72 326 79Q323 84 276 153T228 222L176 176V120V84Q176 65 178 59T189 49Q210 46 238 46H254V0H246Q231 3 137 3T28 0H20V46H36Z"></path><path stroke-width="1" id="MJMAIN-70" d="M36 -148H50Q89 -148 97 -134V-126Q97 -119 97 -107T97 -77T98 -38T98 6T98 55T98 106Q98 140 98 177T98 243T98 296T97 335T97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 61 434T98 436Q115 437 135 438T165 441T176 442H179V416L180 390L188 397Q247 441 326 441Q407 441 464 377T522 216Q522 115 457 52T310 -11Q242 -11 190 33L182 40V-45V-101Q182 -128 184 -134T195 -145Q216 -148 244 -148H260V-194H252L228 -193Q205 -192 178 -192T140 -191Q37 -191 28 -194H20V-148H36ZM424 218Q424 292 390 347T305 402Q234 402 182 337V98Q222 26 294 26Q345 26 384 80T424 218Z"></path><path stroke-width="1" id="MJMAIN-72" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z"></path><path stroke-width="1" id="MJMAIN-34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path stroke-width="1" id="MJMAIN-35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path><path stroke-width="1" id="MJMAIN-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path stroke-width="1" id="MJMAIN-2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path><path stroke-width="1" id="MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="MJMAIN-39" d="M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z"></path><path stroke-width="1" id="MJMAIN-44" d="M130 622Q123 629 119 631T103 634T60 637H27V683H228Q399 682 419 682T461 676Q504 667 546 641T626 573T685 470T708 336Q708 210 634 116T442 3Q429 1 228 0H27V46H60Q102 47 111 49T130 61V622ZM593 338Q593 439 571 501T493 602Q439 637 355 637H322H294Q238 637 234 628Q231 624 231 344Q231 62 232 59Q233 49 248 48T339 46H350Q456 46 515 95Q561 133 577 191T593 338Z"></path><path stroke-width="1" id="MJMAIN-69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"></path><path stroke-width="1" id="MJMAIN-63" d="M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z"></path><path stroke-width="1" id="MJMAIN-24" d="M162 187Q162 164 146 149T109 133H103V130Q108 115 115 105Q122 92 131 82T150 64T170 52T190 44T206 40T220 37L227 36V313Q190 320 162 335Q116 358 86 404T55 508Q55 567 85 614T165 685Q186 696 225 704H227V750H273V704L286 703Q369 690 413 631Q441 588 444 531Q444 514 443 509Q439 490 425 479T391 468Q368 468 353 483T337 522Q337 546 353 560T390 575L394 576V578Q386 599 372 614T342 637T314 649T288 656L273 658V408L288 405Q329 394 355 376Q396 348 420 300T444 199Q444 130 408 76T313 1Q286 -9 276 -9H273V-56H227V-10H221Q202 -6 193 -4T155 11T108 41T74 94T55 176V182Q55 227 95 238Q103 240 108 240Q129 240 145 226T162 187ZM225 657Q219 657 204 651T169 632T135 594T121 538Q121 512 131 491T156 457T187 435T213 423T227 420V539Q227 657 225 657ZM378 169Q378 230 339 265T274 301Q273 301 273 169V37Q324 50 351 87T378 169Z"></path><path stroke-width="1" id="MJMAIN-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></defs></svg></div><div id="MathJax_Message" style="display: none;"></div>
+
+<noscript>
+  <div role="alert" class="ic-flash-static ic-flash-error">
+    <div class="ic-flash__icon" aria-hidden="true">
+      <i class="icon-warning"></i>
+    </div>
+    <h1> To access this site, you must enable JavaScript.</h1>
+  </div>
+</noscript>
+
+
+
+
+<div id="flash_message_holder"></div>
+<div id="flash_screenreader_holder" role="alert" aria-live="assertive" aria-relevant="additions" class="screenreader-only" aria-atomic="true"></div>
+
+<div id="application" class="ic-app ">
+  
+
+
+
+
+<header id="mobile-header" class="no-print">
+  <button type="button" class="Button Button--icon-action-rev Button--large mobile-header-hamburger">
+    <i class="icon-solid icon-hamburger"></i>
+    <span id="mobileHeaderInboxUnreadBadge" class="menu-item__badge" style="min-width: 0; top: 12px; height: 12px; right: 6px; display:none;"></span>
+    <span class="screenreader-only">Global Navigation Menu</span>
+  </button>
+  <div class="mobile-header-space"></div>
+    <a class="mobile-header-title expandable" href="https://learning.unisg.ch/courses/26395" role="button" aria-controls="mobileContextNavContainer">
+      <div>4,202,1.00</div>
+        <div>4: Review</div>
+    </a>
+
+  <div id="nutrition_facts_mobile_container"></div>
+
+
+    <div class="mobile-header-space"></div>
+    <button type="button" class="Button Button--icon-action-rev Button--large mobile-header-arrow" aria-label="Navigation menu">
+      <i class="icon-arrow-open-down" id="mobileHeaderArrowIcon"></i>
+    </button>
+</header>
+<nav id="mobileContextNavContainer" aria-expanded="false"><div></div></nav>
+
+<header id="header" class="ic-app-header no-print " aria-label="Global Header">
+  <a href="#content" id="skip_navigation_link">Skip to content</a>
+  <div role="region" class="ic-app-header__main-navigation" aria-label="Global navigation">
+      <div class="ic-app-header__logomark-container">
+        <a href="https://learning.unisg.ch/" class="ic-app-header__logomark">
+          <span class="screenreader-only">Dashboard</span>
+        </a>
+      </div>
+    <ul id="menu" class="ic-app-header__menu-list">
+        <li class="menu-item ic-app-header__menu-list-item ">
+          <a id="global_nav_profile_link" role="button" href="https://learning.unisg.ch/profile/settings" class="ic-app-header__menu-list-link">
+            <div class="menu-item-icon-container">
+              <div aria-hidden="true" class="fs-exclude ic-avatar ">
+                <img src="4_%20Review_%20Microeconomics%20III_files/ee3000ab-a7d1-47f1-8f77-702f3e39129e.png" alt="Killian Borgeaud">
+              </div>
+              <span class="menu-item__badge"></span>
+            </div>
+            <div class="menu-item__text">
+              Account
+            </div>
+          </a>
+        </li>
+      <li class="ic-app-header__menu-list-item ">
+        <a id="global_nav_dashboard_link" href="https://learning.unisg.ch/" class="ic-app-header__menu-list-link">
+          <div class="menu-item-icon-container" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--dashboard" version="1.1" x="0" y="0" viewBox="0 0 280 200" enable-background="new 0 0 280 200" xml:space="preserve"><path d="M273.09,180.75H197.47V164.47h62.62A122.16,122.16,0,1,0,17.85,142a124,124,0,0,0,2,22.51H90.18v16.29H6.89l-1.5-6.22A138.51,138.51,0,0,1,1.57,142C1.57,65.64,63.67,3.53,140,3.53S278.43,65.64,278.43,142a137.67,137.67,0,0,1-3.84,32.57ZM66.49,87.63,50.24,71.38,61.75,59.86,78,76.12Zm147,0L202,76.12l16.25-16.25,11.51,11.51ZM131.85,53.82v-23h16.29v23Zm15.63,142.3a31.71,31.71,0,0,1-28-16.81c-6.4-12.08-15.73-72.29-17.54-84.25a8.15,8.15,0,0,1,13.58-7.2c8.88,8.21,53.48,49.72,59.88,61.81a31.61,31.61,0,0,1-27.9,46.45ZM121.81,116.2c4.17,24.56,9.23,50.21,12,55.49A15.35,15.35,0,1,0,161,157.3C158.18,152,139.79,133.44,121.81,116.2Z"></path></svg>
+
+          </div>
+          <div class="menu-item__text">
+            Dashboard
+          </div>
+        </a>
+      </li>
+        <li class="menu-item ic-app-header__menu-list-item ic-app-header__menu-list-item--active" aria-current="page">
+          <a id="global_nav_courses_link" role="button" href="https://learning.unisg.ch/courses" class="ic-app-header__menu-list-link">
+            <div class="menu-item-icon-container" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--courses" version="1.1" x="0" y="0" viewBox="0 0 280 259" enable-background="new 0 0 280 259" xml:space="preserve"><path d="M73.31,198c-11.93,0-22.22,8-24,18.73a26.67,26.67,0,0,0-.3,3.63v.3a22,22,0,0,0,5.44,14.65,22.47,22.47,0,0,0,17.22,8H200V228.19h-134V213.08H200V198Zm21-105.74h90.64V62H94.3ZM79.19,107.34V46.92H200v60.42Zm7.55,30.21V122.45H192.49v15.11ZM71.65,16.71A22.72,22.72,0,0,0,49,39.36V190.88a41.12,41.12,0,0,1,24.32-8h157V16.71ZM33.88,39.36A37.78,37.78,0,0,1,71.65,1.6H245.36V198H215.15v45.32h22.66V258.4H71.65a37.85,37.85,0,0,1-37.76-37.76Z"></path></svg>
+
+            </div>
+            <div class="menu-item__text">
+              Courses
+            </div>
+          </a>
+        </li>
+        <li class="menu-item ic-app-header__menu-list-item ">
+          <a id="global_nav_groups_link" role="button" href="https://learning.unisg.ch/groups" class="ic-app-header__menu-list-link">
+            <div class="menu-item-icon-container" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--groups" viewBox="0 0 200 135"><path d="M134.5 129.4c0-1.1 0-19.8-6.2-31.1-4.5-8.5-16.4-12.4-35-19.2-1.7-.6-3.4-1.1-5.1-1.7v-8.5c5.6-5.1 8.5-12.4 8.5-20.3V29.4C96.6 13 83.6 0 67.2 0S37.9 13 37.9 29.4v19.2c0 7.3 3.4 14.7 8.5 20.3v8.5c-1.7.6-3.4 1.1-5.1 1.7-18.6 6.2-30.5 10.7-35 19.2C0 109.6 0 128.8 0 129.4c0 3.4 2.3 5.6 5.6 5.6h123.7c3.5 0 5.7-2.3 5.2-5.6zm-123.2-5.7c.6-5.6 1.7-14.7 3.4-19.8C17 98.8 30 94.3 43.5 89.8c2.8-1.1 5.6-2.3 9-3.4 2.3-.6 4-2.8 4-5.1V66.7c0-1.7-.6-3.4-1.7-4.5-4-3.4-6.2-8.5-6.2-13.6V29.4c0-10.2 7.9-18.1 18.1-18.1s18.1 7.9 18.1 18.1v19.2c0 5.1-2.3 10.2-6.2 13.6-1.1 1.1-1.7 2.8-1.7 4.5v14.7c0 2.3 1.7 4.5 4 5.1 2.8 1.1 6.2 2.3 9 3.4 13.6 5.1 26.6 9.6 28.8 14.1 2.8 5.1 4 13.6 4.5 19.8H11.3zM196 79.1c-2.8-6.2-11.3-9.6-22.6-13.6l-1.7-.6v-3.4c4.5-4 6.8-9.6 6.8-15.8V35c0-12.4-9.6-22-22-22s-22 10.2-22 22v10.7c0 6.2 2.3 11.9 6.8 15.8V65l-1.7.6c-7.3 2.8-13 4.5-16.9 7.3-1.7 1.1-2.3 2.8-2.3 5.1.6 1.7 1.7 3.4 3.4 4.5 7.9 4 12.4 7.3 14.1 10.7 2.3 4.5 4 10.2 5.1 18.1.6 2.3 2.8 4.5 5.6 4.5h45.8c3.4 0 5.6-2.8 5.6-5.1 0-3.9 0-24.3-4-31.6zm-42.9 25.4c-1.1-6.8-2.8-12.4-5.1-16.9-1.7-4-5.1-6.8-9.6-10.2 1.7-1.1 3.4-1.7 5.1-2.3l5.6-2.3c1.7-.6 3.4-2.8 3.4-5.1v-9.6c0-1.7-.6-3.4-2.3-4.5-2.8-1.7-4.5-5.1-4.5-8.5V34.5c0-6.2 4.5-10.7 10.7-10.7s10.7 5.1 10.7 10.7v10.7c0 3.4-1.7 6.2-4.5 8.5-1.1 1.1-2.3 2.8-2.3 4.5v10.2c0 2.3 1.1 4.5 3.4 5.1l5.6 2.3c6.8 2.3 15.3 5.6 16.4 7.9 1.7 2.8 2.8 12.4 2.8 20.9h-35.4z"></path></svg>
+
+            </div>
+            <div class="menu-item__text">
+              Groups
+            </div>
+          </a>
+        </li>
+      <li class="menu-item ic-app-header__menu-list-item ">
+        <a id="global_nav_calendar_link" href="https://learning.unisg.ch/calendar" class="ic-app-header__menu-list-link">
+          <div class="menu-item-icon-container" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--calendar" version="1.1" x="0" y="0" viewBox="0 0 280 280" enable-background="new 0 0 280 280" xml:space="preserve"><path d="M197.07,213.38h16.31V197.07H197.07Zm-16.31,16.31V180.76h48.92v48.92Zm-48.92-16.31h16.31V197.07H131.85Zm-16.31,16.31V180.76h48.92v48.92ZM66.62,213.38H82.93V197.07H66.62ZM50.32,229.68V180.76H99.24v48.92Zm146.75-81.53h16.31V131.85H197.07Zm-16.31,16.31V115.54h48.92v48.92Zm-48.92-16.31h16.31V131.85H131.85Zm-16.31,16.31V115.54h48.92v48.92ZM66.62,148.15H82.93V131.85H66.62ZM50.32,164.46V115.54H99.24v48.92ZM34,262.29H246V82.93H34ZM246,66.62V42.16A8.17,8.17,0,0,0,237.84,34H213.38v8.15a8.15,8.15,0,1,1-16.31,0V34H82.93v8.15a8.15,8.15,0,0,1-16.31,0V34H42.16A8.17,8.17,0,0,0,34,42.16V66.62Zm-8.15-48.92a24.49,24.49,0,0,1,24.46,24.46V278.6H17.71V42.16A24.49,24.49,0,0,1,42.16,17.71H66.62V9.55a8.15,8.15,0,0,1,16.31,0v8.15H197.07V9.55a8.15,8.15,0,1,1,16.31,0v8.15Z"></path></svg>
+
+          </div>
+          <div class="menu-item__text">
+            Calendar
+          </div>
+        </a>
+      </li>
+      <li class="menu-item ic-app-header__menu-list-item ">
+      <!-- TODO: Add back global search when available -->
+        <a id="global_nav_conversations_link" href="https://learning.unisg.ch/conversations" class="ic-app-header__menu-list-link">
+          <div class="menu-item-icon-container">
+            <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--inbox" version="1.1" x="0" y="0" viewBox="0 0 280 280" enable-background="new 0 0 280 280" xml:space="preserve"><path d="M91.72,120.75h96.56V104.65H91.72Zm0,48.28h80.47V152.94H91.72Zm0-96.56h80.47V56.37H91.72Zm160.94,34.88H228.52V10.78h-177v96.56H27.34A24.17,24.17,0,0,0,3.2,131.48V244.14a24.17,24.17,0,0,0,24.14,24.14H252.66a24.17,24.17,0,0,0,24.14-24.14V131.48A24.17,24.17,0,0,0,252.66,107.34Zm0,16.09a8.06,8.06,0,0,1,8,8v51.77l-32.19,19.31V123.44ZM67.58,203.91v-177H212.42v177ZM27.34,123.44H51.48v79.13L19.29,183.26V131.48A8.06,8.06,0,0,1,27.34,123.44ZM252.66,252.19H27.34a8.06,8.06,0,0,1-8-8V202l30,18H230.75l30-18v42.12A8.06,8.06,0,0,1,252.66,252.19Z"></path></svg>
+</span>
+            <span class="menu-item__badge"></span>
+          </div>
+          <div class="menu-item__text">
+            Inbox
+          </div>
+        </a>
+      </li>
+        <li class="menu-item ic-app-header__menu-list-item">
+          <a id="global_nav_history_link" role="button" href="#" class="ic-app-header__menu-list-link">
+            <div class="menu-item-icon-container" aria-hidden="true">
+              <svg viewBox="0 0 1920 1920" class="ic-icon-svg menu-item__icon svg-icon-history" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path d="M960 112.941c-467.125 0-847.059 379.934-847.059 847.059 0 467.125 379.934 847.059 847.059 847.059 467.125 0 847.059-379.934 847.059-847.059 0-467.125-379.934-847.059-847.059-847.059M960 1920C430.645 1920 0 1489.355 0 960S430.645 0 960 0s960 430.645 960 960-430.645 960-960 960m417.905-575.955L903.552 988.28V395.34h112.941v536.47l429.177 321.77-67.765 90.465z" stroke="none" stroke-width="1" fill-rule="evenodd"></path>
+</svg>
+            </div>
+            <div class="menu-item__text">
+              History
+            </div>
+          </a>
+        </li>
+        
+
+      <li class="ic-app-header__menu-list-item">
+        <a id="global_nav_help_link" role="button" class="ic-app-header__menu-list-link" data-track-category="help system" data-track-label="help button" href="#">
+          <div class="menu-item-icon-container" role="presentation">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg menu-item__icon svg-icon-help" version="1.1" x="0" y="0" viewBox="0 0 200 200" enable-background="new 0 0 200 200" xml:space="preserve" fill="currentColor"><path d="M100,127.88A11.15,11.15,0,1,0,111.16,139,11.16,11.16,0,0,0,100,127.88Zm8.82-88.08a33.19,33.19,0,0,1,23.5,23.5,33.54,33.54,0,0,1-24,41.23,3.4,3.4,0,0,0-2.74,3.15v9.06H94.42v-9.06a14.57,14.57,0,0,1,11.13-14,22.43,22.43,0,0,0,13.66-10.27,22.73,22.73,0,0,0,2.31-17.37A21.92,21.92,0,0,0,106,50.59a22.67,22.67,0,0,0-19.68,3.88,22.18,22.18,0,0,0-8.65,17.64H66.54a33.25,33.25,0,0,1,13-26.47A33.72,33.72,0,0,1,108.82,39.8ZM100,5.2A94.8,94.8,0,1,0,194.8,100,94.91,94.91,0,0,0,100,5.2m0,178.45A83.65,83.65,0,1,1,183.65,100,83.73,83.73,0,0,1,100,183.65" transform="translate(-5.2 -5.2)"></path></svg>
+
+            <span class="menu-item__badge"></span>
+          </div>
+          <div class="menu-item__text">
+            Help
+          </div>
+</a>      </li>
+    </ul>
+  </div>
+  <div class="ic-app-header__secondary-navigation">
+    <ul class="ic-app-header__menu-list">
+      <li class="menu-item ic-app-header__menu-list-item">
+        <a id="primaryNavToggle" role="button" href="#" class="ic-app-header__menu-list-link ic-app-header__menu-list-link--nav-toggle" aria-label="Minimise global navigation" title="Minimise global navigation">
+          <div class="menu-item-icon-container" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ic-icon-svg ic-icon-svg--navtoggle" version="1.1" x="0" y="0" width="40" height="32" viewBox="0 0 40 32" xml:space="preserve">
+  <path d="M39.5,30.28V2.48H37.18v27.8Zm-4.93-13.9L22.17,4,20.53,5.61l9.61,9.61H.5v2.31H30.14l-9.61,9.61,1.64,1.64Z"></path>
+</svg>
+
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div id="global_nav_tray_container"></div>
+  <div id="global_nav_tour"></div>
+</header>
+
+
+  <div id="instructure_ajax_error_box">
+    <div style="text-align: right; background-color: #fff;"><a href="#" class="close_instructure_ajax_error_box_link">Close</a></div>
+    <iframe id="instructure_ajax_error_result" src="4_%20Review_%20Microeconomics%20III_files/a.htm" style="border: 0;" title="Error"></iframe>
+  </div>
+
+  <div id="wrapper" class="ic-Layout-wrapper">
+        <div class="ic-app-nav-toggle-and-crumbs no-print">
+            <button type="button" id="courseMenuToggle" class="Button Button--link ic-app-course-nav-toggle" aria-live="polite" aria-label="Hide courses navigation menu">
+              <i class="icon-hamburger" aria-hidden="true"></i>
+            </button>
+
+          <div class="ic-app-crumbs ic-app-crumbs-enhanced-rubrics">
+              <nav id="breadcrumbs" role="navigation" aria-label="breadcrumbs"><ol><li class="home"><a href="https://learning.unisg.ch/"><span class="ellipsible"><i class="icon-home" title="Mein Dashboard"><span class="screenreader-only">Mein Dashboard</span></i></span></a></li><li><a href="https://learning.unisg.ch/courses/26395"><span class="ellipsible">4,202,1.00</span></a></li><li><a href="https://learning.unisg.ch/courses/26395/quizzes"><span class="ellipsible">Quizzes</span></a></li><li aria-current="page"><a href="https://learning.unisg.ch/courses/26395/quizzes/43169"><span class="ellipsible">4: Review</span></a></li></ol></nav>
+          </div>
+
+
+          <div id="nutrition_facts_container"></div>
+          <div class="right-of-crumbs right-of-crumbs-no-reverse">
+              
+            <div id="ai-information-mount"></div>
+          </div>
+
+        </div>
+    <div id="main" class="ic-Layout-columns">
+        <div class="ic-Layout-watermark" aria-hidden="true"></div>
+        <div id="left-side" class="ic-app-course-menu ic-sticky-on list-view" style="display: block">
+          <div id="sticky-container" class="ic-sticky-frame">
+              <span id="section-tabs-header-subtitle" class="ellipsis">Frühjahrssemester 2026</span>
+            <nav role="navigation" aria-label="Courses navigation menu"><ul id="section-tabs"><li class="section"><a id="home-link" href="https://learning.unisg.ch/courses/26395" class="home" tabindex="0">Home</a></li><li class="section"><a id="syllabus-link" href="https://learning.unisg.ch/courses/26395/assignments/syllabus" class="syllabus" tabindex="0">Syllabus</a></li><li class="section"><a id="announcements-link" href="https://learning.unisg.ch/courses/26395/announcements" class="announcements" tabindex="0">Announcements</a></li><li class="section"><a id="modules-link" href="https://learning.unisg.ch/courses/26395/modules" class="modules" tabindex="0">Modules</a></li><li class="section"><a id="assignments-link" href="https://learning.unisg.ch/courses/26395/assignments" class="assignments" tabindex="0">Assignments</a></li><li class="section"><a id="quizzes-link" href="https://learning.unisg.ch/courses/26395/quizzes" aria-current="page" class="quizzes active" tabindex="0">Quizzes</a></li><li class="section"><a id="files-link" href="https://learning.unisg.ch/courses/26395/files" class="files" tabindex="0">Files</a></li><li class="section"><a id="context_external_tool_1375-link" href="https://learning.unisg.ch/courses/26395/external_tools/1375" class="context_external_tool_1375" tabindex="0">Evaluation</a></li><li class="section"><a id="people-link" href="https://learning.unisg.ch/courses/26395/users" class="people" tabindex="0">People</a></li><li class="section"><a id="context_external_tool_1377-link" href="https://learning.unisg.ch/courses/26395/external_tools/1377" class="context_external_tool_1377" tabindex="0">Evaluation Reports</a></li><li class="section"><a id="grades-link" href="https://learning.unisg.ch/courses/26395/grades" class="grades" tabindex="0">Grades<b class="nav-badge">15</b></a></li><li class="section"><a id="context_external_tool_39116-link" href="https://learning.unisg.ch/courses/26395/external_tools/39116" class="context_external_tool_39116" tabindex="0">Course fact sheet</a></li></ul></nav>
+          </div>
+        </div>
+      <div id="not_right_side" class="ic-app-main-content">
+        <div id="content-wrapper" class="ic-Layout-contentWrapper">
+          
+          <div id="content" class="ic-Layout-contentMain" role="main">
+            
+
+
+
+
+
+<div id="quiz_show">
+
+  <header class="quiz-header">
+
+
+    <h1 id="quiz_title">
+      4: Review
+    </h1>
+
+
+    <div class="row-fluid">
+        <div id="quiz_details_wrapper" data-submitted-count=""></div>
+    </div>
+    <div class="row-fluid">
+        
+
+<!-- base href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554" -->
+<ul id="quiz_student_details">
+  <li>
+    <span class="title">Due</span>
+    <span class="value">
+        No due date
+    </span>
+  </li>
+
+  <li style="">
+    <span class="title">Points</span>
+    <span class="value">5</span>
+  </li>
+
+  <li>
+    <span class="title">Questions</span>
+    <span class="value">5</span>
+  </li>
+  
+
+  <li>
+    <span class="title">Time limit</span>
+    <span class="value">
+        None
+    </span>
+  </li>
+
+    <li>
+      <span class="title">Allowed attempts</span>
+      <span class="value">
+          Unlimited
+      </span>
+    </li>
+
+</ul>
+
+
+    </div>
+
+
+          <div class="take_quiz_button">
+            <a class="btn btn-primary" id="take_quiz_link" data-method="post" role="button" href="https://learning.unisg.ch/courses/26395/quizzes/43169/take?user_id=129477">Take the quiz again</a>
+          </div>
+
+    <div id="quiz-submission-version-table" style="height: auto; opacity: 1; display: block;">
+  <div class="desc">
+    <h3>Attempt history</h3>
+  </div>
+  <div class="ic-Table-scroll-container">
+    <table class="ic-Table ic-Table--condensed" summary="A table that shows your quiz attempt history. Each attempt is on the left side. The attempt, time, and score are across the top.">      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">Attempt</th>
+          <th scope="col">Time</th>
+          <th scope="col">Score</th>
+        </tr>
+      </thead>
+
+      <tbody>
+            
+<tr class="kept">
+  <th scope="row" class="ic-Table--header-row">
+      KEPT
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=2">
+      Attempt 2
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>9 minutes</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>5 out of 5</span>
+
+    </td>
+</tr>
+
+
+          
+<tr class="">
+  <th scope="row" class="ic-Table--header-row">
+      LATEST
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=5">
+      Attempt 5
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>1 minute</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>1 out of 5</span>
+
+    </td>
+</tr>
+
+          
+<tr class="">
+  <th scope="row" class="ic-Table--header-row">
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=4">
+      Attempt 4
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>less than 1 minute</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>2 out of 5</span>
+
+    </td>
+</tr>
+
+          
+<tr class="">
+  <th scope="row" class="ic-Table--header-row">
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=3">
+      Attempt 3
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>2 minutes</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>1 out of 5</span>
+
+    </td>
+</tr>
+
+          
+<tr class="">
+  <th scope="row" class="ic-Table--header-row">
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=2">
+      Attempt 2
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>9 minutes</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>5 out of 5</span>
+
+    </td>
+</tr>
+
+          
+<tr class="">
+  <th scope="row" class="ic-Table--header-row">
+  </th>
+  <td>
+    <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history?version=1">
+      Attempt 1
+    </a>
+  </td>
+  <td>
+    <span class="screenreader-only">Time:</span>
+    <span>1 minute</span>
+  </td>
+
+    <td>
+      
+<span class="screenreader-only">Score:</span>
+<span>4 out of 5</span>
+
+    </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  </header>
+
+  <div id="direct-share-mount-point"></div>
+  <div id="assign-to-mount-point"></div>
+
+    
+  <div class="quiz-submission ">
+
+
+<div class="quiz_score" style="display: none;">
+    Score for this attempt:
+  <span class="score_value">1</span> out of 5
+  
+    </div>
+<div>
+  Submitted 20 Apr at 18:12
+</div>
+<div class="quiz_duration" style="display: none;">
+  This attempt took 1 minute.
+</div>
+<div id="questions" class="assessment_results  show_correct_answers">
+  
+<div role="region" aria-label="Question" class="quiz_sortable question_holder " id="" style="" data-group-id="">
+  <div style="display: block; height: 1px; overflow: hidden;">&nbsp;</div>
+  <a name="question_450796"></a>
+  <div class="display_question question multiple_choice_question incorrect unanswered bordered" id="question_450796"><span class="answer_indicator incorrect" id="question_450796_arrow">Unanswered</span>
+    
+<div class="move">
+  <a tabindex="0" class="draggable-handle" role="button">
+    <i class="icon-drag-handle">
+      <span class="screenreader-only">Move To...</span>
+      <span class="accessibility-warning screenreader-only">
+        This element is a more accessible alternative to drag &amp; drop reordering. Press Enter or Space to move this question.
+      </span>
+    </i>
+  </a>
+</div>
+
+
+    <div class="header">
+      <span class="name question_name" role="heading" aria-level="2">Question 1</span>
+      <span class="question_points_holder" style="">
+        <div class="user_points">
+                0
+          <span class="points question_points"> / 1</span> pts
+        </div>
+    </span>
+    </div>
+      <div class="links" style="display: none;">
+        <a href="#" class="edit_question_link no-hover" title="Edit this question"><i class="icon-edit standalone-icon"><span class="screenreader-only">Edit this question</span></i></a>
+          <a href="#" class="delete_question_link no-hover" title="Delete this question"><i class="icon-end standalone-icon"><span class="screenreader-only">Delete this question</span></i></a>
+      </div>
+    <div style="display: none;">
+      <span class="regrade_option"></span>
+      <span class="regrade_disabled">0</span>
+      <span class="question_type">multiple_choice_question</span>
+      <span class="answer_selection_type"></span>
+        <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/questions/450796" class="update_question_url">&nbsp;</a>
+      <span class="assessment_question_id">&nbsp;</span>
+    </div>
+    <div class="text">
+      <div class="original_question_text" style="display: none;">
+        <textarea disabled="disabled" style="display: none;" name="text_after_answers" class="textarea_text_after_answers"></textarea>
+        <textarea disabled="disabled" style="display: none;" name="question_text" class="textarea_question_text">&lt;br&gt;
+
+&lt;p&gt;Is the lottery on the left a mean-preserving spread of the lottery on the right?&lt;/p&gt;
+&lt;p&gt;&lt;img src="/courses/26395/files/3780361/preview" width="400"&gt;&lt;/p&gt;
+&lt;br&gt;</textarea>
+      </div>
+      <div id="question_450796_question_text" class="question_text user_content enhanced">
+          <br>
+
+<p>Is the lottery on the left a mean-preserving spread of the lottery on the right?</p>
+<p><img src="4_%20Review_%20Microeconomics%20III_files/lotteries.png" width="400" loading="lazy"></p>
+<br>
+      </div>
+      <div class="answers">
+                <div class="answers_wrapper">
+                  
+    <div class="answer answer_for_
+         
+         
+         
+         
+          correct_answer" id="answer_43166" style="" title="no. This was the correct answer."><span class="answer_arrow info" aria-label="Correct answer" id="answer_43166_arrow"></span>
+
+
+      <span class="hidden id">43166</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-43166" name="question-450796" type="radio" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="answer_43166_arrow">&nbsp;
+      <label for="answer-43166">
+        <div class="answer_text">no</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 19px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="no">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">no</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450796</span>
+      <span class="id">43166</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">100</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+    <div class="answer answer_for_
+         
+         
+         
+         
+          " id="answer_83173" style="" title="yes.">
+
+
+      <span class="hidden id">83173</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-83173" name="question-450796" type="radio" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="question_450796_arrow">&nbsp;
+      <label for="answer-83173">
+        <div class="answer_text">yes</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 28.5px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="yes">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">yes</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450796</span>
+      <span class="id">83173</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">0</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+                </div>
+      </div>
+      <div class="after_answers">
+      </div>
+    </div>
+      
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div role="region" aria-label="Question" class="quiz_sortable question_holder " id="" style="" data-group-id="">
+  <div style="display: block; height: 1px; overflow: hidden;">&nbsp;</div>
+  <a name="question_450813"></a>
+  <div class="display_question question multiple_choice_question incorrect unanswered bordered" id="question_450813"><span class="answer_indicator incorrect" id="question_450813_arrow">Unanswered</span>
+    
+<div class="move">
+  <a tabindex="0" class="draggable-handle" role="button">
+    <i class="icon-drag-handle">
+      <span class="screenreader-only">Move To...</span>
+      <span class="accessibility-warning screenreader-only">
+        This element is a more accessible alternative to drag &amp; drop reordering. Press Enter or Space to move this question.
+      </span>
+    </i>
+  </a>
+</div>
+
+
+    <div class="header">
+      <span class="name question_name" role="heading" aria-level="2">Question 2</span>
+      <span class="question_points_holder" style="">
+        <div class="user_points">
+                0
+          <span class="points question_points"> / 1</span> pts
+        </div>
+    </span>
+    </div>
+      <div class="links" style="display: none;">
+        <a href="#" class="edit_question_link no-hover" title="Edit this question"><i class="icon-edit standalone-icon"><span class="screenreader-only">Edit this question</span></i></a>
+          <a href="#" class="delete_question_link no-hover" title="Delete this question"><i class="icon-end standalone-icon"><span class="screenreader-only">Delete this question</span></i></a>
+      </div>
+    <div style="display: none;">
+      <span class="regrade_option"></span>
+      <span class="regrade_disabled">0</span>
+      <span class="question_type">multiple_choice_question</span>
+      <span class="answer_selection_type"></span>
+        <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/questions/450813" class="update_question_url">&nbsp;</a>
+      <span class="assessment_question_id">&nbsp;</span>
+    </div>
+    <div class="text">
+      <div class="original_question_text" style="display: none;">
+        <textarea disabled="disabled" style="display: none;" name="text_after_answers" class="textarea_text_after_answers"></textarea>
+        <textarea disabled="disabled" style="display: none;" name="question_text" class="textarea_question_text">&lt;br&gt;
+
+&lt;p&gt;Does the lottery on the left first-order stochastically dominate the lottery on the right?&lt;/p&gt;
+&lt;p&gt;&lt;img src="/courses/26395/files/3781335/preview" width="400"&gt;&lt;/p&gt;
+&lt;br&gt;</textarea>
+      </div>
+      <div id="question_450813_question_text" class="question_text user_content enhanced">
+          <br>
+
+<p>Does the lottery on the left first-order stochastically dominate the lottery on the right?</p>
+<p><img src="4_%20Review_%20Microeconomics%20III_files/lotteries_002.png" width="400" loading="lazy"></p>
+<br>
+      </div>
+      <div class="answers">
+                <div class="answers_wrapper">
+                  
+    <div class="answer answer_for_
+         
+         
+         
+         
+          correct_answer" id="answer_95687" style="" title="no. This was the correct answer."><span class="answer_arrow info" aria-label="Correct answer" id="answer_95687_arrow"></span>
+
+
+      <span class="hidden id">95687</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-95687" name="question-450813" type="radio" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="answer_95687_arrow">&nbsp;
+      <label for="answer-95687">
+        <div class="answer_text">no</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 19px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="no">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">no</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450813</span>
+      <span class="id">95687</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">100</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+    <div class="answer answer_for_
+         
+         
+         
+         
+          " id="answer_64215" style="" title="yes.">
+
+
+      <span class="hidden id">64215</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-64215" name="question-450813" type="radio" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="question_450813_arrow">&nbsp;
+      <label for="answer-64215">
+        <div class="answer_text">yes</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 28.5px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="yes">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">yes</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450813</span>
+      <span class="id">64215</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">0</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+                </div>
+      </div>
+      <div class="after_answers">
+      </div>
+    </div>
+      
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div role="region" aria-label="Question" class="quiz_sortable question_holder " id="" style="" data-group-id="">
+  <div style="display: block; height: 1px; overflow: hidden;">&nbsp;</div>
+  <a name="question_450843"></a>
+  <div class="display_question question multiple_choice_question correct bordered" id="question_450843"><span class="answer_indicator correct" id="question_450843_arrow">Correct answer</span>
+    
+<div class="move">
+  <a tabindex="0" class="draggable-handle" role="button">
+    <i class="icon-drag-handle">
+      <span class="screenreader-only">Move To...</span>
+      <span class="accessibility-warning screenreader-only">
+        This element is a more accessible alternative to drag &amp; drop reordering. Press Enter or Space to move this question.
+      </span>
+    </i>
+  </a>
+</div>
+
+
+    <div class="header">
+      <span class="name question_name" role="heading" aria-level="2">Question 3</span>
+      <span class="question_points_holder" style="">
+        <div class="user_points">
+                1
+          <span class="points question_points"> / 1</span> pts
+        </div>
+    </span>
+    </div>
+      <div class="links" style="display: none;">
+        <a href="#" class="edit_question_link no-hover" title="Edit this question"><i class="icon-edit standalone-icon"><span class="screenreader-only">Edit this question</span></i></a>
+          <a href="#" class="delete_question_link no-hover" title="Delete this question"><i class="icon-end standalone-icon"><span class="screenreader-only">Delete this question</span></i></a>
+      </div>
+    <div style="display: none;">
+      <span class="regrade_option"></span>
+      <span class="regrade_disabled">0</span>
+      <span class="question_type">multiple_choice_question</span>
+      <span class="answer_selection_type"></span>
+        <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/questions/450843" class="update_question_url">&nbsp;</a>
+      <span class="assessment_question_id">&nbsp;</span>
+    </div>
+    <div class="text">
+      <div class="original_question_text" style="display: none;">
+        <textarea disabled="disabled" style="display: none;" name="text_after_answers" class="textarea_text_after_answers"></textarea>
+        <textarea disabled="disabled" style="display: none;" name="question_text" class="textarea_question_text">&lt;br&gt;
+
+&lt;p&gt;Lotteries &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ and &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;ρ&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ have the same mean and &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ is a mean-preserving spread of &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;ρ&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;.
+ Therefore, the variance of &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ is larger than the variance of &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mi&gt;ρ&lt;/mi&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;\rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;.&lt;/p&gt;
+&lt;br&gt;</textarea>
+      </div>
+      <div id="question_450843_question_text" class="question_text user_content enhanced">
+          <br>
+
+<p>Lotteries <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-1-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C0;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.332ex" height="1.455ex" style="vertical-align: -0.246ex;" viewBox="0 -520.7 573.5 626.5" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C0" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">      \pi</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></script> and <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-2-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C1;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.202ex" height="1.937ex" style="vertical-align: -0.728ex;" viewBox="0 -520.7 517.5 834" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C1" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">      \rho</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></script> have the same mean and <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-3-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C0;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.332ex" height="1.455ex" style="vertical-align: -0.246ex;" viewBox="0 -520.7 573.5 626.5" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C0" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">      \pi</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></script> is a mean-preserving spread of <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-4-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C1;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.202ex" height="1.937ex" style="vertical-align: -0.728ex;" viewBox="0 -520.7 517.5 834" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C1" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">      \rho</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></script>. Therefore, the variance of <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-5-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C0;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \pi&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.332ex" height="1.455ex" style="vertical-align: -0.246ex;" viewBox="0 -520.7 573.5 626.5" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C0" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">      \pi</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math></script> is larger than the variance of <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-6-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;&amp;#x3C1;&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      \rho&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.202ex" height="1.937ex" style="vertical-align: -0.728ex;" viewBox="0 -520.7 517.5 834" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-3C1" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">      \rho</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></script>.</p>
+<br>
+      </div>
+      <div class="answers">
+                <div class="answers_wrapper">
+                  
+    <div class="answer answer_for_
+         
+         
+         
+         
+          " id="answer_57712" style="" title="false.">
+
+
+      <span class="hidden id">57712</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-57712" name="question-450843" type="radio" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="question_450843_arrow">&nbsp;
+      <label for="answer-57712">
+        <div class="answer_text">false</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 47.5px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="false">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">false</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450843</span>
+      <span class="id">57712</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">0</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+    <div class="answer answer_for_
+         
+         
+         
+         
+         selected_answer correct_answer" id="answer_1445" style="" title="true. You selected this answer. This was the correct answer."><span class="answer_arrow correct" aria-label="Correct!" id="answer_1445_arrow"></span>
+
+
+      <span class="hidden id">1445</span>
+
+    <div class="select_answer answer_type">
+        <input id="answer-1445" name="question-450843" type="radio" checked="checked" class="question_input" aria-disabled="true" disabled="disabled" aria-describedby="answer_1445_arrow">&nbsp;
+      <label for="answer-1445">
+        <div class="answer_text">true</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 38px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="true">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">true</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">exact_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450843</span>
+      <span class="id">1445</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type" style="display:none;">
+        Between <span class="answer_range_start">0</span> and <span class="answer_range_end">0</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">100</span>
+      <div class="quiz_comment empty">
+        <div class="answer_comment"></div>
+        <div class="answer_comment_html"></div>
+      </div>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+                </div>
+      </div>
+      <div class="after_answers">
+      </div>
+    </div>
+      
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div role="region" aria-label="Question" class="quiz_sortable question_holder " id="" style="" data-group-id="">
+  <div style="display: block; height: 1px; overflow: hidden;">&nbsp;</div>
+  <a name="question_450879"></a>
+  <div class="display_question question numerical_question incorrect unanswered bordered" id="question_450879"><span class="answer_indicator incorrect" id="question_450879_arrow">Unanswered</span>
+    
+<div class="move">
+  <a tabindex="0" class="draggable-handle" role="button">
+    <i class="icon-drag-handle">
+      <span class="screenreader-only">Move To...</span>
+      <span class="accessibility-warning screenreader-only">
+        This element is a more accessible alternative to drag &amp; drop reordering. Press Enter or Space to move this question.
+      </span>
+    </i>
+  </a>
+</div>
+
+
+    <div class="header">
+      <span class="name question_name" role="heading" aria-level="2">Question 4</span>
+      <span class="question_points_holder" style="">
+        <div class="user_points">
+                0
+          <span class="points question_points"> / 1</span> pts
+        </div>
+    </span>
+    </div>
+      <div class="links" style="display: none;">
+        <a href="#" class="edit_question_link no-hover" title="Edit this question"><i class="icon-edit standalone-icon"><span class="screenreader-only">Edit this question</span></i></a>
+          <a href="#" class="delete_question_link no-hover" title="Delete this question"><i class="icon-end standalone-icon"><span class="screenreader-only">Delete this question</span></i></a>
+      </div>
+    <div style="display: none;">
+      <span class="regrade_option"></span>
+      <span class="regrade_disabled">0</span>
+      <span class="question_type">numerical_question</span>
+      <span class="answer_selection_type"></span>
+        <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/questions/450879" class="update_question_url">&nbsp;</a>
+      <span class="assessment_question_id">&nbsp;</span>
+    </div>
+    <div class="text">
+      <div class="original_question_text" style="display: none;">
+        <textarea disabled="disabled" style="display: none;" name="text_after_answers" class="textarea_text_after_answers"></textarea>
+        <textarea disabled="disabled" style="display: none;" name="question_text" class="textarea_question_text">&lt;br&gt;
+
+&lt;p&gt;Scarlett is calibrating a utility index to Scott’s preference 
+over book authors.&amp;nbsp;
+She has already set &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" form="prefix"&gt;(&lt;/mo&gt;&lt;mtext 
+mathvariant="normal"&gt;Austen&lt;/mtext&gt;&lt;mo stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;u(\text{Austen})=-3&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ and &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" form="prefix"&gt;(&lt;/mo&gt;&lt;mtext 
+mathvariant="normal"&gt;Shakespeare&lt;/mtext&gt;&lt;mo stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;45&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;u(\text{Shakespeare})=45&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;.&amp;nbsp;
+She then learns that Scott is indifferent between a book from Dickens 
+and a book in a neutral cover which has a &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mn&gt;0.1&lt;/mn&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;0.1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ chance of being written by Austen and a &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mn&gt;0.9&lt;/mn&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;0.9&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ chance of being written by Shakespeare.&amp;nbsp;
+Based on that observation, she sets &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" form="prefix"&gt;(&lt;/mo&gt;&lt;mtext 
+mathvariant="normal"&gt;Dickens&lt;/mtext&gt;&lt;mo stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation 
+encoding="application/x-tex"&gt;u(\text{Dickens})&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ equal to …&lt;/p&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;</textarea>
+      </div>
+      <div id="question_450879_question_text" class="question_text user_content enhanced">
+          <br>
+
+<p>Scarlett is calibrating a utility index to Scott’s preference over book authors.&nbsp;
+She has already set <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-7-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mtext mathvariant=&quot;normal&quot;&gt;Austen&lt;/mtext&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\text{Austen})=-3&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="16.777ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 7223.2 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><g transform="translate(389,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-41"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-75" x="750" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-73" x="1307" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-74" x="1701" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-65" x="2091" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-6E" x="2535" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="3481" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-3D" x="4887" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-2212" x="5944" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-33" x="6722" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Austen</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">      u(\text{Austen})=-3</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-7"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Austen</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u(\text{Austen})=-3</annotation></semantics></math></script> and <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-8-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mtext mathvariant=&quot;normal&quot;&gt;Shakespeare&lt;/mtext&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;45&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\text{Shakespeare})=45&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="21.304ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 9172.7 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><g transform="translate(389,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-53"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-68" x="556" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-61" x="1113" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-6B" x="1613" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-65" x="2142" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-73" x="2586" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-70" x="2981" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-65" x="3537" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-61" x="3982" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-72" x="4482" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-65" x="4875" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="5709" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-3D" x="7115" y="0"></use><g transform="translate(8171,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-34"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-35" x="500" y="0"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Shakespeare</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">      u(\text{Shakespeare})=45</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-8"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Shakespeare</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">u(\text{Shakespeare})=45</annotation></semantics></math></script>.&nbsp;
+She then learns that Scott is indifferent between a book from Dickens and a book in a neutral cover which has a <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-9-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mn&gt;0.1&lt;/mn&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      0.1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.972ex" height="1.937ex" style="vertical-align: -0.246ex;" viewBox="0 -728.2 1279.5 834" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-30"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-2E" x="500" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-31" x="779" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">      0.1</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math></script> chance of being written by Austen and a <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-10-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mn&gt;0.9&lt;/mn&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      0.9&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.972ex" height="1.937ex" style="vertical-align: -0.246ex;" viewBox="0 -728.2 1279.5 834" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-30"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-2E" x="500" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-39" x="779" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9</mn><annotation encoding="application/x-tex">      0.9</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9</mn><annotation encoding="application/x-tex">0.9</annotation></semantics></math></script> chance of being written by Shakespeare.&nbsp;
+Based on that observation, she sets <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-11-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mtext mathvariant=&quot;normal&quot;&gt;Dickens&lt;/mtext&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\text{Dickens})&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="11.45ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 4929.7 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><g transform="translate(389,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-44"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-69" x="764" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-63" x="1043" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-6B" x="1487" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-65" x="2016" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-6E" x="2460" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-73" x="3017" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="3801" y="0"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Dickens</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">      u(\text{Dickens})</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-11"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Dickens</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(\text{Dickens})</annotation></semantics></math></script> equal to …</p>
+<br>
+<br>
+<br>
+      </div>
+      <div class="answers">
+              <div>
+                  <div class="answer selected_answer wrong_answer no_answer"><span class="answer_arrow incorrect" aria-label="You Answered" id="user_answer_NaN_arrow"></span>
+                    
+<div class="form-control numerical-question-holder">
+  <input type="text" name="question_450879" class="form-control__input question_input numerical_question_input" autocomplete="off" readonly="&quot;readonly&quot;" aria-label="Numerical answer" style="width: 0px;" aria-describedby="user_answer_NaN_arrow">
+  <div class="form-control__message input-message__container hidden">
+    <i class="input-message__icon icon-warning icon-Solid" aria-hidden="true"></i>
+    <span id="numerical_input_message" class="input-message__text"></span>
+  </div>
+
+</div>
+
+                  </div>
+              </div>
+                <div class="answers_wrapper">
+                  
+    <div class="answer answer_for_
+         
+         
+         
+         
+          correct_answer" id="answer_29247" style="" title="answer_text. This was the correct answer.">
+
+
+      <span class="hidden id">29247</span>
+
+    <div class="select_answer answer_type" style="display:none;">
+      <label for="answer-29247">
+        <div class="answer_text">answer_text</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 104.5px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="answer_text">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">answer_text</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">range_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450879</span>
+      <span class="id">29247</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type">
+        Between <span class="answer_range_start">39.8</span> and <span class="answer_range_end">40.6</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">100</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+                </div>
+      </div>
+      <div class="after_answers">
+      </div>
+    </div>
+      
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div role="region" aria-label="Question" class="quiz_sortable question_holder " id="" style="" data-group-id="">
+  <div style="display: block; height: 1px; overflow: hidden;">&nbsp;</div>
+  <a name="question_450923"></a>
+  <div class="display_question question numerical_question incorrect unanswered bordered" id="question_450923"><span class="answer_indicator incorrect" id="question_450923_arrow">Unanswered</span>
+    
+<div class="move">
+  <a tabindex="0" class="draggable-handle" role="button">
+    <i class="icon-drag-handle">
+      <span class="screenreader-only">Move To...</span>
+      <span class="accessibility-warning screenreader-only">
+        This element is a more accessible alternative to drag &amp; drop reordering. Press Enter or Space to move this question.
+      </span>
+    </i>
+  </a>
+</div>
+
+
+    <div class="header">
+      <span class="name question_name" role="heading" aria-level="2">Question 5</span>
+      <span class="question_points_holder" style="">
+        <div class="user_points">
+                0
+          <span class="points question_points"> / 1</span> pts
+        </div>
+    </span>
+    </div>
+      <div class="links" style="display: none;">
+        <a href="#" class="edit_question_link no-hover" title="Edit this question"><i class="icon-edit standalone-icon"><span class="screenreader-only">Edit this question</span></i></a>
+          <a href="#" class="delete_question_link no-hover" title="Delete this question"><i class="icon-end standalone-icon"><span class="screenreader-only">Delete this question</span></i></a>
+      </div>
+    <div style="display: none;">
+      <span class="regrade_option"></span>
+      <span class="regrade_disabled">0</span>
+      <span class="question_type">numerical_question</span>
+      <span class="answer_selection_type"></span>
+        <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/questions/450923" class="update_question_url">&nbsp;</a>
+      <span class="assessment_question_id">&nbsp;</span>
+    </div>
+    <div class="text">
+      <div class="original_question_text" style="display: none;">
+        <textarea disabled="disabled" style="display: none;" name="text_after_answers" class="textarea_text_after_answers"></textarea>
+        <textarea disabled="disabled" style="display: none;" name="question_text" class="textarea_question_text">&lt;br&gt;
+
+&lt;p&gt;Anqi is calibrating a utility index to Riley’s preference over 
+monetary lotteries.&amp;nbsp;
+She has already set &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" 
+form="prefix"&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;mo
+ stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;9&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;u(\$20)=-9&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ and &lt;math display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" 
+form="prefix"&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;200&lt;/mn&gt;&lt;mo
+ stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;15&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation
+ 
+encoding="application/x-tex"&gt;u(\$200)=15&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;.&amp;nbsp;
+She then learns that Riley has the following 
+preference:&amp;nbsp;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/courses/26395/files/3781444/preview" 
+width="400"&gt;&lt;/p&gt;
+&lt;p&gt;Based on this observation, she knows that &lt;math 
+display="inline" 
+xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo
+ stretchy="true" 
+form="prefix"&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;25&lt;/mn&gt;&lt;mo
+ stretchy="true" 
+form="postfix"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation 
+encoding="application/x-tex"&gt;u(\$25)&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;
+ is more than …&lt;/p&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;</textarea>
+      </div>
+      <div id="question_450923_question_text" class="question_text user_content enhanced">
+          <br>
+
+<p>Anqi is calibrating a utility index to Riley’s preference over monetary lotteries.&nbsp;
+She has already set <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-12-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mn&gt;9&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\$20)=-9&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="13.082ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 5632.7 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-24" x="389" y="0"></use><g transform="translate(890,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-32"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-30" x="500" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="1891" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-3D" x="3297" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-2212" x="4353" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-39" x="5132" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">      u(\$20)=-9</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">u(\$20)=-9</annotation></semantics></math></script> and <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-13-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;200&lt;/mn&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;15&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\$200)=15&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="13.599ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 5855.2 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-24" x="389" y="0"></use><g transform="translate(890,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-32"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-30" x="500" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-30" x="1001" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="2391" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-3D" x="3797" y="0"></use><g transform="translate(4854,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-31"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-35" x="500" y="0"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>200</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">      u(\$200)=15</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-13"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>200</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">u(\$200)=15</annotation></semantics></math></script>.&nbsp;
+She then learns that Riley has the following preference:&nbsp;</p>
+<p><img src="4_%20Review_%20Microeconomics%20III_files/lotteries_003.png" width="400" loading="lazy"></p>
+<p>Based on this observation, she knows that <span class="MathJax_Preview" style="color: inherit;"></span><span style="font-size: 100%; display: inline-block; position: relative;" class="MathJax_SVG" id="MathJax-Element-14-Frame" tabindex="0" data-mathml="&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;prefix&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;$&lt;/mi&gt;&lt;mn&gt;25&lt;/mn&gt;&lt;mo stretchy=&quot;true&quot; form=&quot;postfix&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;      u(\$25)&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="7.013ex" height="2.66ex" style="vertical-align: -0.728ex;" viewBox="0 -832 3019.7 1145.2" role="img" focusable="false" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMATHI-75" x="0" y="0"></use><g transform="translate(739,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-28" x="0" y="0"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-24" x="389" y="0"></use><g transform="translate(890,0)"><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-32"></use><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-35" x="500" y="0"></use></g><use xlink:href="https://learning.unisg.ch/courses/26395/quizzes/43169?module_item_id=741554#MJMAIN-29" x="1891" y="0"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">      u(\$25)</annotation></semantics></math></span></span><script type="math/mml" id="MathJax-Element-14"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>$</mi><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(\$25)</annotation></semantics></math></script> is more than …</p>
+<br>
+<br>
+<br>
+      </div>
+      <div class="answers">
+              <div>
+                  <div class="answer selected_answer wrong_answer no_answer"><span class="answer_arrow incorrect" aria-label="You Answered" id="user_answer_NaN_arrow"></span>
+                    
+<div class="form-control numerical-question-holder">
+  <input type="text" name="question_450923" class="form-control__input question_input numerical_question_input" autocomplete="off" readonly="&quot;readonly&quot;" aria-label="Numerical answer" style="width: 0px;" aria-describedby="user_answer_NaN_arrow">
+  <div class="form-control__message input-message__container hidden">
+    <i class="input-message__icon icon-warning icon-Solid" aria-hidden="true"></i>
+    <span id="numerical_input_message" class="input-message__text"></span>
+  </div>
+
+</div>
+
+                  </div>
+              </div>
+                <div class="answers_wrapper">
+                  
+    <div class="answer answer_for_
+         
+         
+         
+         
+          correct_answer" id="answer_67710" style="" title="answer_text. This was the correct answer.">
+
+
+      <span class="hidden id">67710</span>
+
+    <div class="select_answer answer_type" style="display:none;">
+      <label for="answer-67710">
+        <div class="answer_text">answer_text</div>
+        <div class="answer_html"></div>
+      </label>
+    </div>
+    <div class="answer_type short_answer" style="display:none;">
+      <input name="answer_text" type="text" style="width: 104.5px; margin-bottom: 5px; color: rgb(0, 0, 0);" disabled="true" value="answer_text">
+    </div>
+    <div class="answer_match matching_answer answer_type" style="display:none;">
+      <div class="answer_match_left">answer_text</div>
+      <div class="answer_match_left_html" style="display:none;"></div>
+      <div class="answer_match_middle">&nbsp;</div>
+      <div class="answer_match_right">
+              
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div style="display: none;">
+      <span class="numerical_answer_type">range_answer</span>
+      <span class="blank_id">none</span>
+      <span class="question_id">450923</span>
+      <span class="id">67710</span>
+      <span class="match_id"></span>
+    </div>
+      <div class="numerical_exact_answer answer_type" style="display:none;">
+        <span class="answer_exact">0</span> (with margin: <span class="answer_error_margin">0</span>)
+      </div>
+      <div class="numerical_precision_answer answer_type" style="display:none;">
+        <span class="answer_approximate">
+          0
+        </span> (with precision: <span class="answer_precision">10</span>)
+      </div>
+      <div class="numerical_range_answer answer_type">
+        Between <span class="answer_range_start">0.59</span> and <span class="answer_range_end">0.61</span>
+      </div>
+    <div class="numerical_range_answer answer_type" style="display:none;">
+      <span class="answer_equation"></span>
+      <span class="margin" style="display: none;">
+        margin of error
+        <span style="font-size: 0.8em;">
+          +/-
+        </span>
+        <span class="answer_tolerance"></span>
+      </span>
+    </div>
+      <span class="answer_weight" style="display: none;">100</span>
+
+    <div class="clear"></div>
+  </div>
+
+    <div class="clear"></div>
+
+                </div>
+      </div>
+      <div class="after_answers">
+      </div>
+    </div>
+      
+    <div class="clear"></div>
+  </div>
+</div>
+
+</div>
+  <div id="update_scores">
+
+
+<div class="quiz_score" style="text-align: right; font-size: 1.2em; display: none;">
+    Quiz score:
+  <span class="score_value">1</span> out of 5
+</div>
+</div> <!-- #speed_update_scores || #update_scores -->
+</div>
+
+
+
+
+  <div id="assignment_external_tools"><div></div></div>
+
+  <div id="module_sequence_footer"><div class="module-sequence-padding"></div>
+<div class="module-sequence-footer" role="navigation" aria-label="Module Navigation">
+  <div class="module-sequence-footer-content">
+    <div class="module-sequence-footer-left">
+      
+        <span class="module-sequence-footer-button--previous"><span data-position="Popover___0" data-cid="Position Popover Tooltip" class="css-1ihz85b-position"><a dir="ltr" aria-label="Previous Module Item" aria-describedby="Tooltip___0" data-popover-trigger="true" data-position-target="Popover___0" data-cid="BaseButton Button" cursor="pointer" href="https://learning.unisg.ch/courses/26395/modules/items/741553" class="css-pmz44q-view--inlineBlock-baseButton"><span class="css-1ta5ds2-baseButton__content"><span class="css-11xkk0o-baseButton__children"><span dir="ltr" direction="row" wrap="no-wrap" class="css-198824u-view--flex-flex"><svg name="IconMiniArrowStart" viewBox="0 0 1920 1920" rotate="0" data-cid="InlineSVG SVGIcon" style="width: 1em; height: 1em;" width="1em" height="1em" aria-hidden="true" role="presentation" focusable="false" class="css-1xnn9jb-inlineSVG-svgIcon"><g role="presentation"><path d="M694.018 926.244c-27.296 18.796-27.3 49.269 0 68.067l509.836 351.074c27.296 18.797 49.424 7.18 49.424-25.959V601.13c0-33.133-22.125-44.757-49.424-25.959L694.018 926.244Z" fill-rule="evenodd"></path></g></svg> Previous</span></span></span></a></span></span>
+      
+    </div>
+    <div class="module-sequence-footer-right">
+      
+        <span class="module-sequence-footer-button--next"><span data-position="Popover___1" data-cid="Position Popover Tooltip" class="css-1ihz85b-position"><a dir="ltr" aria-label="Next Module Item" aria-describedby="Tooltip___1" data-popover-trigger="true" data-position-target="Popover___1" data-cid="BaseButton Button" cursor="pointer" href="https://learning.unisg.ch/courses/26395/modules/items/741555" class="css-pmz44q-view--inlineBlock-baseButton"><span class="css-1ta5ds2-baseButton__content"><span class="css-11xkk0o-baseButton__children"><span dir="ltr" direction="row" wrap="no-wrap" class="css-198824u-view--flex-flex">Next <svg name="IconMiniArrowEnd" viewBox="0 0 1920 1920" rotate="0" data-cid="InlineSVG SVGIcon" style="width: 1em; height: 1em;" width="1em" height="1em" aria-hidden="true" role="presentation" focusable="false" class="css-1xnn9jb-inlineSVG-svgIcon"><g role="presentation"><path d="M1225.982 926.244c27.296 18.796 27.3 49.269 0 68.067l-509.836 351.074c-27.296 18.797-49.424 7.18-49.424-25.959V601.13c0-33.133 22.125-44.757 49.424-25.959l509.836 351.074Z" fill-rule="evenodd"></path></g></svg></span></span></span></a></span></span>
+      
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+
+          </div>
+        </div>
+        <div id="right-side-wrapper" class="ic-app-main-content__secondary">
+          <aside id="right-side">
+                <div id="sidebar_content" class="rs-margin-bottom">
+      <ul class="page-action-list" style="display:none;">
+        <h2>Related items</h2>
+
+
+
+      </ul>
+    </div>
+
+        
+  <div>
+    <div style="border-bottom: 1px solid #888; font-size: 1.1em; font-weight: bold;">
+        Last attempt details:
+    </div>
+    <div>
+    <table class="summary" style="font-size: 1.1em;">
+      <tbody>
+        <tr>
+          <th>Time:</th>
+          <td>1 minute</td>
+        </tr>
+        <tr style="">
+          <th>Current score:</th>
+          <td>1 out of 5
+</td>
+        </tr>
+        <tr style="">
+          <th>Kept score:</th>
+          <td>5 out of 5</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+      <div style="margin-left: 20px; margin-top: 20px; line-height: 1.3em;">
+          5 Attempts so far<br>
+          <a href="https://learning.unisg.ch/courses/26395/quizzes/43169/history" class="icon-clock">View previous attempts</a>
+          <br>
+          Unlimited attempts<br>
+      </div>
+        <div style="margin-top: 10px; font-size: 1.2em;">
+          <a class="" data-method="post" href="https://learning.unisg.ch/courses/26395/quizzes/43169/take?user_id=129477">Take the quiz again</a><br>
+          <span style="font-size: 0.7em; padding-left: 20px;">
+            (Will keep the highest of all your scores)
+          </span>
+        </div>
+
+
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+    <div style="display:none;"><!-- Everything inside of this should always stay hidden -->
+        <div id="page_view_id">73b9f221-4891-4f71-a522-2af62774448d</div>
+    </div>
+  <div id="aria_alerts" class="hide-text affix" role="alert" aria-live="assertive"></div>
+  <div id="StudentTray__Container"></div>
+    <div class="NewUserTutorialTray__Container"></div>
+  <div id="react-router-portals"></div>
+
+
+  
+
+  <iframe src="4_%20Review_%20Microeconomics%20III_files/post_message_forwarding.htm" name="post_message_forwarding" title="post_message_forwarding" id="post_message_forwarding" sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe>
+
+
+  <script>
+    Object.assign(
+      ENV,
+      {}
+    )
+  </script>
+
+<script>
+//<![CDATA[
+(window.bundles || (window.bundles = [])).push('inst_fs_service_worker');
+//]]>
+</script>
+<script src="4_%20Review_%20Microeconomics%20III_files/CANVAS_JS_Desktop_Confing.js" defer="defer"></script>
+
+
+</div> <!-- #application -->
+
+
+<div id="nav-tray-portal" style="position: relative; z-index: 99;"></div><span dir="ltr"><span dir="ltr" data-position-content="Popover___0" class="css-xaxx46-view--inlineBlock-contextView"><span dir="ltr" class="css-bnje3t-view--block-contextView__content"><span class="css-zxcbwr-contextView__arrow"></span><span id="Tooltip___0" role="tooltip" class="css-cfm3yr-tooltip"><i class="icon-quiz"></i> 5: Warmup</span></span></span></span><span dir="ltr"><span dir="ltr" data-position-content="Popover___1" class="css-xaxx46-view--inlineBlock-contextView"><span dir="ltr" class="css-bnje3t-view--block-contextView__content"><span class="css-zxcbwr-contextView__arrow"></span><span id="Tooltip___1" role="tooltip" class="css-cfm3yr-tooltip"><i class="icon-quiz"></i> 5: Submit</span></span></span></span></body></html>

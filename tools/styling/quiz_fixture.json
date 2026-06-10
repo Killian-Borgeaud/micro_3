@@ -1,0 +1,229 @@
+{
+  "title": "Quiz Style Fixture — every question type",
+  "meta": "Visual fixture exercising every renderable quiz element · Micro III · 2026-06-03",
+  "questions": [
+    {
+      "id": 1,
+      "style": "boundary",
+      "topic": "Pratt theorem boundary",
+      "stem": "<p>Let $u,v:\\mathbb{R}\\to\\mathbb{R}$ be two utility indices ($u',v'>0$, $u'',v''<0$) and suppose the Arrow-Pratt measure satisfies $R_A^u(x)\\ge R_A^v(x)$ for every wealth $x$. Which statement does <strong>NOT</strong> follow?</p>",
+      "choices": [
+        {"letter": "A", "text": "For any common gamble, $u$'s certainty equivalent is no larger than $v$'s.", "defense": "Direct content of Pratt's theorem — more AP-averse means a lower CE for the same gamble."},
+        {"letter": "B", "text": "$u$ is a concave transformation of $v$, i.e. $u = g\\circ v$ for some increasing concave $g$.", "defense": "The equivalent characterisation in Pratt's theorem; this is implied."},
+        {"letter": "C", "text": "At every wealth, $u$ assigns a strictly larger utility number than $v$.", "defense": "Levels of a vNM index are meaningless up to affine rescaling; comparing $u(x)$ and $v(x)$ pointwise is not what the theorem says. Picked by readers who confuse 'more risk-averse' with 'higher utility'."},
+        {"letter": "D", "text": "For any common gamble, $u$'s risk premium is at least $v$'s.", "defense": "Higher CE-gap is exactly a higher risk premium; implied."}
+      ],
+      "correct": "C",
+      "explanation": "<p>Pratt's theorem links a uniformly higher $R_A$ to three equivalent statements: a lower certainty equivalent, a higher risk premium, and a concave transformation $u=g\\circ v$ (A, B, D). It says nothing about the <em>levels</em> $u(x)$ vs $v(x)$ — a vNM index is unique only up to a positive affine map, so C is not even well-posed.</p>"
+    },
+    {
+      "id": 2,
+      "style": "flaw",
+      "topic": "Law of Large Numbers / pooling",
+      "stem": "<p>A student argues: <em>'An insurer selling pandemic travel-cancellation cover is essentially risk-free: by the Law of Large Numbers, with enough policies its average payout converges to the expected payout, so it can charge the fair premium and barely hold capital.'</em> What is the flaw?</p>",
+      "choices": [
+        {"letter": "A", "text": "The LLN requires the individual losses to be (approximately) independent; a pandemic makes them strongly positively correlated, so averaging does not kill the aggregate risk.", "defense": "Correct: pooling shrinks idiosyncratic risk only when risks are independent; correlated/aggregate shocks survive averaging."},
+        {"letter": "B", "text": "The LLN never applies to insurance because payouts are not identically distributed.", "defense": "Too strong — the LLN tolerates non-identical distributions; the real failure is dependence, not heterogeneity."},
+        {"letter": "C", "text": "The fair premium is the wrong benchmark; insurers must always load for risk aversion of the insured.", "defense": "Confuses the insurer's problem with the insured's; the insurer can be treated as risk-neutral. The error is about correlation, not loading."},
+        {"letter": "D", "text": "There is no flaw; large insurers genuinely face negligible risk on such lines.", "defense": "Empirically false for correlated lines, and it ignores the dependence assumption behind the LLN."}
+      ],
+      "correct": "A",
+      "explanation": "<p>The LLN delivers convergence of the sample mean only for (weakly) independent risks. A pandemic is an aggregate shock that hits all policies at once, so the payouts are positively correlated and their average does <em>not</em> concentrate — the insurer bears undiversifiable risk. B overstates the requirement, C misplaces the issue on loading, D is simply wrong.</p>"
+    },
+    {
+      "id": 3,
+      "style": "deep-short",
+      "topic": "Risk aversion from a utility gap",
+      "stem": "<p>An agent's preferences over wealth lotteries satisfy $\\mathbb{E}[u(\\tilde w)] = u(\\mathbb{E}[\\tilde w]) - 0.02$ for one particular non-degenerate lottery $\\tilde w$. Which conclusion is warranted?</p>",
+      "choices": [
+        {"letter": "A", "text": "On this lottery the agent behaves risk-aversely; her certainty equivalent lies strictly below $\\mathbb{E}[\\tilde w]$.", "defense": "Correct: $\\mathbb{E}[u]<u(\\mathbb{E}[\\tilde w])$ is exactly risk aversion on this gamble, so $CE<\\mathbb{E}[\\tilde w]$."},
+        {"letter": "B", "text": "The agent's utility index is globally concave.", "defense": "Overreach: one lottery cannot certify global concavity; it only reveals behaviour on this gamble."},
+        {"letter": "C", "text": "The risk premium equals 0.02 in wealth units.", "defense": "Confuses a utility gap with a wealth gap — the 0.02 is in utils, not money; $RP$ requires inverting $u$."},
+        {"letter": "D", "text": "The agent is risk-neutral because the gap is small.", "defense": "Sign, not size, defines risk attitude; any strictly positive gap means risk aversion here."}
+      ],
+      "correct": "A",
+      "explanation": "<p>$\\mathbb{E}[u(\\tilde w)] < u(\\mathbb{E}[\\tilde w])$ is the definition of risk-averse behaviour on this lottery, which forces $CE<\\mathbb{E}[\\tilde w]$. It does not certify global concavity (B), the 0.02 is a utility difference not a money risk premium (C), and the sign — not the magnitude — is what matters (D).</p>"
+    },
+    {
+      "id": 4,
+      "style": "measure",
+      "topic": "Arrow-Pratt measure",
+      "stem": "<p>The local risk premium for a small zero-mean gamble of variance $\\sigma^2$ is approximately $RP \\approx \\tfrac12\\,\\sigma^2\\,R_A(w)$, where $R_A(w) = -u''(w)/u'(w)$. The factor $R_A(w)$ itself measures:</p>",
+      "choices": [
+        {"letter": "A", "text": "The curvature of $u$ normalised by its slope — how fast marginal utility falls per unit of marginal utility, i.e. local aversion to risk.", "defense": "Correct: $-u''/u'$ is curvature scaled by slope, the affine-invariant local risk-aversion intensity."},
+        {"letter": "B", "text": "The variance of the agent's wealth.", "defense": "Variance is $\\sigma^2$, a property of the gamble, not of $u$; confuses the two factors in the product."},
+        {"letter": "C", "text": "The slope of the utility index at $w$.", "defense": "That is $u'(w)$ alone; $R_A$ also involves $u''$ and is a ratio."},
+        {"letter": "D", "text": "The agent's certainty equivalent.", "defense": "The CE is an outcome of the whole gamble, not the local coefficient multiplying the variance."}
+      ],
+      "correct": "A",
+      "explanation": "<p>$R_A=-u''/u'$ is the second derivative normalised by the first, which makes it invariant to positive affine rescaling of $u$ and interpretable as the local intensity of risk aversion. The variance $\\sigma^2$ (B) is the gamble's contribution; $u'$ (C) is only the slope; the CE (D) is a derived quantity.</p>"
+    },
+    {
+      "id": 5,
+      "style": "bridge",
+      "topic": "Jensen ↔ risk aversion ↔ SOSD",
+      "stem": "<p>A risk-averse agent is offered the choice between wealth $\\tilde x$ and a mean-preserving spread $\\tilde y$ of $\\tilde x$. She rejects $\\tilde y$. Which single mechanical fact ties her concave $u$ to this ranking?</p>",
+      "choices": [
+        {"letter": "A", "text": "Because $\\tilde y$ is a mean-preserving spread of $\\tilde x$, it is second-order stochastically dominated by $\\tilde x$, and every concave $u$ gives lower expected utility to an SOSD-dominated lottery — exactly Jensen's inequality applied to the spread.", "defense": "Correct: MPS ⇒ $\\tilde x$ SOSD $\\tilde y$ ⇒ $\\mathbb{E}[u(\\tilde x)]\\ge\\mathbb{E}[u(\\tilde y)]$ for all concave $u$; the concavity step is Jensen."},
+        {"letter": "B", "text": "Because $\\tilde x$ first-order stochastically dominates $\\tilde y$, so it is preferred by every increasing $u$.", "defense": "False: an MPS keeps the mean fixed, so there is no FOSD — FOSD would require more mass higher up, which a pure spread does not provide."},
+        {"letter": "C", "text": "Because the two lotteries have the same variance, the agent is indifferent and breaks ties toward $\\tilde x$.", "defense": "An MPS strictly raises variance; they are not equal-variance, and risk aversion is about the spread, not a tie-break."},
+        {"letter": "D", "text": "Because risk aversion means variance aversion, and $\\tilde y$ has lower variance.", "defense": "Doubly wrong: an MPS raises variance, and risk aversion is not the same as variance aversion in general."}
+      ],
+      "correct": "A",
+      "explanation": "<p>The bridge: 'mean-preserving spread', 'second-order stochastic dominance', and 'concave utility' are three faces of one inequality. An MPS is the defining operation behind SOSD; an SOSD-dominated lottery yields weakly lower expected utility for <em>every</em> concave $u$; and the concavity step is precisely Jensen. B invokes FOSD (impossible under equal means), C and D mishandle the variance.</p>",
+      "connection": "Mean-preserving spread (module 4) ⇒ SOSD ranking (module 4) ⇒ lower $\\mathbb{E}[u]$ for concave $u$ via Jensen (module 3). One inequality, three names."
+    },
+    {
+      "id": 6,
+      "style": "multi-select",
+      "topic": "Independence axiom",
+      "stem": "<p>Which of the following are <em>consequences</em> of the vNM Independence axiom (holding the other axioms fixed)? <strong>Select all that apply.</strong></p>",
+      "choices": [
+        {"letter": "A", "text": "Indifference curves over lotteries are straight lines on the probability simplex.", "defense": "Yes — linearity of indifference curves on the simplex is the geometric signature of Independence."},
+        {"letter": "B", "text": "Preferences admit an expected-utility (linear-in-probabilities) representation, given completeness, transitivity, and continuity.", "defense": "Yes — Independence is the axiom that turns an ordinal representation into a linear (vNM) one."},
+        {"letter": "C", "text": "The agent's preferences are continuous.", "defense": "No — continuity is a separate axiom; Independence neither implies nor is implied by it."},
+        {"letter": "D", "text": "The agent is risk-averse.", "defense": "No — Independence is consistent with any risk attitude; curvature of $u$ is unrestricted by it."}
+      ],
+      "correct": ["A", "B"],
+      "explanation": "<p>Independence delivers the linear structure: straight indifference lines on the simplex (A) and, together with the other axioms, the expected-utility representation (B). Continuity (C) is an independent axiom, and risk attitude (D) is governed by the curvature of $u$, which Independence leaves free.</p>"
+    },
+    {
+      "id": 7,
+      "style": "numeric",
+      "topic": "Risk premium → Arrow-Pratt inversion",
+      "stem": "<p>For a small zero-mean gamble of variance $\\sigma^2 = 4$, an agent's risk premium is $RP = 0.10$ (wealth units). Using $RP \\approx \\tfrac12\\sigma^2 R_A(w)$, her absolute risk aversion $R_A(w)$ at that wealth is:</p>",
+      "choices": [
+        {"letter": "A", "text": "0.025", "defense": "Result of dividing by $\\sigma^2$ but forgetting the factor $\\tfrac12$ inverts to a $\\times 2$ — off by 2."},
+        {"letter": "B", "text": "0.05", "defense": "Correct: $0.10 = \\tfrac12(4)R_A = 2R_A \\Rightarrow R_A = 0.05$."},
+        {"letter": "C", "text": "0.10", "defense": "Reading $RP$ as $R_A$ directly — ignores the $\\tfrac12\\sigma^2$ factor entirely."},
+        {"letter": "D", "text": "0.20", "defense": "Multiplying by $\\sigma^2$ instead of dividing — wrong direction of the formula."}
+      ],
+      "correct": "B",
+      "explanation": "<p>Invert the approximation: $RP = \\tfrac12\\sigma^2 R_A \\Rightarrow R_A = 2\\,RP/\\sigma^2 = 2(0.10)/4 = 0.05$. The item tests which way the formula pushes — distractors encode the common sign/factor slips, not arithmetic.</p>"
+    },
+    {
+      "id": 8,
+      "style": "numeric-entry",
+      "topic": "Certainty equivalent",
+      "stem": "<p>An agent with utility index $u(x)=\\sqrt{x}$ over final wealth faces a 50/50 lottery paying 64 or 144. Report her certainty equivalent (3 significant figures).</p>",
+      "answer": 100,
+      "tolerance": 0.5,
+      "unit": "",
+      "placeholder": "e.g. 100",
+      "explanation": "<p>$\\mathbb{E}[u] = \\tfrac12\\sqrt{64} + \\tfrac12\\sqrt{144} = \\tfrac12(8)+\\tfrac12(12) = 10$, so $CE = u^{-1}(10) = 10^2 = 100$. Since $\\mathbb{E}[\\tilde w] = 104$, the risk premium is $104-100 = 4$ — strictly positive, as required for a concave $u$.</p>"
+    },
+    {
+      "id": 9,
+      "style": "dropdown",
+      "topic": "Insurance comparative statics (DARA)",
+      "stem": "<p>Edna has utility $u(m)=\\ln m$, so her absolute risk aversion is $R_A(m)=1/m$. Holding the loss and its probability fixed, if her initial wealth rises, her optimal deductible {{b1}}, because her utility exhibits {{b2}} absolute risk aversion.</p>",
+      "blanks": [
+        {"id": "b1", "options": ["increases", "decreases", "stays constant"], "correct": "increases",
+         "defense": "A wealthier DARA agent is locally less risk-averse, so she retains more risk — a larger deductible."},
+        {"id": "b2", "options": ["decreasing", "increasing", "constant"], "correct": "decreasing",
+         "defense": "$R_A(m)=1/m$ falls as $m$ rises — the definition of decreasing (DARA)."}
+      ],
+      "explanation": "<p>$\\ln$ utility has $R_A(m)=1/m$, which falls as wealth grows: decreasing absolute risk aversion. A locally less risk-averse agent buys less coverage, i.e. chooses a higher deductible. Selecting 'decreases / increasing' is the classic DARA↔IARA reversal.</p>"
+    },
+    {
+      "id": 10,
+      "style": "graph",
+      "topic": "Insurance wealth diagram",
+      "stem": "<p>The wealth diagram below plots contingent wealth $(w_1,w_2)$ — wealth in the loss state on the horizontal axis, wealth in the no-loss state on the vertical — for an agent with $W_0 = 300$, loss $L = 240$, loss probability $p = 0.25$. The straight line through the endowment is the insurer's zero-profit (fair-odds) line. Which marked point is <strong>full insurance</strong>?</p>",
+      "figure": {
+        "id": "fig-q10",
+        "title": "",
+        "caption": "45° line = certainty; fair-odds line has slope $-p/(1-p)$ through the endowment.",
+        "params": {"W0": 300, "L": 240, "p": 0.25},
+        "x_range": [0, 300],
+        "n_points": 2,
+        "x_label": "wealth if loss, w_1",
+        "y_label": "wealth if no loss, w_2",
+        "curves": [
+          {"name": "45° certainty line", "expr": "k", "color": "#024950"},
+          {"name": "fair-odds line",     "expr": "W0 - (p/(1-p))*(k - (W0 - L))", "color": "#964734"}
+        ],
+        "markers": [
+          {"type": "label_point", "x": "W0 - L", "y": "W0", "label": "A", "color": "#003135"},
+          {"type": "intersection", "curves": [0, 1], "label": "B", "color": "#003135"}
+        ]
+      },
+      "choices": [
+        {"letter": "A", "text": "Point A — the endowment $(60,\\,300)$, with no policy bought.", "defense": "A is the no-insurance point: full loss exposure, off the 45° line. Picked if 'full insurance' is read as 'full wealth in the good state'."},
+        {"letter": "B", "text": "Point B — where the fair-odds line crosses the 45° certainty line, at $(240,\\,240)$.", "defense": "Correct: full insurance equalises wealth across states (on the 45° line); at fair odds that point is $W_0 - pL = 240$."},
+        {"letter": "C", "text": "Any point on the 45° line is full insurance regardless of the premium.", "defense": "Equal wealth is necessary but the contract must lie on the budget (fair-odds) line; only the intersection is feasible here."},
+        {"letter": "D", "text": "Point A reflected across the vertical axis.", "defense": "Geometrically unmotivated — reflection does not correspond to any insurance contract."}
+      ],
+      "correct": "B",
+      "explanation": "<p>Full insurance means equal wealth in both states, i.e. a point on the 45° line; the agent must also stay on the fair-odds budget line, so the unique full-insurance contract is the intersection B at $(240,240)$, where wealth equals $W_0 - pL$. A is the endowment (no cover), C ignores the budget constraint, D is meaningless.</p>"
+    },
+    {
+      "id": 11,
+      "style": "derivation-justify",
+      "topic": "Arrow-Pratt approximation",
+      "stem": "<p>The local risk-premium approximation is derived below for a small zero-mean gamble $\\tilde\\varepsilon$ with variance $\\sigma^2$. Which operation justifies line (3)?</p>",
+      "derivation": [
+        "\\mathbb{E}[u(w+\\tilde\\varepsilon)] = u(w - RP)",
+        "\\mathbb{E}[u(w+\\tilde\\varepsilon)] \\approx u(w) + \\tfrac12 \\sigma^2 u''(w)",
+        "u(w) - RP\\,u'(w) \\approx u(w) + \\tfrac12 \\sigma^2 u''(w)",
+        "RP \\approx -\\tfrac12 \\sigma^2 \\frac{u''(w)}{u'(w)} = \\tfrac12 \\sigma^2 R_A(w)"
+      ],
+      "highlight": 3,
+      "choices": [
+        {"letter": "A", "text": "A first-order Taylor expansion of the right-hand side $u(w - RP)$ about $w$, giving $u(w) - RP\\,u'(w)$.", "defense": "Correct: line (3) replaces the LHS of line (1) with its first-order expansion, matching the second-order expansion of the expectation."},
+        {"letter": "B", "text": "A second-order Taylor expansion of $u(w - RP)$, keeping the $RP^2$ term.", "defense": "Only first order in $RP$ is kept ($RP$ is small of order $\\sigma^2$); the $RP^2$ term is higher order and dropped."},
+        {"letter": "C", "text": "Imposing risk neutrality, $u'' = 0$.", "defense": "$u''$ is retained on the right of line (3); no risk-neutrality is imposed."},
+        {"letter": "D", "text": "Taking the expectation of both sides over $\\tilde\\varepsilon$.", "defense": "The expectation was already taken in line (2); line (3) only expands the certainty-equivalent side."}
+      ],
+      "correct": "A",
+      "explanation": "<p>Line (1) equates the gamble's expected utility to the utility of the certainty equivalent $w-RP$. Line (2) is the second-order expansion of the expectation. Line (3) is obtained by expanding the <em>other</em> side, $u(w-RP)\\approx u(w)-RP\\,u'(w)$ (first order in the small quantity $RP$), so the two can be matched and solved for $RP$ in line (4).</p>"
+    },
+    {
+      "id": 12,
+      "style": "mtf-cluster",
+      "topic": "Risk attitudes (mixed)",
+      "setup": "<p>An agent has a twice-differentiable utility index $u:\\mathbb{R}\\to\\mathbb{R}$ with $u'>0$ and $u''<0$ everywhere. Evaluate each statement independently.</p>",
+      "statements": [
+        {"letter": "A", "text": "She prefers receiving $\\mathbb{E}[\\tilde x]$ with certainty to playing any non-degenerate lottery $\\tilde x$.", "true": true,
+         "defense": "Concavity + Jensen: $u(\\mathbb{E}[\\tilde x]) > \\mathbb{E}[u(\\tilde x)]$ for every non-degenerate $\\tilde x$. This is exactly risk aversion."},
+        {"letter": "B", "text": "Her risk premium for a fixed small gamble is the same at every wealth level.", "true": false,
+         "defense": "That is CARA, a special case. $u''<0$ alone says nothing about how $R_A(w)$ varies with $w$. Picked by students who equate risk aversion with constant ARA."},
+        {"letter": "C", "text": "Replacing $u$ by $a\\,u + b$ with $a>0$ leaves her Arrow-Pratt measure $R_A$ unchanged.", "true": true,
+         "defense": "$-u''/u'$ is invariant to positive affine rescaling; the vNM index is unique only up to such maps."},
+        {"letter": "D", "text": "She weakly prefers a mean-preserving spread of her wealth.", "true": false,
+         "defense": "A risk-averse agent <em>dislikes</em> a mean-preserving spread (it is SOSD-dominated). Direction-of-preference trap."}
+      ],
+      "explanation": "<p>The cluster targets four recurring risk-aversion confusions: (i) risk aversion is Jensen on a concave $u$; (ii) $u''<0$ does not imply CARA / wealth-independent risk premium; (iii) affine-invariance of Arrow-Pratt and the uniqueness of the vNM index; (iv) the sign of preference over a mean-preserving spread.</p>"
+    },
+    {
+      "type": "chain",
+      "setup": "<p><strong>Setup.</strong> Two equally likely states, $A$ and $B$ (flat prior $P(A)=P(B)=0.5$). Each agent privately observes a binary signal that matches the true state with accuracy $q = \\tfrac{4}{7}$, i.e. $P(s_A\\mid A) = P(s_B\\mid B) = \\tfrac47$. Agents act in sequence, each choosing the state they think more likely after seeing their own signal and all earlier actions.</p>",
+      "questions": [
+        {
+          "id": 13,
+          "style": "numeric-entry",
+          "topic": "Bayesian posterior from one signal",
+          "stem": "<p>Agent 1 observes signal $s_A$. From the flat prior, what is her posterior $P(A \\mid s_A)$? Report to 3 significant figures.</p>",
+          "answer": 0.571,
+          "tolerance": 0.002,
+          "unit": "",
+          "placeholder": "e.g. 0.571",
+          "explanation": "<p>$P(A\\mid s_A) = \\dfrac{P(s_A\\mid A)P(A)}{P(s_A\\mid A)P(A) + P(s_A\\mid B)P(B)} = \\dfrac{\\tfrac47\\cdot\\tfrac12}{\\tfrac47\\cdot\\tfrac12 + \\tfrac37\\cdot\\tfrac12} = \\dfrac{4/7}{7/7} = \\tfrac47 \\approx 0.571$. With a flat prior the posterior equals the signal accuracy $q$.</p>"
+        },
+        {
+          "id": 14,
+          "style": "dropdown",
+          "topic": "Information cascade onset",
+          "stem": "<p>Agent 1's choice of $A$ reveals her $s_A$ signal. Agent 2 then sees that action and draws her own signal. If agent 2's private signal is $s_B$, her posterior on the two states is {{b1}}, so she rationally {{b2}}, and the public history remains informative for agent 3.</p>",
+          "blanks": [
+            {"id": "b1", "options": ["back to 0.5 each (tied)", "still favouring A", "now favouring B"], "correct": "back to 0.5 each (tied)",
+             "defense": "One $s_A$ and one $s_B$ from a flat prior cancel exactly, returning the posterior to 0.5/0.5."},
+            {"id": "b2", "options": ["follows her own signal (chooses B)", "copies agent 1 (chooses A)", "abstains"], "correct": "follows her own signal (chooses B)",
+             "defense": "At a genuine tie the tie-breaking convention has her act on her own signal, so she chooses B — revealing it and keeping the history informative."}
+          ],
+          "explanation": "<p>With a symmetric signal and flat prior, opposing signals cancel: after $s_A$ (agent 1) and $s_B$ (agent 2) the posterior is back to 0.5/0.5. Agent 2 breaks the tie on her own signal and chooses $B$, so her signal is revealed and agent 3 still learns from the history — no cascade yet. A cascade needs the running signal count to differ by 2.</p>"
+        }
+      ]
+    }
+  ]
+}

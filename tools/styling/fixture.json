@@ -1,0 +1,67 @@
+{
+  "title": "Style Test Lecture — Visual Fixture",
+  "meta": "Microeconomics III — sample content exercising every renderable element · 2026-06-03",
+  "sections": [
+    {
+      "id": "sec-typography",
+      "title": "Typography & Inline Elements",
+      "html": "<p>This section exercises basic prose rendering: paragraph spacing, line height, and inline math. A <strong>lottery</strong> is a probability vector $\\pi \\in \\Delta X$ over the finite outcome set $X = \\{x_1, \\dots, x_n\\}$, and a <strong>utility index</strong> is a function $u: X \\to \\mathbb{R}$. Expected utility is the scalar product $\\mathbb{E}_\\pi[u] = \\pi \\cdot u$.</p><p>A second paragraph follows. It should sit at a comfortable distance from the first, with line height tuned for sustained reading. Inline emphasis can be <em>italic</em> or <strong>bold</strong>; inline code looks like <code>renderFigure(spec, id)</code>.</p><h3>A subsection</h3><p>The third-level heading above should be distinct from the section title but clearly subordinate. Ordered lists below:</p><ol><li>First item — a risk-averse agent has a concave utility index, $u'' < 0$.</li><li>Second item — the certainty equivalent solves $u(\\mathrm{CE}) = \\mathbb{E}[u(x)]$.</li><li>Third item — the risk premium is the gap $\\rho = \\mathbb{E}[x] - \\mathrm{CE} > 0$.</li></ol><p>Unordered lists:</p><ul><li>Bullet one</li><li>Bullet two with a longer line that may wrap onto a second visual row depending on the column width</li><li>Bullet three</li></ul>"
+    },
+    {
+      "id": "sec-callouts",
+      "title": "Callouts",
+      "html": "<p>Two callout styles are used throughout: the <em>key concept</em> box highlights a definition or result the reader must internalize, and the <em>example</em> box gives a concrete illustration or worked numeric case.</p><div class=\"key-concept\"><strong>Key concept.</strong> The certainty equivalent $\\mathrm{CE}$ of a money lottery $x$ is the sure wealth whose utility equals the lottery's expected utility: $u(\\mathrm{CE}) = \\mathbb{E}[u(x)]$. Because $u$ is strictly increasing it is invertible, so $\\mathrm{CE} = u^{-1}\\big(\\mathbb{E}[u(x)]\\big)$.</div><p>A short paragraph between callouts. The vertical rhythm should keep callouts visually grouped with the prose that introduces them, not floating.</p><div class=\"example\"><strong>Example.</strong> With $u(x) = \\sqrt{x}$ and a 50/50 lottery on $\\{0, 100\\}$, expected utility is $\\mathbb{E}[u] = \\tfrac12\\sqrt{0} + \\tfrac12\\sqrt{100} = 5$. The certainty equivalent solves $\\sqrt{\\mathrm{CE}} = 5$, so $\\mathrm{CE} = 25$. Since $\\mathbb{E}[x] = 50$, the risk premium is $\\rho = 50 - 25 = 25$.</div>"
+    },
+    {
+      "id": "sec-derivation",
+      "title": "Derivation with Display Math",
+      "html": "<p>We derive the Arrow–Pratt risk premium step by step for a small, mean-zero risk $\\varepsilon$ with variance $\\sigma^2$ added to wealth $W = \\mathbb{E}[x]$. Expand expected utility to second order:</p><p>$$\\mathbb{E}[u(W + \\varepsilon)] \\approx u(W) + \\tfrac12 u''(W)\\,\\sigma^2,$$</p><p>since $\\mathbb{E}[\\varepsilon] = 0$ kills the first-order term. The certainty equivalent satisfies $u(W - \\rho) = \\mathbb{E}[u(x)]$; expand its left side to first order in $\\rho$:</p><p>$$u(W - \\rho) \\approx u(W) - u'(W)\\,\\rho.$$</p><p>Setting the two equal and cancelling $u(W)$,</p><p>$$- u'(W)\\,\\rho = \\tfrac12 u''(W)\\,\\sigma^2.$$</p><p>Dividing by $-u'(W) > 0$ gives the Arrow–Pratt approximation, valid for small risks:</p><p>$$\\rho \\approx \\tfrac12\\left(-\\frac{u''(W)}{u'(W)}\\right)\\sigma^2 = \\tfrac12\\,R_A(W)\\,\\sigma^2.$$</p>"
+    },
+    {
+      "id": "sec-figure",
+      "title": "Interactive Figure",
+      "html": "<p>The figure below shows a concave utility index $u(x) = x^{\\gamma}$ and the horizontal expected-utility level of a 50/50 lottery on $\\{0, b\\}$. Their intersection lands on the wealth axis at the certainty equivalent $\\mathrm{CE}$; the gap from $\\mathbb{E}[x] = b/2$ back to $\\mathrm{CE}$ is the risk premium. Drag the curvature slider — lower $\\gamma$ bends $u$ more, pushing $\\mathrm{CE}$ left and the premium up.</p><div data-figure='fig-certainty-equivalent'></div><p>The marker traces the intersection automatically. The readout below the chart prints the numeric certainty equivalent.</p>"
+    },
+    {
+      "id": "sec-tables-code",
+      "title": "Tables & Code",
+      "html": "<p>A small table for comparing the three risk attitudes:</p><table><thead><tr><th>Attitude</th><th>Curvature of u</th><th>CE vs E[x]</th><th>Risk premium ρ</th></tr></thead><tbody><tr><td>Risk-averse</td><td>$u'' &lt; 0$ (concave)</td><td>$\\mathrm{CE} &lt; \\mathbb{E}[x]$</td><td>$\\rho &gt; 0$</td></tr><tr><td>Risk-neutral</td><td>$u'' = 0$ (linear)</td><td>$\\mathrm{CE} = \\mathbb{E}[x]$</td><td>$\\rho = 0$</td></tr><tr><td>Risk-loving</td><td>$u'' &gt; 0$ (convex)</td><td>$\\mathrm{CE} &gt; \\mathbb{E}[x]$</td><td>$\\rho &lt; 0$</td></tr></tbody></table><p>And a code block computing a certainty equivalent under square-root utility:</p><pre>def certainty_equivalent(outcomes, probs):\n    eu = sum(p * (x ** 0.5) for x, p in zip(outcomes, probs))\n    return eu ** 2  # invert u(x)=sqrt(x)\n\nce = certainty_equivalent([0, 100], [0.5, 0.5])\nprint(f\"CE = {ce:.4f}\")  # CE = 25.0000</pre>"
+    },
+    {
+      "id": "sec-svg",
+      "title": "Schematic Figure (SVG)",
+      "html": "<p>A schematic figure renders inline as SVG — used when no quantitative axis is needed, such as the pipeline of objects in Bayesian belief updating:</p><figure class=\"figure\"><svg viewBox=\"0 0 480 200\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#024950\"/></marker></defs><rect x=\"20\" y=\"75\" width=\"115\" height=\"55\" rx=\"8\" fill=\"#dceef0\" stroke=\"#024950\" stroke-width=\"1.5\"/><text x=\"77\" y=\"100\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#003135\">Prior</text><text x=\"77\" y=\"118\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" fill=\"#5a7378\">P(θ)</text><rect x=\"185\" y=\"75\" width=\"130\" height=\"55\" rx=\"8\" fill=\"#ffffff\" stroke=\"#024950\" stroke-width=\"1.5\"/><text x=\"250\" y=\"100\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#003135\">Likelihood</text><text x=\"250\" y=\"118\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" fill=\"#5a7378\">P(s | θ)</text><rect x=\"360\" y=\"75\" width=\"110\" height=\"55\" rx=\"8\" fill=\"#f5e3dd\" stroke=\"#964734\" stroke-width=\"1.5\"/><text x=\"415\" y=\"100\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#003135\">Posterior</text><text x=\"415\" y=\"118\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" fill=\"#5a7378\">P(θ | s)</text><line x1=\"135\" y1=\"102\" x2=\"183\" y2=\"102\" stroke=\"#024950\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><line x1=\"315\" y1=\"102\" x2=\"358\" y2=\"102\" stroke=\"#024950\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><text x=\"250\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" fill=\"#5a7378\">normalize by P(s) = Σ P(s|θ)P(θ)</text></svg><figcaption><strong>Figure.</strong> Schematic Bayes pipeline — used for diagrams where no numeric axis is needed. SVG colors must match the lecture palette.</figcaption></figure>"
+    },
+    {
+      "id": "sec-test-yourself",
+      "title": "Test Yourself",
+      "html": "<div class=\"example\"><strong>Test Yourself — close the document and answer from memory.</strong><p>Re-reading this lecture will feel productive and teach you almost nothing. The transfer happens when you <em>retrieve</em>. Try these with the page scrolled away:</p><ol><li>Define the certainty equivalent and derive $\\mathrm{CE} = u^{-1}(\\mathbb{E}[u(x)])$; state why $u$ must be increasing.</li><li>Derive $\\rho \\approx \\tfrac12 R_A(W)\\,\\sigma^2$ from the second-order expansion. Name the dropped term and the validity boundary.</li><li>True or false: if $u$ and $v$ represent the same preferences they share the same $R_A$ — justify the affine edge case.</li><li>For $u(x) = \\sqrt{x}$ and a 50/50 lottery on $\\{0, 100\\}$, compute the risk premium to three significant figures.</li></ol><p><strong>Now verify, don't re-read.</strong> Run <code>/quiz risk attitudes</code> for the boundary traps and <code>/exercise risk attitudes</code> to derive these on paper. If a question above stumped you, that gap is what to drill — not this document.</p></div>"
+    }
+  ],
+  "interactive_figures": [
+    {
+      "id": "fig-certainty-equivalent",
+      "spec": {
+        "id": "fig-certainty-equivalent",
+        "title": "Certainty equivalent of a 50/50 lottery",
+        "caption": "Concave utility <strong>u(x)=x^γ</strong> against the expected-utility level <strong>E[u]</strong> of a 50/50 lottery on {0, b}. The intersection sits at the certainty equivalent CE on the wealth axis; the distance from E[x]=b/2 to CE is the risk premium. Lower γ = more risk-averse = larger premium.",
+        "params": { "gamma": 0.5, "b": 100.0 },
+        "x_range": [0, 100],
+        "n_points": 200,
+        "x_label": "wealth x",
+        "y_label": "utility u(x)",
+        "curves": [
+          { "name": "u(x) = x^γ", "expr": "Math.pow(k, gamma)", "color": "#024950", "width": 3 },
+          { "name": "E[u]", "expr": "0.5 * Math.pow(0, gamma) + 0.5 * Math.pow(b, gamma)", "color": "#964734", "width": 2, "dash": "dash" }
+        ],
+        "markers": [
+          { "type": "intersection", "curves": [0, 1], "label": "CE", "color": "#003135", "guide": "vertical" }
+        ],
+        "sliders": [
+          { "param": "gamma", "label": "curvature γ", "min": 0.1, "max": 1.0, "step": 0.05, "decimals": 2 },
+          { "param": "b", "label": "high outcome b", "min": 20, "max": 100, "step": 5, "decimals": 0 }
+        ]
+      }
+    }
+  ]
+}

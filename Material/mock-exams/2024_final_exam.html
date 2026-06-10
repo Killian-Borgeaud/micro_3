@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2024 final exam — Microeconomics III (transcribed)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { renderActions: { addMenu: [] } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style>
+  :root {
+    --hsg-green: #00802F;
+    --hsg-green-light: #ACCC3D;
+    --canvas-border: #c7cdd1;
+    --canvas-card-border: #e1e4e7;
+    --canvas-text: #2d3b45;
+    --canvas-muted: #6c757d;
+    --canvas-red: #c52e2e;
+  }
+  body {
+    font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--canvas-text);
+    background: #f5f5f5;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  h1 {
+    color: var(--hsg-green);
+    font-weight: 700;
+    border-bottom: 2px solid var(--hsg-green);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .meta {
+    color: var(--canvas-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .meta a { color: var(--hsg-green); }
+  .toc {
+    background: white;
+    border: 1px solid var(--canvas-card-border);
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    column-count: 3;
+    column-gap: 18px;
+  }
+  .toc a {
+    color: var(--hsg-green);
+    text-decoration: none;
+    display: block;
+    padding: 2px 0;
+  }
+  .toc a:hover { text-decoration: underline; }
+  .toc-heading {
+    font-weight: 700;
+    color: var(--canvas-text);
+    margin-top: 6px;
+    column-span: all;
+    border-bottom: 1px dotted var(--canvas-card-border);
+    padding-bottom: 2px;
+  }
+  .scenario {
+    background: white;
+    border: 1px dashed var(--hsg-green);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 32px 0 20px;
+  }
+  .scenario h2 {
+    color: var(--hsg-green);
+    margin-top: 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .question {
+    background: white;
+    border: 1px solid var(--canvas-card-border);
+    border-radius: 4px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .question-banner {
+    background: var(--canvas-red);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    display: inline-block;
+    border-bottom-right-radius: 4px;
+  }
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--canvas-card-border);
+    background: #fafafa;
+  }
+  .question-title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .question-points {
+    color: var(--canvas-muted);
+    font-size: 13px;
+  }
+  .question-body {
+    padding: 16px 22px;
+  }
+  .question-body p { margin: 0 0 10px; }
+  .answers {
+    padding: 0 22px 16px;
+  }
+  .answer-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-top: 1px solid #eef0f2;
+    font-size: 14px;
+  }
+  .answer-row .marker {
+    flex: 0 0 22px;
+    margin-top: 2px;
+    color: var(--canvas-muted);
+    font-size: 13px;
+  }
+  .answer-row .marker::before {
+    content: "○";
+    font-size: 16px;
+  }
+  .answer-row.checkbox .marker::before { content: "☐"; }
+  .answer-row.numeric input,
+  .answer-row.dropdown select {
+    border: 1px solid var(--canvas-border);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+  }
+  .answer-row.numeric .tolerance {
+    margin-left: 12px;
+    color: var(--canvas-muted);
+    font-size: 12px;
+    font-style: italic;
+  }
+  .lottery-tree {
+    margin: 8px 0 12px 8px;
+    font-family: "Lato", sans-serif;
+    line-height: 1.3;
+  }
+  .lottery-tree pre {
+    font-family: "Lato", sans-serif;
+    margin: 0;
+  }
+  .correct {
+    background: #f1f8ec;
+    border-left: 4px solid var(--hsg-green);
+    margin: 10px 22px 18px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 0 4px 4px 0;
+  }
+  .correct .label {
+    font-weight: 700;
+    color: var(--hsg-green);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .correct ol { margin: 4px 0 0 20px; padding: 0; }
+  .correct .uncertain {
+    background: #fff7e0;
+    border-left-color: #c89b00;
+  }
+  .gap-note {
+    background: #fff5f5;
+    border: 1px dashed var(--canvas-red);
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin: 24px 0;
+    color: #7a1f1f;
+    font-size: 14px;
+  }
+  ul.options-bullets { margin: 4px 0 8px 20px; padding: 0; }
+  ul.options-bullets li { padding: 2px 0; }
+</style>
+</head>
+<body>
+
+<h1>2024 final exam — Microeconomics III</h1>
+<p class="meta">
+  Transcribed from 42 photographs of the 2024 Canvas exam (post-submission "Show correct answers" mode)
+  on 2026-04-20. Layout mimics the 2025 exam; correct answers are shown directly below each question
+  in green panels. Math is rendered with MathJax.
+</p>
+
+<p class="meta" style="font-size:13px; color:#6c757d;">
+  Submitted on Canvas on 20 April; reviewed in "Show correct answers" mode. All 38 questions are now transcribed.
+</p>
+
+<div class="toc">
+  <div class="toc-heading">Part 1 — Conceptual / true-false (Q1–Q15)</div>
+  <a href="#q1">Q1 — Transitive relations</a>
+  <a href="#q2">Q2 — Complete relations</a>
+  <a href="#q3">Q3 — States &amp; Acts</a>
+  <a href="#q4">Q4 — Continuous preference → utility</a>
+  <a href="#q5">Q5 — Independence axiom</a>
+  <a href="#q6">Q6 — Normative statements</a>
+  <a href="#q7">Q7 — Risk premium</a>
+  <a href="#q8">Q8 — Equivalent rankings</a>
+  <a href="#q9">Q9 — Variance &amp; concave utility</a>
+  <a href="#q10">Q10 — Adverse selection</a>
+  <a href="#q11">Q11 — Asymmetric information</a>
+  <a href="#q12">Q12 — Signalling vs. adverse selection</a>
+  <a href="#q13">Q13 — Bayesian persuasion</a>
+  <a href="#q14">Q14 — Insurance &amp; LLN</a>
+  <a href="#q15">Q15 — Moral hazard</a>
+  <div class="toc-heading">Part 2 — Seraina dancing (Q16–Q21)</div>
+  <a href="#q16">Q16 — Country-music utility</a>
+  <a href="#q17">Q17 — Studio Blu utility</a>
+  <a href="#q18">Q18 — The Docks utility</a>
+  <a href="#q19">Q19 — Best surprise</a>
+  <a href="#q20">Q20 — Hip-hop likelihood</a>
+  <a href="#q21">Q21 — Strict preference condition</a>
+  <div class="toc-heading">Part 3 — Information cascade / Fabio (Q22–Q31)</div>
+  <a href="#q22">Q22 — Prior on state A</a>
+  <a href="#q23">Q23 — Indifference belief</a>
+  <a href="#q24">Q24 — Posterior after signal a</a>
+  <a href="#q25">Q25 — Choice after signal a</a>
+  <a href="#q26">Q26 — Posterior after signal b</a>
+  <a href="#q27">Q27 — Choice after signal b</a>
+  <a href="#q28">Q28 — Conditional expected utility (b)</a>
+  <a href="#q29">Q29 — Overall expected utility</a>
+  <a href="#q30">Q30 — WTP for free signal</a>
+  <a href="#q31">Q31 — WTP for accurate signal</a>
+  <div class="toc-heading">Part 4 — Professor grading policy (Q32–Q38)</div>
+  <a href="#q32">Q32 — Type of situation</a>
+  <a href="#q33">Q33 — Observable-effort baseline</a>
+  <a href="#q34">Q34 — Compare schemes A and B</a>
+  <a href="#q35">Q35 — Compare schemes A and C</a>
+  <a href="#q36">Q36 — Compare schemes D and B</a>
+  <a href="#q37">Q37 — Optimal grading scheme</a>
+  <a href="#q38">Q38 — Comparative statics</a>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 1 — Conceptual / true-false                              -->
+<!-- ============================================================ -->
+
+<section class="question" id="q1">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 1</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>If \(\star\) is a transitive binary relation over \(X\), then \(x \star y\) and \(z \star y\) implies \(x \star z\).</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    False
+  </div>
+</section>
+
+<section class="question" id="q2">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 2</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>A complete binary relation \(\star\) over \(X\) is one where there exists some \(x \in X\) such that \(x \star y\) for all \(y \in X\).</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    False
+  </div>
+</section>
+
+<section class="question" id="q3">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 3</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Outcomes are jointly determined by States and Acts.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    True
+  </div>
+</section>
+
+<section class="question" id="q4">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 4</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Any continuous preference can be represented by a continuous utility function.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    True
+  </div>
+</section>
+
+<section class="question" id="q5">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 5</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Enrique has the following preference:</p>
+    <div class="lottery-tree">
+\[
+\underbrace{
+\begin{array}{c}
+A \\
+0.5 \swarrow\ \ \searrow 0.5 \\
+600 \qquad 1200
+\end{array}
+}_{}
+\ \succ\
+\underbrace{
+\begin{array}{c}
+B \\
+0.9 \swarrow\ \ \searrow 0.1 \\
+1200 \qquad 600
+\end{array}
+}_{}
+\quad \text{and} \quad
+\underbrace{
+\begin{array}{c}
+C \\
+0.44 \swarrow\ 0.21 \downarrow\ \searrow 0.35 \\
+600 \quad 900 \quad 1200
+\end{array}
+}_{}
+\ \prec\
+\underbrace{
+\begin{array}{c}
+D \\
+0.6 \swarrow\ 0.3 \downarrow\ \searrow 0.1 \\
+0 \quad 1200 \quad 300
+\end{array}
+}_{}
+\]
+    </div>
+    <p>Does this observation represent a violation of the independence axiom?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>Yes</span></div>
+    <div class="answer-row"><span class="marker"></span><span>No</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    No
+  </div>
+</section>
+
+<section class="question" id="q6">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 6</span>
+    <span class="question-points">2 pts</span>
+  </div>
+  <div class="question-body">
+    <p>Which of the following are normative statements?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row checkbox"><span class="marker"></span><span>In an ideal world, one wouldn't have to choose between convenience and quality.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>A decrease in the supply of oil leads to an increase in oil prices.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>Higher interest rates typically reduce consumer spending.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>Political Science students ought to be well informed on global matters.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answers</span>
+    <ul class="options-bullets">
+      <li>In an ideal world, one wouldn't have to choose between convenience and quality.</li>
+      <li>Political Science students ought to be well informed on global matters.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="question" id="q7">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 7</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Compute the risk premium of the following lottery</p>
+    <div class="lottery-tree">
+\[
+\pi:\quad
+\begin{array}{c}
+& \pi & \\
+0.3 \swarrow & & \searrow 0.7 \\
+-83 & & -85
+\end{array}
+\]
+    </div>
+    <p>for a decision maker with utility index \(u(x) = \sqrt{x + 100}\). Provide at least three significant digits.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.0130378 and 0.0132378</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 0.01314\) (any value in \([0.0130378,\ 0.0132378]\)).
+  </div>
+</section>
+
+<section class="question" id="q8">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 8</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Pietro maximizes utility \(\;U^{\text{Pietro}}(\pi) = \sum_{x \in X} \pi(x)\,(19x + 32)\;\) and Amar maximizes utility
+    \(\;U^{\text{Amar}}(\pi) = \sqrt{\sum_{x \in X} \pi(x)\, x}\;\). Is there any pair of lotteries that they rank differently?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>yes</span></div>
+    <div class="answer-row"><span class="marker"></span><span>no</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    no
+  </div>
+</section>
+
+<section class="question" id="q9">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 9</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Lotteries \(\pi\) and \(\rho\) have the same mean, and the variance of \(\pi\) is larger than the variance of \(\rho\).
+    Therefore, \(\pi\) achieves lower expected utility than \(\rho\) under any concave utility index.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>true</span></div>
+    <div class="answer-row"><span class="marker"></span><span>false</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    false
+  </div>
+</section>
+
+<section class="question" id="q10">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 10</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Adverse Selection describes how a failure of rationality can lead to a market collapse.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    False
+  </div>
+</section>
+
+<section class="question" id="q11">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 11</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Which of the following is the most direct example of Asymmetric Information?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>A lottery has some states that are much more likely than others.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>A seller knows more about the quality of his product than the buyer.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>A partial insurance contract leaves the agent with more wealth in one state than another.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    A seller knows more about the quality of his product than the buyer.
+  </div>
+</section>
+
+<section class="question" id="q12">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 12</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Signaling can help against Adverse Selection.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    True
+  </div>
+</section>
+
+<section class="question" id="q13">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 13</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>The prosecutor in the Bayesian Persuasion model truthfully reports all his findings.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    True
+  </div>
+</section>
+
+<section class="question" id="q14">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 14</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>An insurance company covers travel cancellations in the case of a pandemic. By the Law of Large Numbers,
+    their overall yearly payouts are close to their average yearly payouts, as long as they have a large enough customer base.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    False
+  </div>
+</section>
+
+<section class="question" id="q15">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 15</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>When you leave a bike unlocked because it is insured against all theft, that is an example of Moral Hazard.</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>True</span></div>
+    <div class="answer-row"><span class="marker"></span><span>False</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    True
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 2 — Seraina dancing scenario (Q16–Q21)                  -->
+<!-- ============================================================ -->
+
+<div class="scenario">
+  <h2>Scenario — Seraina goes dancing</h2>
+  <p>Your friend Seraina likes to go dancing, but not to all types of music. Since you are a keen student of decision theory,
+  you decide to model each club as a lottery over music genres and then use Seraina's past venue choices to calibrate her vNM utility index to</p>
+  <p>
+  \[
+  u(\text{pop}) = 75.8 \qquad u(\text{rock}) = 26
+  \]
+  \[
+  u(\text{hip-hop}) = 41.8 \qquad u(\text{jazz}) = 86.4
+  \]
+  </p>
+</div>
+
+<section class="question" id="q16">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 16</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>You also have observed that she switches back and forth between the two following clubs:</p>
+    <ul class="options-bullets">
+      <li>Disco 88 plays pop with probability 0.7 and hip-hop otherwise.</li>
+      <li>Groove Hall plays country with probability 0.4 and jazz otherwise.</li>
+    </ul>
+    <p>Based on this observation, you determine that her utility index from country music is equal to</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 34.3 and 34.5</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(u(\text{country}) \approx 34.4\) (any value in \([34.3,\ 34.5]\)).
+  </div>
+</section>
+
+<section class="question" id="q17">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 17</span>
+    <span class="question-points">0.4 pts</span>
+  </div>
+  <div class="question-body">
+    <p>You are planning a birthday party for Seraina in a new city, and want to use your acquired knowledge about her taste to provide her with the best surprise.</p>
+    <p>The first option is <em>Studio Blu</em>, which corresponds to the lottery</p>
+    <p>\[ (\text{pop}, 0.4;\ \text{hip-hop}, 0.1;\ \text{rock}, 0.5). \]</p>
+    <p>What is Seraina's expected utility from this club?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 47.4 and 47.6</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 47.5\) (any value in \([47.4,\ 47.6]\)).
+  </div>
+</section>
+
+<section class="question" id="q18">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 18</span>
+    <span class="question-points">0.4 pts</span>
+  </div>
+  <div class="question-body">
+    <p>The second option is <em>The Docks</em>, which corresponds to the lottery</p>
+    <div class="lottery-tree">
+\[
+\begin{array}{cc}
+0.1 & 0.9 \\
+\text{jazz} & \text{rock}
+\end{array}
+\]
+    </div>
+    <p>What is Seraina's expected utility from this club?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 31.94 and 32.14</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 32.04\) (any value in \([31.94,\ 32.14]\)).
+  </div>
+</section>
+
+<section class="question" id="q19">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 19</span>
+    <span class="question-points">0.2 pts</span>
+  </div>
+  <div class="question-body">
+    <p>To which club should you take her?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>Studio Blu</span></div>
+    <div class="answer-row"><span class="marker"></span><span>The Docks</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    Studio Blu
+  </div>
+</section>
+
+<section class="question" id="q20">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 20</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Your current local spot is consistently playing <strong>pop</strong> every evening. A new spot is opening with a mixture
+    of <strong>hip-hop</strong> and <strong>jazz</strong> music. Seraina is indifferent between your current spot and the new spot.</p>
+    <p>What is the likelihood that the new spot is playing <strong>hip-hop</strong>?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.2366682 and 0.2386682</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 0.2377\) (any value in \([0.2366682,\ 0.2386682]\)).
+  </div>
+</section>
+
+<section class="question" id="q21">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 21</span>
+    <span class="question-points">0.5 pts</span>
+  </div>
+  <div class="question-body">
+    <p>Under which condition does Seraina strictly prefer the new spot to the existing one?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>If the new spot is <em>less</em> likely to play hip-hop than the value above.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>If the new spot is <em>more</em> likely to play hip-hop than the value above.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    If the new spot is <em>less</em> likely to play hip-hop than the value above.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 3 — Information cascade / Fabio scenario (Q22–Q31)      -->
+<!-- ============================================================ -->
+
+<div class="scenario">
+  <h2>Scenario — Information cascade with Fabio</h2>
+  <p>Consider the information cascade model from lecture. There are two equally likely states \(\{A, B\}\). Agents choose
+  between technologies \(\alpha\) and \(\beta\), with</p>
+  <p>
+  \[ u_A(\alpha) = 1 \qquad u_A(\beta) = 0 \]
+  \[ u_B(\alpha) = 0 \qquad u_B(\beta) = 1. \]
+  </p>
+  <p>Before choosing a technology, each agent observes an independently drawn, private signal
+  \(\mathscr{S} = \{a, b\}, q\) that matches the state with probability
+  \(q_A(a) = q_B(b) = \tfrac{3}{4}\) <span style="color:#c89b00">[?]</span>,
+  as well as the technology choices of all predecessors.</p>
+
+  <p>Fabio is the 659-th agent in the sequence, and by the time that it is his turn, society is in a cascade on technology \(\alpha\).
+  However, Fabio is unlike the other agents in two regards. First, Fabio's has an inherent preference for technology \(\beta\) with payoffs</p>
+  <p>
+  \[ u^F_A(\alpha) = 1 \qquad u^F_A(\beta) = 0.1 \]
+  \[ u^F_B(\alpha) = 0 \qquad u^F_B(\beta) = 1.9. \]
+  </p>
+  <p>Second, Fabio's private signal \(\mathscr{S}^F = \{a, b\}, q^F\) is different from the other agents.
+  It is drawn with the state-dependent probabilities</p>
+  <p>
+  \[ q^F_A(a) = 0.9 \qquad q^F_A(b) = 0.1 \]
+  \[ q^F_B(a) = 0.1 \qquad q^F_B(b) = 0.9. \]
+  </p>
+  <p style="color:#c89b00; font-size:13px">
+    Note: the matching probability \(\tfrac{3}{4}\) for the other agents' signal is partially obscured in the source photo
+    (IMG_2746) — verify against the original exam if the downstream answers do not check out.
+  </p>
+</div>
+
+<section class="question" id="q22">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 22</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Determine Fabio's belief immediately before he observes his private signal. What likelihood does he associate to state \(A\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.639 and 0.641</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\Pr(A) \approx 0.640\) (any value in \([0.639,\ 0.641]\)).
+  </div>
+</section>
+
+<section class="question" id="q23">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 23</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Determine the belief at which Fabio is indifferent between the two technologies. What likelihood does he associate to state \(A\) in this belief?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.6775714 and 0.6795714</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\Pr(A) \approx 0.6786\) (any value in \([0.6775714,\ 0.6795714]\)).
+  </div>
+</section>
+
+<section class="question" id="q24">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 24</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>What likelihood does he associate to state \(A\) after drawing signal realization \(a\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.9401765 and 0.9421765</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\Pr(A \mid a) \approx 0.9412\) (any value in \([0.9401765,\ 0.9421765]\)).
+  </div>
+</section>
+
+<section class="question" id="q25">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 25</span>
+    <span class="question-points">0.5 pts</span>
+  </div>
+  <div class="question-body">
+    <p>What technology would Fabio choose after drawing signal realization \(a\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>Technology \(\alpha\) for sure.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Technology \(\beta\) for sure.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Either technology.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    Technology \(\alpha\) for sure.
+  </div>
+</section>
+
+<section class="question" id="q26">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 26</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>What likelihood does he associate to state \(A\) after drawing signal realization \(b\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.1639485 and 0.1659485</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\Pr(A \mid b) \approx 0.1649\) (any value in \([0.1639485,\ 0.1659485]\)).
+  </div>
+</section>
+
+<section class="question" id="q27">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 27</span>
+    <span class="question-points">0.5 pts</span>
+  </div>
+  <div class="question-body">
+    <p>What technology would Fabio choose after drawing signal realization \(b\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>Technology \(\alpha\) for sure.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Technology \(\beta\) for sure.</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Either technology.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    Technology \(\beta\) for sure.
+  </div>
+</section>
+
+<section class="question" id="q28">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 28</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>What is Fabio's expected utility conditional on observing signal realization \(b\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 1.5930928 and 1.6130928</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 1.603\) (any value in \([1.5930928,\ 1.6130928]\)).
+  </div>
+</section>
+
+<section class="question" id="q29">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 29</span>
+    <span class="question-points">2 pts</span>
+  </div>
+  <div class="question-body">
+    <p>What is Fabio's overall expected utility?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 1.188 and 1.208</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 1.198\) (any value in \([1.188,\ 1.208]\)).
+  </div>
+</section>
+
+<section class="question" id="q30">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 30</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Assume that Fabio only gets to see the past adoption history for free, but has to pay for his private signal.
+    Fabio is risk-neutral with respect to money, and he loses exactly 1 util for every dollar paid. What would he be willing to pay
+    in order to observe a draw from signal \(\mathscr{S}^F\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.449 and 0.451</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 0.450\) (any value in \([0.449,\ 0.451]\)).
+  </div>
+</section>
+
+<section class="question" id="q31">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 31</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Assume that Fabio gets to observe both the past adoption history and the "standard" signal \(\mathscr{S}\) for free.
+    (Fabio still loses exactly 1 util for every dollar paid.) What would he be willing to pay in order to observe the more accurate
+    signal \(\mathscr{S}^F\) instead of \(\mathscr{S}\)?</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row numeric">
+      <span class="marker">✗</span>
+      <input type="text" disabled>
+      <span class="tolerance">Between 0.413 and 0.415</span>
+    </div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    \(\approx 0.414\) (any value in \([0.413,\ 0.415]\)).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PART 4 — Professor grading policy (Q32–Q38)                  -->
+<!-- ============================================================ -->
+
+<div class="scenario">
+  <h2>Scenario — Professor designs a grading policy</h2>
+  <p>A professor is designing a grading policy for her upcoming class. She knows that her prospective students are very smart,
+  and that they like good grades and dislike effort. The final grade \(g \in \{1, 2, 3, 4, 5, 6\}\) enters student utility through
+  the utility index \(\sqrt{g}\). In addition, high effort costs reduce student utility by \(0.5\).</p>
+  <p>Student effort is connected to a high score on the exam, but it does not guarantee it. For simplicity, we assume that the
+  exam score is binary, low or high. In particular,</p>
+  <ul class="options-bullets">
+    <li>if a student does not exert any effort, he/she will get a high score on the exam with probability \(p^0 = 0.2\).</li>
+    <li>if a student exerts effort, he/she will get a high score on the exam with probability \(p^1 = 0.9\).</li>
+  </ul>
+  <p>The professor cares about student learning, as measured through exam scores. Thus, she wants to set the course grading
+  policy so as to maximize the likelihood of high (raw) scores. That being equal, she wants to maximize her students' utility.</p>
+</div>
+
+<section class="question" id="q32">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 32</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>This is a situation with …</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row"><span class="marker"></span><span>Moral Hazard</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Signalling</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Persuasion</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Adverse Selection</span></div>
+    <div class="answer-row"><span class="marker"></span><span>Preference Elicitation</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    Moral Hazard
+  </div>
+</section>
+
+<section class="question" id="q33">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 33</span>
+    <span class="question-points">3.5 pts</span>
+  </div>
+  <div class="question-body">
+    <p>To set the baseline, let us first consider the situation where effort is observable and can be incorporated in the grading scheme.</p>
+    <p>In that case, the professor would ideally assign the following grades:</p>
+    <ul class="options-bullets">
+      <li>Students who put in effort get a grade of [Select 1] for a high test score and [Select 2] for a low test score.</li>
+      <li>Students who do not put in effort get a grade of [Select 3] for a high test score and [Select 4] for a low test score.</li>
+    </ul>
+    <p>With this grading scheme, the professor ensures that [Select 5]. Each student achieves an expected utility of [Select 6]
+    and obtains a high test score with probability [Select 7].</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answers</span>
+    <ol>
+      <li>6</li>
+      <li>6</li>
+      <li>1</li>
+      <li>1</li>
+      <li>all students put in effort</li>
+      <li>1.95</li>
+      <li>0.9</li>
+    </ol>
+  </div>
+</section>
+
+<section class="question" id="q34">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 34</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>From now on, we focus on the situation with unobservable effort.</p>
+    <p>In that case, the professor's choice is reduced to assigning a grade \(g^H\) to high test scores and \(g^L\) to low test scores.
+    In the next three questions, you are asked each time to compare a pair of grading schemes.</p>
+    <ul class="options-bullets">
+      <li>Grading scheme A assigns maximal grades to everyone, \(g^H = g^L = 6\).</li>
+      <li>Grading scheme B assigns a maximal grade \(g^H = 6\) to high scores, and a minimal grade \(g^L = 1\) to low scores.</li>
+    </ul>
+    <p>Which of the following statements are correct? (Select all that apply.)</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row checkbox"><span class="marker"></span><span>Students strictly prefer scheme A over scheme B.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>The professor strictly prefers scheme A over scheme B.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>Grading scheme A is a Pareto improvement over grading scheme B.</span></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answer</span>
+    Students strictly prefer scheme A over scheme B.
+  </div>
+</section>
+
+<section class="question" id="q35">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 35</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <ul class="options-bullets">
+      <li>Grading scheme A assigns maximal grades to everyone, \(g^H = g^L = 6\).</li>
+      <li>Grading scheme C assigns an average grade to everyone, \(g^H = g^L = 4\).</li>
+    </ul>
+    <p>Which of the following statements are correct? (Select all that apply.)</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row checkbox"><span class="marker"></span><span>Students strictly prefer scheme A over scheme C.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>The professor strictly prefers scheme A over scheme C.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>Grading scheme A is a Pareto improvement over grading scheme C.</span></div>
+  </div>
+  <div class="correct uncertain">
+    <span class="label">Correct answers (verify)</span>
+    All three options appear marked correct in IMG_2763, but the photo's arrows are partially indistinct.
+    Economically: students strictly prefer A (utility \(\sqrt{6}\) vs. \(\sqrt{4}\)); the professor is indifferent
+    between the two (both flat schemes yield the same probability of a high score, \(p^0 = 0.2\)); A weakly Pareto-dominates C
+    but not strictly. The most defensible reading is just <em>"Students strictly prefer scheme A over scheme C"</em> plus
+    <em>"Grading scheme A is a Pareto improvement over grading scheme C"</em>.
+  </div>
+</section>
+
+<section class="question" id="q36">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 36</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <ul class="options-bullets">
+      <li>Grading scheme D assigns a maximal grade \(g^H = 6\) to high scores, and a grade \(g^L = 2\) to low scores.</li>
+      <li>Grading scheme B assigns a maximal grade \(g^H = 6\) to high scores, and a minimal grade \(g^L = 1\) to low scores.</li>
+    </ul>
+    <p>Which of the following statements are correct? (Select all that apply.)</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row checkbox"><span class="marker"></span><span>Students strictly prefer scheme D over scheme B.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>The professor strictly prefers scheme D over scheme B.</span></div>
+    <div class="answer-row checkbox"><span class="marker"></span><span>Grading scheme D is a Pareto improvement over grading scheme B.</span></div>
+  </div>
+  <div class="correct uncertain">
+    <span class="label">Correct answers (verify)</span>
+    The arrows in IMG_2764 appear next to all three options, but the photo is partially indistinct.
+    Economically: D gives weakly higher payoffs than B in both states, so students strictly prefer D;
+    the professor's preference depends on whether D still induces effort (raising \(g^L\) from 1 to 2 weakens the
+    incentive to exert effort, which lowers the probability of high score). The safe reading is the first option only:
+    <em>"Students strictly prefer scheme D over scheme B"</em>.
+  </div>
+</section>
+
+<section class="question" id="q37">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 37</span>
+    <span class="question-points">1 pt</span>
+  </div>
+  <div class="question-body">
+    <p>Eventually, the professor chooses the optimal grading scheme \(g^H = \) [Select 1] and \(g^L = \) [Select 2].
+    (Partial grades are not allowed.)</p>
+  </div>
+  <div class="answers">
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answers</span>
+    <ol>
+      <li>\(g^H = 6\)</li>
+      <li>\(g^L = 3\)</li>
+    </ol>
+  </div>
+</section>
+
+<section class="question" id="q38">
+  <div class="question-banner">Unanswered</div>
+  <div class="question-header">
+    <span class="question-title">Question 38</span>
+    <span class="question-points">2 pts</span>
+  </div>
+  <div class="question-body">
+    <p>Complete the following sentences about the comparative statics of this exercise. Answer each question under the assumption
+    that only the one indicated parameter changes, all other things are held equal in the problem setup.</p>
+    <ul class="options-bullets">
+      <li>If the probability \(p^1\) goes up, the optimal grade \(g^H\) [Select].</li>
+      <li>If the probability \(p^1\) goes up, the optimal grade \(g^L\) [Select].</li>
+      <li>If the cost of effort \(c\) goes up, the optimal grade \(g^H\) [Select].</li>
+      <li>If the cost of effort \(c\) goes up, the optimal grade \(g^L\) [Select].</li>
+    </ul>
+  </div>
+  <div class="answers">
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+    <div class="answer-row dropdown"><span class="marker">✗</span><select disabled><option>(blank)</option></select></div>
+  </div>
+  <div class="correct">
+    <span class="label">Correct answers</span>
+    <ol>
+      <li>does not change</li>
+      <li>eventually goes up</li>
+      <li>does not change</li>
+      <li>eventually goes down</li>
+    </ol>
+  </div>
+</section>
+
+<p class="meta" style="text-align:center; margin-top:40px">
+  End of transcribed exam. Total: 40.0 pts across Q1–Q38.
+</p>
+
+</body>
+</html>

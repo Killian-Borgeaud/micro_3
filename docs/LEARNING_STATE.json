@@ -1,0 +1,97 @@
+{
+  "subject": "Microeconomics III",
+  "course_code": "4,202",
+  "term": "Spring 2026",
+  "exam_date": "2026-06-15",
+  "instructor": "Prof. Michèle Müller-Itten",
+  "topics": [
+    {
+      "id": "m01-foundations",
+      "module": 1,
+      "name": "Mathematical Background",
+      "level": "practiced",
+      "subtopics": ["sets and operations", "cardinality", "functions", "binary relations", "completeness", "transitivity", "preferences", "indifference and strict preference", "rationality", "utility representation theorem"]
+    },
+    {
+      "id": "m02-expected-utility",
+      "module": 2,
+      "name": "Expected Utility",
+      "level": "practiced",
+      "subtopics": ["decision matrices", "lotteries and simplex", "degenerate lotteries", "compound lotteries and reduction", "continuity axiom", "independence axiom", "vNM theorem", "utility index vs utility function", "EU as scalar product", "Allais Paradox", "MaxiMin preference", "monotonicity", "lottery object types and domains", "EU geometry on simplex", "indifference curves on simplex", "simplex definition", "independence axiom -> linear ICs on simplex", "Allais common-component decomposition"],
+      "weak_spots": ["which axiom drives ordinal-to-cardinal jump", "MaxiMin axiom violations - which axioms it satisfies vs fails", "Allais mechanism - identifying which axiom is violated and why", "continuity axiom <-> CE existence connection", "simplex geometry - reading IC slopes and directions"]
+    },
+    {
+      "id": "m03-risk-tolerance",
+      "module": 3,
+      "name": "Risk Attitudes",
+      "level": "practiced",
+      "subtopics": ["risk aversion definition", "risk neutrality", "risk loving", "certainty equivalent", "risk premium", "concavity and risk aversion", "Jensen's inequality geometry", "utility index plot", "Arrow-Pratt ARA", "Arrow-Pratt RRA", "affine invariance", "DARA", "CARA", "IARA", "wealth effects", "accept/reject gamble decision rule", "narrow bracketing", "utility calibration from indifferences", "Arrow-Pratt second-order expansion", "Arrow-Pratt full Taylor derivation", "why evaluate at E[pi] not CE", "small-risk approximation validity", "prudence (third-order risk attitude)", "AP approximation error for large risks", "Pratt theorem - concave transformation equivalence", "AP approximation vs exact global statements"],
+      "weak_spots": ["CARA wealth-independence of risk premium and accept/reject", "AP invariance + vNM uniqueness bridge", "Jensen <-> FOSD <-> risk aversion cross-topic links", "Pratt theorem boundary - what does NOT follow from R_A >= R_B", "risk aversion != variance aversion distinction"]
+    },
+    {
+      "id": "m04-elicitation",
+      "module": 4,
+      "name": "Preference Elicitation and Stochastic Dominance",
+      "level": "practiced",
+      "subtopics": ["vNM calibration procedure", "normalisation", "indifference elicitation", "incomplete data and bounds", "parametric shortcut", "first-order stochastic dominance", "CDF characterisation of FOSD", "mean-preserving spread", "MPS construction", "MPS vs variance", "second-order stochastic dominance", "SOSD as FOSD + MPS chain", "CDF threshold interpretation", "FOSD = less mass below every cutoff", "SOSD validity conditions - must hold for all concave v", "SOSD != FOSD intersect MPS", "SOSD chain construction - shift + compress"]
+    },
+    {
+      "id": "m05-bayesian-learning",
+      "module": 5,
+      "name": "Bayesian Learning",
+      "level": "practiced",
+      "subtopics": ["probability spaces", "state space and events", "PMF and belief vector", "independence of events", "independence of events vs independence axiom", "conditional probability", "Law of Total Probability", "Bayes rule", "prior likelihood posterior", "signal structure", "state-dependent probabilities", "posterior computation", "sequential updating", "path-independence", "Monty Hall", "Simpson's Paradox", "base rate importance"]
+    },
+    {
+      "id": "m06-value-of-information",
+      "module": 6,
+      "name": "Value of Information",
+      "level": "practiced",
+      "subtopics": ["decision problem framework", "action set and state-dependent payoffs", "utility vectors", "no-information benchmark", "statewise utility plot", "iso-EU lines and belief slopes", "posterior beliefs via Bayes", "optimal action given posterior", "ex ante signal probability", "value of signal formula", "information is never harmful", "signal worthless when no action change", "costly signals", "optimal precision", "menu expansion", "timing of purchase decisions", "interaction of information and menu"]
+    },
+    {
+      "id": "m07-social-learning",
+      "module": 7,
+      "name": "Social Learning",
+      "level": "seen",
+      "subtopics": ["raw vs indirect information", "workhorse model - binary states/signals/actions", "public information benchmark - follow majority rule", "Bayes derivation of majority rule", "asymptotic learning under public info", "private information sequential reasoning", "signal decoding from action history", "tie-breaking convention", "agent 3 as pivotal - case I (signals disagree) vs case II (signals agree)", "information cascade definition", "cascade trigger condition |N_a - N_b| >= 2", "cascade self-perpetuation - agents 4+ uninformative", "running difference D_n as biased random walk", "probability cascade ever forms = 1", "probability of incorrect cascade = (1-q)^2/[q^2+(1-q)^2]", "asymptotic non-learning - channel shutdown not data failure", "fragility of cascades - single revelation can flip", "public disclosure crowding-out - counterintuitive welfare loss", "short recall - no cascade but mediocre steady learning", "long-recall vs short-recall welfare tradeoff", "heterogeneous agents - non-standard utilities and signals", "indifference belief threshold for asymmetric utility", "WTP for information across regimes"]
+    },
+    {
+      "id": "m08-insurance",
+      "module": 8,
+      "name": "Insurance and Risk Sharing",
+      "level": "seen",
+      "subtopics": ["insurance as state-contingent transfer", "premium h, deductible d, insured amount l-d", "wealth vector w = (W_0 - d - h, W_0 - h)", "wealth diagram axes and 45 degree certainty line", "no insurance vs partial vs full insurance points", "indifference curve defining equation", "convexity from concavity proof (chord midpoint)", "indifference curve slope formula p u'(w_1)/(1-p) u'(w_2)", "slope at 45 line equals p/(1-p)", "perpendicularity to probability vector (p, 1-p)", "iso-profit lines geometry", "zero-profit line through w0", "insurer profit Pi = h - p(l-d)", "comparative statics in p", "monopoly equilibrium tangency at 45 line", "competitive equilibrium intersection of zero-profit and 45 line", "welfare comparison monopoly vs competition", "menu of contracts - finite vs continuous", "FOC for continuous menu", "fair pricing c_1 = p implies full insurance", "risk sharing setup A - heterogeneous risk aversion", "risk sharing setup B - heterogeneous wealth (DARA)", "risk sharing setup C - independent risks pooling", "fundamental theorem of risk pooling", "correlated risks defeat pooling", "why insurers can be treated as risk-neutral"]
+    },
+    {
+      "id": "m09-adverse-selection",
+      "module": 9,
+      "name": "Adverse Selection",
+      "level": "tested",
+      "subtopics": ["hidden information vs hidden action", "screening as response", "pooling vs separating", "market collapse (lemons)", "asymmetric information classification"]
+    },
+    {
+      "id": "m10-signalling",
+      "module": 10,
+      "name": "Signalling",
+      "level": "tested",
+      "subtopics": ["warranty signalling", "single-crossing condition", "separating equilibrium existence", "pooling price determination", "signalling cost differential"]
+    },
+    {
+      "id": "m11-moral-hazard",
+      "module": 11,
+      "name": "Moral Hazard",
+      "level": "tested",
+      "subtopics": ["hidden post-contract action", "incentive design failure", "deposit / rental-care example", "moral hazard vs adverse selection distinction"],
+      "weak_spots": ["lecture-11 slide deck not present in workspace - study from adverse-selection/insurance material + homeworks + Bonanno"]
+    },
+    {
+      "id": "m12-information-design",
+      "module": 12,
+      "name": "Information Design (Bayesian Persuasion)",
+      "level": "not_covered",
+      "subtopics": ["Bayesian persuasion", "commitment to a signalling scheme", "prosecutor-judge example", "sender-receiver structure", "persuasion vs information provision"]
+    }
+  ],
+  "quiz_attempts": []
+}

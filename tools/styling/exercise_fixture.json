@@ -1,0 +1,108 @@
+{
+  "title": "Exercise Style Fixture — every renderable element",
+  "meta": "Visual fixture · single-block Micro exercises · 2026-05-26 · 5 exercises",
+  "coverage": {
+    "module_scope": "module 3 (Arrow–Pratt & risk premium) — visual fixture, not exam-bound",
+    "exhaustive_mutually_exclusive": true,
+    "topics_covered": [
+      {"exercise_id": 1, "topics": ["risk premium ≈ ½ R_A σ²", "second-order Taylor (worked anchor)"]},
+      {"exercise_id": 2, "topics": ["exact CE vs Arrow–Pratt approximation", "approximation error"]},
+      {"exercise_id": 3, "topics": ["CARA wealth-independence", "DARA wealth effect"]},
+      {"exercise_id": 4, "topics": ["recover R_A from an elicited certainty equivalent (inversion)"]},
+      {"exercise_id": 5, "topics": ["Pratt's theorem", "what R_A^u ≥ R_A^v does NOT imply"]}
+    ],
+    "topics_excluded": [
+      "FOSD / SOSD — Module 4, separate set",
+      "narrow-bracketing numerics — handled by /quiz"
+    ]
+  },
+  "exercises": [
+    {
+      "id": 1,
+      "title": "Risk premium as a second-order object (worked anchor)",
+      "kind": "derive",
+      "worked": true,
+      "scope": "Module 3 §2 (certainty equivalent, risk premium, Arrow–Pratt)",
+      "prompt": "<p>This one is <strong>fully worked</strong> — read it as the model derivation, then reproduce it from memory before you touch Exercise 2.</p><p><strong>Setup (types first).</strong> $w \\in \\mathbb{R}_{>0}$ is initial wealth; $\\tilde\\varepsilon$ is a zero-mean risk, $E[\\tilde\\varepsilon]=0$ and $\\mathrm{Var}(\\tilde\\varepsilon)=\\sigma^2$; $u:\\mathbb{R}\\to\\mathbb{R}$ is a $C^2$ strictly-increasing concave vNM index. The risk premium $\\pi\\in\\mathbb{R}$ is defined by $u(w-\\pi)=E[u(w+\\tilde\\varepsilon)]$. Goal: derive $\\pi \\approx \\tfrac12 R_A(w)\\,\\sigma^2$ and state when it is trustworthy.</p><div class=\"step\"><span class=\"step-label\">Step 1</span> Left side, first order in $\\pi$ (small deterministic shift): $u(w-\\pi)\\approx u(w)-\\pi\\,u'(w)$.</div><div class=\"step\"><span class=\"step-label\">Step 2</span> Right side, second order in $\\tilde\\varepsilon$ around $w$: $u(w+\\tilde\\varepsilon)\\approx u(w)+\\tilde\\varepsilon\\,u'(w)+\\tfrac12\\tilde\\varepsilon^2 u''(w)$.</div><div class=\"step\"><span class=\"step-label\">Step 3</span> Apply $E[\\cdot]$ with $E[\\tilde\\varepsilon]=0$, $E[\\tilde\\varepsilon^2]=\\sigma^2$: $E[u(w+\\tilde\\varepsilon)]\\approx u(w)+\\tfrac12\\sigma^2 u''(w)$.</div><div class=\"step\"><span class=\"step-label\">Step 4</span> Equate Steps 1 and 3 and cancel $u(w)$: $-\\pi\\,u'(w)=\\tfrac12\\sigma^2 u''(w)$.</div><div class=\"step\"><span class=\"step-label\">Step 5</span> Solve for $\\pi$ and substitute $R_A(w)=-u''(w)/u'(w)$: $\\pi=\\tfrac12\\sigma^2\\big(-u''(w)/u'(w)\\big)=\\tfrac12 R_A(w)\\sigma^2$.</div>",
+      "hints": [
+        "It's worked — but cover it and try first: which side gets the first-order expansion, which the second order, and why the asymmetry?",
+        "The asymmetry is the lesson: $\\pi$ is a small deterministic shift (first order suffices), while the risk bites only through its variance (you need the $\\tilde\\varepsilon^2$ term).",
+        "Validity: the expansion drops $O(\\sigma^3)$ and $O(\\pi^2)$ — trustworthy only for small risks. For large $\\sigma$, invert $u(w-\\pi)=E[u(w+\\tilde\\varepsilon)]$ exactly instead."
+      ],
+      "solution": "<h3>Why second order, and where it breaks</h3><p>The algebra is in the prompt; here is the takeaway. The risk premium is a <em>second-order</em> object — proportional to the variance $\\sigma^2$, with nothing first-order surviving (the mean risk is zero). Curvature $u''$ is the entire source of the premium.</p><div class=\"step\"><span class=\"step-label\">Sanity check</span> $u''<0$ and $u'>0$ give $R_A>0$, hence $\\pi>0$: the agent pays to shed a fair bet. Sign checks out.</div><div class=\"key-result\"><strong>Risk premium (small-risk):</strong> $\\pi \\approx \\tfrac12\\,R_A(w)\\,\\sigma^2$, where $R_A(w)=-\\dfrac{u''(w)}{u'(w)}$.</div><p><strong>Validity boundary.</strong> Exact only as $\\sigma\\to 0$; dropped terms are $O(\\sigma^3)$. For a non-small risk this can be far off — the exact $\\pi$ solves $u(w-\\pi)=E[u(w+\\tilde\\varepsilon)]$, closed-form for $u=\\ln$ or $u=\\sqrt{\\cdot}$. Exercise 2 measures that error directly.</p>"
+    },
+    {
+      "id": 2,
+      "title": "Exact certainty equivalent vs the Arrow–Pratt approximation",
+      "kind": "compute",
+      "worked": false,
+      "scope": "Module 3 §2 (certainty equivalent, risk premium); links exact ↔ approximate",
+      "prompt": "<p>An agent with $u(x)=\\sqrt{x}$ and wealth $w=100$ faces a fair gamble that pays $+36$ or $-36$ each with probability $\\tfrac12$ (so $\\sigma^2=36^2=1296$). The concavity of $u$ is what opens the gap between $u(E[\\tilde x])$ and $E[u(\\tilde x)]$ below. Compute (i) the <em>exact</em> certainty equivalent $\\mathrm{CE}$ and exact risk premium $\\pi_{\\text{exact}}=E[\\tilde x]-\\mathrm{CE}$; then (ii) the Arrow–Pratt small-risk estimate $\\pi_{\\text{AP}}=\\tfrac12 R_A(w)\\sigma^2$. Report the gap $\\pi_{\\text{exact}}-\\pi_{\\text{AP}}$ to 3 significant figures, and say in one line why the approximation lands on the wrong side.</p>",
+      "figure": {
+        "title": "",
+        "caption": "Concavity of $u(x)=\\sqrt{x}$: the chord midpoint $E[u]$ sits below $u$ at the mean; the horizontal gap to the curve is the risk premium.",
+        "params": {},
+        "x_range": [40, 160],
+        "n_points": 200,
+        "x_label": "wealth x",
+        "y_label": "u(x)",
+        "curves": [
+          {"name": "u(x)=√x", "expr": "Math.sqrt(x)", "color": "#024950"},
+          {"name": "chord", "expr": "8 + (11.6619 - 8) * (x - 64) / (136 - 64)", "color": "#964734", "dash": "dot"}
+        ],
+        "markers": [
+          {"type": "label_point", "x": "64", "y": "8", "label": "low", "color": "#024950", "textposition": "bottom right"},
+          {"type": "label_point", "x": "136", "y": "11.6619", "label": "high", "color": "#024950", "textposition": "top left"},
+          {"type": "label_point", "x": "100", "y": "9.8309", "label": "E[u]", "color": "#964734", "textposition": "bottom right"},
+          {"type": "vertical_line", "at": "96.65", "label": "CE", "color": "#0FA4AF"}
+        ]
+      },
+      "hints": [
+        "Exact CE: $\\sqrt{\\mathrm{CE}}=E[\\sqrt{\\tilde x}]=\\tfrac12\\sqrt{136}+\\tfrac12\\sqrt{64}$. Square the result.",
+        "For $u=\\sqrt{x}$: $R_A(w)=-u''/u'=\\tfrac{1}{2w}$, so $\\pi_{\\text{AP}}=\\tfrac12\\cdot\\tfrac{1}{2w}\\cdot\\sigma^2$.",
+        "The $\\pm36$ swing is not small relative to $w=100$, so the dropped $O(\\sigma^3)$ term matters — the approximation under-states curvature effects here."
+      ],
+      "solution": "<h3>Exact</h3><div class=\"step\"><span class=\"step-label\">Step 1</span> $\\sqrt{\\mathrm{CE}}=\\tfrac12\\sqrt{136}+\\tfrac12\\sqrt{64}=\\tfrac12(11.6619)+\\tfrac12(8)=9.8309$.</div><div class=\"step\"><span class=\"step-label\">Step 2</span> $\\mathrm{CE}=9.8309^2=96.65$. Since $E[\\tilde x]=100$, $\\pi_{\\text{exact}}=100-96.65=3.35$.</div><h3>Approximation</h3><div class=\"step\"><span class=\"step-label\">Step 3</span> $R_A(100)=\\tfrac{1}{2\\cdot100}=0.005$, so $\\pi_{\\text{AP}}=\\tfrac12(0.005)(1296)=3.24$.</div><div class=\"key-result\"><strong>Gap:</strong> $\\pi_{\\text{exact}}-\\pi_{\\text{AP}}=3.35-3.24=0.11$ (3 s.f.).</div><p>The $\\pm 36$ risk is large relative to $w=100$, so the second-order truncation misses the higher-order curvature — the approximation under-states the true premium.</p>"
+    },
+    {
+      "id": 3,
+      "title": "CARA gives a wealth-free premium; DARA does not",
+      "kind": "drill",
+      "worked": false,
+      "scope": "Module 3 §3 (Arrow–Pratt ARA, CARA / DARA wealth effects)",
+      "prompt": "<p>Show that under CARA utility $u(x)=-e^{-ax}$ ($a>0$) the small-risk premium $\\pi$ for a fixed zero-mean risk $\\tilde\\varepsilon$ does <strong>not</strong> depend on wealth $w$, whereas under any strictly DARA index it strictly decreases in $w$. Make the load-bearing step the behaviour of $R_A(w)$, and state precisely what \"DARA\" means as a condition on $R_A$.</p>",
+      "hints": [
+        "Type the claim: $\\pi(w)\\approx\\tfrac12 R_A(w)\\sigma^2$, so the $w$-dependence of $\\pi$ is exactly the $w$-dependence of $R_A$.",
+        "CARA: compute $R_A(w)=-u''/u'$ for $u=-e^{-ax}$ (it collapses to $a$). DARA means $R_A'(w)<0$; then $\\pi'(w)=\\tfrac12\\sigma^2 R_A'(w)$ inherits that sign."
+      ],
+      "solution": "<h3>Setup</h3><p>$R_A(w)=-u''(w)/u'(w)\\in\\mathbb{R}_{>0}$ is the Arrow–Pratt absolute risk aversion; the small-risk premium is $\\pi(w)\\approx\\tfrac12 R_A(w)\\sigma^2$, so $w$ enters $\\pi$ only through $R_A$.</p><h3>CARA</h3><div class=\"step\"><span class=\"step-label\">Step 1</span> $u(x)=-e^{-ax}\\Rightarrow u'(x)=ae^{-ax}>0$, $u''(x)=-a^2e^{-ax}<0$.</div><div class=\"step\"><span class=\"step-label\">Step 2</span> $R_A(w)=-u''/u'=a^2e^{-aw}/(ae^{-aw})=a$ — constant in $w$.</div><div class=\"key-result\"><strong>CARA:</strong> $\\pi(w)\\approx\\tfrac12 a\\,\\sigma^2$ — independent of $w$.</div><h3>DARA</h3><div class=\"step\"><span class=\"step-label\">Step 3</span> DARA means $R_A'(w)<0$ for all $w$. Then $\\pi'(w)=\\tfrac12\\sigma^2 R_A'(w)$, and since $\\tfrac12\\sigma^2>0$, $\\pi'(w)<0$.</div><div class=\"key-result\"><strong>DARA:</strong> $\\pi(w)$ strictly decreases in $w$ — richer agents pay less to shed the same risk.</div>"
+    },
+    {
+      "id": 4,
+      "title": "Recover risk aversion from an elicited certainty equivalent",
+      "kind": "compute",
+      "worked": false,
+      "scope": "Module 3 §3 + Module 4 §1 (vNM elicitation) — inversion, not plug-in",
+      "prompt": "<p>You elicit one indifference: at wealth $w=50$, the agent is indifferent between holding the wealth for sure and taking a zero-mean risk with $\\sigma^2=8$, accepting a certainty equivalent $\\mathrm{CE}=49.6$ (so the elicited risk premium is $\\pi=0.4$). Treating the small-risk approximation as exact at this scale, recover the implied absolute risk aversion $R_A(50)$, and state the one assumption that lets a <em>single</em> indifference pin it down.</p>",
+      "hints": [
+        "Invert the relation you proved in Exercise 1 rather than plugging a known $u$: $\\pi=\\tfrac12 R_A(w)\\sigma^2 \\Rightarrow R_A(w)=2\\pi/\\sigma^2$.",
+        "The assumption: locally the agent behaves CARA-like (constant $R_A$ over the small support), so one local indifference identifies the local curvature."
+      ],
+      "solution": "<h3>Inversion</h3><div class=\"step\"><span class=\"step-label\">Step 1</span> $\\pi=E[\\tilde x]-\\mathrm{CE}=50-49.6=0.4$ (given).</div><div class=\"step\"><span class=\"step-label\">Step 2</span> From $\\pi\\approx\\tfrac12 R_A(w)\\sigma^2$, solve $R_A(w)=2\\pi/\\sigma^2=2(0.4)/8=0.1$.</div><div class=\"key-result\"><strong>Recovered:</strong> $R_A(50)=0.1$.</div><p><strong>Assumption.</strong> A single indifference identifies only the <em>local</em> curvature: it works because over the small support $R_A$ is treated as constant (locally CARA). Globally you would need several elicited indifferences at different wealth levels to trace $R_A(\\cdot)$.</p>"
+    },
+    {
+      "id": 5,
+      "title": "Pratt's theorem — and what it does not buy you",
+      "kind": "derive",
+      "worked": false,
+      "scope": "Module 3 §3 (Pratt's theorem; the comparison boundary)",
+      "prompt": "<p>Two agents have $C^2$ strictly-increasing concave indices $u,v:\\mathbb{R}\\to\\mathbb{R}$. Prove that $R_A^u(w)\\ge R_A^v(w)$ for all $w$ implies $u=g\\circ v$ for some strictly-increasing concave $g$ (i.e. $u$ is a concave transform of $v$). Then state, in one sentence, something that $R_A^u\\ge R_A^v$ does <strong>not</strong> imply about the two agents' choices.</p>",
+      "hints": [
+        "Define $g$ by $g(t)=u(v^{-1}(t))$ — legitimate because $v$ is strictly increasing, hence invertible. Show $u=g\\circ v$ by construction.",
+        "Differentiate: $g'(t)=u'(v^{-1}(t))/v'(v^{-1}(t))>0$. For concavity, show $g''\\le 0$ by relating $g''/g'$ to $R_A^v-R_A^u$.",
+        "Boundary: a comparison of $R_A$ orders risk <em>premia</em> at common wealth, but it does NOT say the more-averse agent has lower expected utility, nor that either is risk-loving/neutral anywhere — both can still accept a sufficiently favourable bet."
+      ],
+      "solution": "<h3>Construction of $g$</h3><div class=\"step\"><span class=\"step-label\">Step 1</span> $v$ strictly increasing $\\Rightarrow v^{-1}$ exists. Define $g(t)=u\\big(v^{-1}(t)\\big)$. Then $g(v(w))=u(v^{-1}(v(w)))=u(w)$, i.e. $u=g\\circ v$ by construction.</div><h3>$g$ is increasing</h3><div class=\"step\"><span class=\"step-label\">Step 2</span> With $x=v^{-1}(t)$: $g'(t)=u'(x)\\cdot\\dfrac{d}{dt}v^{-1}(t)=\\dfrac{u'(x)}{v'(x)}>0$ since $u',v'>0$.</div><h3>$g$ is concave</h3><div class=\"step\"><span class=\"step-label\">Step 3</span> Differentiate $\\ln g'(t)=\\ln u'(x)-\\ln v'(x)$ in $t$ (with $dx/dt=1/v'(x)$): $\\dfrac{g''}{g'}=\\dfrac{1}{v'(x)}\\big(\\tfrac{u''}{u'}-\\tfrac{v''}{v'}\\big)=\\dfrac{1}{v'(x)}\\big(R_A^v(x)-R_A^u(x)\\big)$.</div><div class=\"step\"><span class=\"step-label\">Step 4</span> By hypothesis $R_A^u\\ge R_A^v$, so the bracket is $\\le 0$ and $v'>0$; hence $g''/g'\\le 0$, and with $g'>0$ this gives $g''\\le 0$. So $g$ is concave.</div><div class=\"key-result\"><strong>Pratt:</strong> $R_A^u\\ge R_A^v$ everywhere $\\iff$ $u=g\\circ v$ with $g'>0,\\ g''\\le 0$.</div><p><strong>What it does NOT imply.</strong> The ordering compares risk attitudes at common wealth; it says nothing about levels of welfare (a vNM index is unique only up to a positive affine transform, so \"$u$'s utility is lower\" is meaningless), and it does not make the more-averse agent reject every gamble — a sufficiently favourable bet is still accepted by both.</p>"
+    }
+  ]
+}

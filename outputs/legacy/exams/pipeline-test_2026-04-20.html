@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exam: Risk Aversion & Bayesian Learning (Pipeline Test)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "\\(", right: "\\)", display: false},
+      {left: "\\[", right: "\\]", display: true}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+<style>
+:root {
+  --hsg-green: #00802F;
+  --hsg-green-light: #e8f5e9;
+  --border: #d4d8dc;
+  --card-border: #e1e4e7;
+  --text: #2d3b45;
+  --muted: #6c757d;
+  --red: #c52e2e;
+  --bg: #f5f5f5;
+  --correct-bg: #f1f8ec;
+  --incorrect-bg: #fef0f0;
+  --warning-bg: #fff8e1;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+/* ── Header ── */
+.exam-header {
+  background: white;
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--hsg-green);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+.exam-header h1 {
+  color: var(--hsg-green);
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+.exam-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.exam-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.exam-controls label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.exam-controls select {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 13px;
+  background: white;
+}
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary { background: var(--hsg-green); color: white; }
+.btn-primary:hover { background: #006b27; }
+.btn-outline { background: white; color: var(--hsg-green); border: 1px solid var(--hsg-green); }
+.btn-outline:hover { background: var(--hsg-green-light); }
+.progress-bar {
+  background: #e9ecef;
+  border-radius: 8px;
+  height: 8px;
+  margin: 16px 0 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--hsg-green);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── Part divider ── */
+.part-divider {
+  border: none;
+  border-top: 2px solid var(--hsg-green);
+  margin: 36px 0 8px;
+}
+.part-title {
+  color: var(--hsg-green);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+/* ── Scenario ── */
+.scenario {
+  background: white;
+  border: 1px dashed var(--hsg-green);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin: 0 0 20px;
+}
+.scenario-title {
+  color: var(--hsg-green);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px;
+}
+.scenario p { margin: 0 0 8px; }
+.scenario table { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.scenario th, .scenario td { border: 1px solid var(--border); padding: 6px 12px; text-align: center; }
+.scenario th { background: #fafafa; font-weight: 600; }
+
+/* ── Question card ── */
+.question {
+  background: white;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.question.answered-correct { border-color: var(--hsg-green); }
+.question.answered-incorrect { border-color: var(--red); }
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--card-border);
+  background: #fafafa;
+}
+.question-number { font-weight: 700; font-size: 15px; }
+.question-type {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  background: var(--muted);
+  padding: 2px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.question-body { padding: 16px 22px; }
+.question-body p { margin: 0 0 10px; }
+
+/* ── MCQ / T-F (radio) ── */
+.choices { padding: 0 22px 12px; }
+.choice-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border: 1px solid transparent;
+}
+.choice-row:hover { background: #f8f9fa; }
+.choice-row input[type="radio"],
+.choice-row input[type="checkbox"] {
+  margin: 3px 10px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--hsg-green);
+}
+.choice-row.selected { background: var(--hsg-green-light); border-color: var(--hsg-green); }
+.choice-row.correct-reveal { background: var(--correct-bg); border-color: var(--hsg-green); }
+.choice-row.incorrect-reveal { background: var(--incorrect-bg); border-color: var(--red); }
+.choice-letter {
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 8px;
+  min-width: 16px;
+}
+
+/* ── Numeric ── */
+.numeric-input-area { padding: 0 22px 16px; }
+.numeric-input-area input {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 15px;
+  width: 180px;
+  font-family: inherit;
+}
+.numeric-input-area input:focus {
+  outline: none;
+  border-color: var(--hsg-green);
+  box-shadow: 0 0 0 2px rgba(0,128,47,0.15);
+}
+.tolerance-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-left: 12px;
+}
+
+/* ── Dropdown (inline) ── */
+.question-body select,
+.dropdown-area select {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+  background: white;
+  font-family: inherit;
+}
+
+/* ── Feedback ── */
+.feedback {
+  margin: 0 20px 16px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  display: none;
+  line-height: 1.5;
+}
+.feedback.correct { background: var(--correct-bg); border-left: 4px solid var(--hsg-green); }
+.feedback.incorrect { background: var(--incorrect-bg); border-left: 4px solid var(--red); }
+.feedback .fb-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+.feedback.correct .fb-label { color: var(--hsg-green); }
+.feedback.incorrect .fb-label { color: var(--red); }
+
+/* ── Check button ── */
+.check-area { padding: 0 22px 16px; }
+.btn-check { padding: 6px 16px; font-size: 13px; }
+
+/* ── Score summary ── */
+.score-summary {
+  background: white;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-top: 28px;
+  display: none;
+}
+.score-summary h2 { color: var(--hsg-green); margin: 0 0 8px; text-align: center; }
+.score-big {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--hsg-green);
+  text-align: center;
+}
+.score-pct { color: var(--muted); font-size: 14px; text-align: center; margin-bottom: 16px; }
+.results-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+.results-table th, .results-table td { padding: 6px 10px; border: 1px solid var(--border); text-align: left; }
+.results-table th { background: #fafafa; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
+.results-table .row-correct { background: var(--correct-bg); }
+.results-table .row-wrong { background: var(--incorrect-bg); }
+.json-section { margin-top: 16px; }
+.json-section label { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.json-box {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  background: #f8f9fa;
+  resize: vertical;
+}
+.btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.copy-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: none;
+  z-index: 100;
+}
+@media(max-width:600px) { body { padding: 12px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="exam-header">
+  <h1>Exam: Risk Aversion & Bayesian Learning (Pipeline Test)</h1>
+  <p class="exam-meta">Microeconomics III (4,202) — M01-M06 — 2026-04-20 — Pipeline test</p>
+  <div class="exam-controls">
+    <label>Difficulty:</label>
+    <select id="difficultySelect" disabled>
+      <option value="1" selected>Level 1 — Exam-level</option>
+    </select>
+    <button class="btn btn-primary" onclick="checkAll()">Check All</button>
+    <button class="btn btn-outline" onclick="resetAll()">Reset</button>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-text" id="progressText">0 / 6 answered</div>
+</div>
+
+<hr class="part-divider">
+<div class="part-title">Part I — Conceptual Questions</div>
+<div class="question" id="q1" data-type="tf" data-correct="A">
+  <div class="question-header">
+    <span class="question-number">Question 1</span>
+    <span class="question-type">True / False</span>
+  </div>
+  <div class="question-body"><p>If a preference relation \(\succsim\) on a finite set \(X\) is complete and transitive, then there exists a utility function \(u: X \to \mathbb{R}\) representing \(\succsim\).</p></div>
+  <div class="choices"><label class="choice-row" onclick="selectChoice(this,'q1')"><input type="radio" name="q1"><span class="choice-letter">A</span><span>True</span></label>
+<label class="choice-row" onclick="selectChoice(this,'q1')"><input type="radio" name="q1"><span class="choice-letter">B</span><span>False</span></label>
+</div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q1')">Check</button></div>
+  <div class="feedback" id="fb-q1">
+    <span class="fb-label"></span>
+    <span class="fb-text">True. On a finite set, completeness and transitivity are sufficient for the existence of a utility representation. The continuity requirement only becomes necessary for infinite (uncountable) sets.</span>
+  </div>
+</div>
+<div class="question" id="q2" data-type="mcq" data-correct="A">
+  <div class="question-header">
+    <span class="question-number">Question 2</span>
+    <span class="question-type">Multiple Choice</span>
+  </div>
+  <div class="question-body"><p>An agent with Bernoulli utility \(u(x) = -e^{-\alpha x}\) (CARA utility) has absolute risk aversion equal to:</p></div>
+  <div class="choices"><label class="choice-row" onclick="selectChoice(this,'q2')"><input type="radio" name="q2"><span class="choice-letter">A</span><span>\(\alpha\), which is constant and independent of wealth</span></label>
+<label class="choice-row" onclick="selectChoice(this,'q2')"><input type="radio" name="q2"><span class="choice-letter">B</span><span>\(\alpha x\), which increases linearly with wealth</span></label>
+<label class="choice-row" onclick="selectChoice(this,'q2')"><input type="radio" name="q2"><span class="choice-letter">C</span><span>\(1/\alpha\), the reciprocal of the exponential parameter</span></label>
+<label class="choice-row" onclick="selectChoice(this,'q2')"><input type="radio" name="q2"><span class="choice-letter">D</span><span>\(\alpha^2 e^{-\alpha x}\), which decreases with wealth</span></label>
+</div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q2')">Check</button></div>
+  <div class="feedback" id="fb-q2">
+    <span class="fb-label"></span>
+    <span class="fb-text">The Arrow-Pratt measure is \(r(x) = -u''(x)/u'(x)\). Here \(u'(x) = \alpha e^{-\alpha x}\) and \(u''(x) = -\alpha^2 e^{-\alpha x}\), so \(r(x) = \alpha\). This is why it is called Constant Absolute Risk Aversion. B incorrectly makes it wealth-dependent. C confuses the reciprocal. D computes \(u''\) but forgets to divide by \(u'\).</span>
+  </div>
+</div>
+
+<hr class="part-divider">
+<div class="part-title">Part II — Marco's Lottery</div>
+<div class="scenario">
+  <div class="scenario-title">Scenario — Marco's Lottery</div>
+  <p>Marco has initial wealth \(w = 100\) and Bernoulli utility \(u(x) = \sqrt{x}\). He is offered a lottery that pays \(44\) with probability \(\frac{3}{4}\) and loses \(36\) with probability \(\frac{1}{4}\). If he accepts, his wealth is either \(144\) or \(64\).</p>
+</div>
+<div class="question" id="q3" data-type="numeric" data-correct="11" data-tolerance="0.01">
+  <div class="question-header">
+    <span class="question-number">Question 3</span>
+    <span class="question-type">Numeric</span>
+  </div>
+  <div class="question-body"><p>Compute Marco's expected utility if he accepts the lottery.</p></div>
+  <div class="numeric-input-area">
+    <input type="number" step="any" id="input-q3" placeholder="Enter your answer...">
+    <span class="tolerance-hint">Tolerance: &plusmn;0.01</span>
+  </div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q3')">Check</button></div>
+  <div class="feedback" id="fb-q3">
+    <span class="fb-label"></span>
+    <span class="fb-text">\(\text{EU} = \frac{3}{4}\sqrt{144} + \frac{1}{4}\sqrt{64} = \frac{3}{4}(12) + \frac{1}{4}(8) = 9 + 2 = 11\).</span>
+  </div>
+</div>
+<div class="question" id="q4" data-type="numeric" data-correct="121" data-tolerance="0.1">
+  <div class="question-header">
+    <span class="question-number">Question 4</span>
+    <span class="question-type">Numeric</span>
+  </div>
+  <div class="question-body"><p>Compute Marco's certainty equivalent for this lottery.</p></div>
+  <div class="numeric-input-area">
+    <input type="number" step="any" id="input-q4" placeholder="Enter your answer...">
+    <span class="tolerance-hint">Tolerance: &plusmn;0.1</span>
+  </div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q4')">Check</button></div>
+  <div class="feedback" id="fb-q4">
+    <span class="fb-label"></span>
+    <span class="fb-text">\(CE\) satisfies \(\sqrt{CE} = 11\), so \(CE = 121\). Since \(CE = 121 > 100 = w\), Marco should accept the lottery.</span>
+  </div>
+</div>
+<div class="question" id="q5" data-type="dropdown" data-correct="positive">
+  <div class="question-header">
+    <span class="question-number">Question 5</span>
+    <span class="question-type">Dropdown</span>
+  </div>
+  <div class="question-body"><p>Marco's risk premium for this lottery is <select data-answer="positive"><option value="">— select —</option><option value="positive">positive</option><option value="negative">negative</option><option value="zero">zero</option></select> and equals <select data-answer="7"><option value="">— select —</option><option value="3">3</option><option value="7">7</option><option value="11">11</option><option value="21">21</option></select>.</p></div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q5')">Check</button></div>
+  <div class="feedback" id="fb-q5">
+    <span class="fb-label"></span>
+    <span class="fb-text">\(E[X] = \frac{3}{4}(144) + \frac{1}{4}(64) = 128\). Risk premium \(= E[X] - CE = 128 - 121 = 7\). It is positive because Marco is risk-averse (concave \(u\)).</span>
+  </div>
+</div>
+<div class="question" id="q6" data-type="checkbox" data-correct="A,B,C">
+  <div class="question-header">
+    <span class="question-number">Question 6</span>
+    <span class="question-type">Select all that apply</span>
+  </div>
+  <div class="question-body"><p>Which of the following are true? <em>(Select all that apply.)</em></p></div>
+  <div class="choices"><label class="choice-row" onclick="toggleCheckbox(this,'q6')"><input type="checkbox" name="q6" value="A"><span class="choice-letter">A</span><span>Marco should accept the lottery because his certainty equivalent exceeds his current wealth.</span></label>
+<label class="choice-row" onclick="toggleCheckbox(this,'q6')"><input type="checkbox" name="q6" value="B"><span class="choice-letter">B</span><span>If Marco's utility were \(u(x) = x\), his risk premium would be zero.</span></label>
+<label class="choice-row" onclick="toggleCheckbox(this,'q6')"><input type="checkbox" name="q6" value="C"><span class="choice-letter">C</span><span>Marco's risk premium would decrease if the probability of winning increased to 1.</span></label>
+<label class="choice-row" onclick="toggleCheckbox(this,'q6')"><input type="checkbox" name="q6" value="D"><span class="choice-letter">D</span><span>A mean-preserving spread of this lottery would increase Marco's expected utility.</span></label>
+</div>
+  <div class="check-area"><button class="btn btn-outline btn-check" onclick="checkQuestion('q6')">Check</button></div>
+  <div class="feedback" id="fb-q6">
+    <span class="fb-label"></span>
+    <span class="fb-text">A: Correct — \(CE = 121 > 100\). B: Correct — linear utility means \(CE = E[X]\), so risk premium is zero. C: Correct — at \(p=1\) there is no risk, so the risk premium is zero (which is less than 7). D: Wrong — risk-averse agents dislike MPS.</span>
+  </div>
+</div>
+
+
+<!-- ═══ SCORE ═══ -->
+<div class="score-summary" id="scoreSummary">
+  <h2>Results</h2>
+  <div class="score-big" id="scoreValue">—</div>
+  <div class="score-pct" id="scorePct"></div>
+  <table class="results-table" id="resultsTable">
+    <thead><tr><th>#</th><th>Type</th><th>Result</th></tr></thead>
+    <tbody id="resultsBody"></tbody>
+  </table>
+  <div class="json-section">
+    <label>Paste this into chat to update your learning state:</label>
+    <textarea class="json-box" id="jsonExport" readonly></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="copyJson()">Copy JSON</button>
+    <button class="btn btn-outline" onclick="showAllFeedback()">Show All Explanations</button>
+  </div>
+</div>
+<div class="copy-toast" id="copyToast">Copied to clipboard</div>
+
+<script>
+const TOTAL = 6;
+const state = { answered: new Set(), correct: new Set(), results: [] };
+const EXAM_FILE = "pipeline-test_2026-04-20";
+
+function updateProgress() {
+  const n = state.answered.size;
+  document.getElementById('progressFill').style.width = (n / TOTAL * 100) + '%';
+  document.getElementById('progressText').textContent = n + ' / ' + TOTAL + ' answered';
+}
+
+function reRenderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+/* ── MCQ (radio) ── */
+function selectChoice(row, qid) {
+  if (state.answered.has(qid)) return;
+  row.closest('.choices').querySelectorAll('.choice-row').forEach(r => r.classList.remove('selected'));
+  row.classList.add('selected');
+  row.querySelector('input').checked = true;
+}
+
+/* ── Checkbox ── */
+function toggleCheckbox(row, qid) {
+  if (state.answered.has(qid)) return;
+  const cb = row.querySelector('input');
+  cb.checked = !cb.checked;
+  row.classList.toggle('selected', cb.checked);
+}
+
+/* ── Check single question ── */
+function checkQuestion(qid) {
+  if (state.answered.has(qid)) return;
+  const qEl = document.getElementById(qid);
+  const type = qEl.dataset.type;
+  const correctVal = qEl.dataset.correct;
+  const fb = document.getElementById('fb-' + qid);
+  let isCorrect = false;
+  let userAnswer = '';
+
+  if (type === 'mcq' || type === 'tf') {
+    const choices = qEl.querySelectorAll('.choice-row');
+    let selected = null;
+    choices.forEach((row, i) => {
+      if (row.querySelector('input').checked) selected = String.fromCharCode(65 + i);
+    });
+    if (!selected) return;
+    userAnswer = selected;
+    isCorrect = (selected === correctVal);
+    choices.forEach((row, i) => {
+      const letter = String.fromCharCode(65 + i);
+      row.style.pointerEvents = 'none';
+      if (letter === correctVal) row.classList.add('correct-reveal');
+      else if (letter === selected && !isCorrect) row.classList.add('incorrect-reveal');
+    });
+  }
+
+  else if (type === 'numeric') {
+    const input = document.getElementById('input-' + qid);
+    const val = parseFloat(input.value);
+    if (isNaN(val)) return;
+    userAnswer = val.toString();
+    const tol = parseFloat(qEl.dataset.tolerance || 0.01);
+    isCorrect = Math.abs(val - parseFloat(correctVal)) <= tol;
+    input.disabled = true;
+    input.style.borderColor = isCorrect ? 'var(--hsg-green)' : 'var(--red)';
+    input.style.background = isCorrect ? 'var(--correct-bg)' : 'var(--incorrect-bg)';
+  }
+
+  else if (type === 'checkbox') {
+    const checked = [];
+    qEl.querySelectorAll('.choice-row input:checked').forEach(cb => checked.push(cb.value));
+    if (checked.length === 0) return;
+    userAnswer = checked.join(',');
+    const correctSet = new Set(correctVal.split(','));
+    const selectedSet = new Set(checked);
+    isCorrect = correctSet.size === selectedSet.size && [...correctSet].every(v => selectedSet.has(v));
+    qEl.querySelectorAll('.choice-row').forEach(row => {
+      const v = row.querySelector('input').value;
+      row.style.pointerEvents = 'none';
+      if (correctSet.has(v)) row.classList.add('correct-reveal');
+      else if (selectedSet.has(v)) row.classList.add('incorrect-reveal');
+    });
+  }
+
+  else if (type === 'dropdown') {
+    const dropdowns = qEl.querySelectorAll('select[data-answer]');
+    const allCorrect = [];
+    const allUser = [];
+    let allFilled = true;
+    dropdowns.forEach(sel => {
+      if (!sel.value) allFilled = false;
+      allUser.push(sel.value);
+      allCorrect.push(sel.dataset.answer);
+    });
+    if (!allFilled) return;
+    userAnswer = allUser.join(' | ');
+    isCorrect = allCorrect.every((c, i) => c === allUser[i]);
+    dropdowns.forEach(sel => {
+      sel.disabled = true;
+      const ok = sel.value === sel.dataset.answer;
+      sel.style.borderColor = ok ? 'var(--hsg-green)' : 'var(--red)';
+    });
+  }
+
+  // Show feedback
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+  fb.querySelector('.fb-label').textContent = isCorrect ? 'Correct' : 'Incorrect';
+  reRenderMath(fb);
+
+  state.answered.add(qid);
+  if (isCorrect) state.correct.add(qid);
+  state.results.push({ id: qid, type: type, correct: isCorrect, userAnswer: userAnswer, correctAnswer: correctVal });
+  qEl.classList.add(isCorrect ? 'answered-correct' : 'answered-incorrect');
+  updateProgress();
+  if (state.answered.size === TOTAL) showScore();
+}
+
+function checkAll() {
+  document.querySelectorAll('.question').forEach(q => checkQuestion(q.id));
+}
+
+function resetAll() {
+  state.answered.clear();
+  state.correct.clear();
+  state.results = [];
+  document.querySelectorAll('.question').forEach(qEl => {
+    qEl.className = 'question';
+    qEl.querySelectorAll('.choice-row').forEach(r => {
+      r.classList.remove('selected','correct-reveal','incorrect-reveal');
+      r.style.pointerEvents = '';
+      const inp = r.querySelector('input');
+      inp.checked = false;
+      inp.disabled = false;
+    });
+    qEl.querySelectorAll('input[type="number"]').forEach(inp => {
+      inp.value = ''; inp.disabled = false;
+      inp.style.borderColor = ''; inp.style.background = '';
+    });
+    qEl.querySelectorAll('select').forEach(sel => {
+      sel.value = ''; sel.disabled = false; sel.style.borderColor = '';
+    });
+    const fb = document.getElementById('fb-' + qEl.id);
+    if (fb) fb.style.display = 'none';
+  });
+  document.getElementById('scoreSummary').style.display = 'none';
+  updateProgress();
+}
+
+function showScore() {
+  const el = document.getElementById('scoreSummary');
+  el.style.display = 'block';
+  const c = state.correct.size;
+  document.getElementById('scoreValue').textContent = c + ' / ' + TOTAL;
+  const pct = Math.round(c / TOTAL * 100);
+  document.getElementById('scorePct').textContent = pct + '%' + (pct >= 80 ? ' — Strong' : pct >= 60 ? ' — Good, review marked items' : ' — Review recommended');
+  const tbody = document.getElementById('resultsBody');
+  tbody.innerHTML = '';
+  state.results.sort((a, b) => {
+    const na = parseInt(a.id.replace(/\D/g,''));
+    const nb = parseInt(b.id.replace(/\D/g,''));
+    return na - nb;
+  });
+  state.results.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.className = r.correct ? 'row-correct' : 'row-wrong';
+    tr.innerHTML = '<td>' + r.id.toUpperCase() + '</td><td>' + r.type + '</td><td>' + (r.correct ? '✓' : '✗') + '</td>';
+    tbody.appendChild(tr);
+  });
+  const exportData = { file: EXAM_FILE, score: c + '/' + TOTAL, pct: pct, results: state.results };
+  document.getElementById('jsonExport').value = JSON.stringify(exportData);
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function showAllFeedback() {
+  document.querySelectorAll('.feedback').forEach(fb => {
+    if (fb.style.display === 'none') {
+      fb.style.display = 'block';
+      fb.className = 'feedback correct';
+      fb.querySelector('.fb-label').textContent = 'Explanation';
+      reRenderMath(fb);
+    }
+  });
+}
+
+function copyJson() {
+  const box = document.getElementById('jsonExport');
+  box.select();
+  document.execCommand('copy');
+  const toast = document.getElementById('copyToast');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 1500);
+}
+</script>
+</body>
+</html>

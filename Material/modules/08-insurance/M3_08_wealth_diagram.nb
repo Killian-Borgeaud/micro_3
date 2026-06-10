@@ -1,0 +1,579 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     23114,        571]
+NotebookOptionsPosition[     21210,        525]
+NotebookOutlinePosition[     21687,        543]
+CellTagsIndexPosition[     21644,        540]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[TextData[StyleBox["Wealth Diagram", "Section"]], "Subsection",
+ CellChangeTimes->{{3.9218340591953487`*^9, 
+  3.9218340607178297`*^9}},ExpressionUUID->"cb1a0d69-b67c-435d-acf8-\
+7c604dba5568"],
+
+Cell[CellGroupData[{
+
+Cell["Setup", "Subsubsection",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.921834074488752*^9, 
+  3.92183407796602*^9}},ExpressionUUID->"d9c81c6c-0c82-4446-bd9a-\
+69cf2484e76d"],
+
+Cell["In what follows, we study a person with CARA utility index", "Text",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.9143240132493687`*^9, 3.9143241028020077`*^9}, {
+  3.921833673738908*^9, 3.9218336943455772`*^9}, {3.921833740056424*^9, 
+  3.921833746301157*^9}},ExpressionUUID->"0bd881f0-3d39-45f0-a43c-\
+0a5140bd64d8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"u", "[", 
+   RowBox[{"x_", ",", "\[Alpha]_"}], "]"}], ":=", 
+  RowBox[{"1", "-", 
+   SuperscriptBox["E", 
+    RowBox[{
+     RowBox[{"-", "\[Alpha]"}], " ", "x"}]]}]}]], "Input",
+ InitializationCell->True,
+ InitializationGroup->True,
+ CellChangeTimes->{
+  3.914324146627242*^9, {3.914324192521431*^9, 3.9143241930178747`*^9}, {
+   3.914324292579877*^9, 3.9143242926520023`*^9}, {3.91820913228546*^9, 
+   3.918209139594458*^9}, {3.918209170504887*^9, 3.918209170913316*^9}, {
+   3.9182093860996943`*^9, 3.918209390822233*^9}, {3.918209436827188*^9, 
+   3.918209437244781*^9}, 3.918209773612485*^9, {3.92051236892901*^9, 
+   3.920512394949067*^9}, {3.92183374834124*^9, 3.921833791533189*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"c68b3632-3e35-455a-a21e-51f697050c6a"],
+
+Cell["and initial wealth", "Text",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.9143240132493687`*^9, 3.914324141770208*^9}, {
+  3.921833796032131*^9, 
+  3.9218338014326677`*^9}},ExpressionUUID->"190f372f-41c5-49f5-85ab-\
+68601c734a83"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"w0", "=", "1"}], ";", " ", 
+  RowBox[{"ell", "=", "0.8"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"W0", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"w0", "-", "ell"}], ",", "w0"}], "}"}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ InitializationGroup->True,
+ CellChangeTimes->{{3.921833803106142*^9, 3.921833816160515*^9}, {
+  3.9218344537540913`*^9, 3.9218344692367983`*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"99673c9f-7965-4126-bf18-41dcca8dacdc"],
+
+Cell["Thus, indifference curves are given by", "Text",
+ InitializationGroup->True,
+ CellChangeTimes->{{3.921834949283489*^9, 
+  3.9218349600715103`*^9}},ExpressionUUID->"c9c898df-ddd3-4e34-b0ac-\
+32b588dd4e99"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"$Assumptions", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"1", ">", "v", ">", "0"}], ",", 
+     RowBox[{"0", "<", "p", "<", "1"}], ",", 
+     RowBox[{"0", "<", "\[Alpha]"}], ",", 
+     RowBox[{"0", "<", "x", "<", "1"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"indiff", "[", 
+   RowBox[{"t_", ",", "p_", ",", "\[Alpha]_", ",", "v_"}], "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     FractionBox["1", "\[Alpha]"], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Log", "[", 
+        FractionBox["p", "t"], "]"}], "-", 
+       RowBox[{"Log", "[", 
+        RowBox[{"1", "-", "v"}], "]"}]}], ")"}]}], ",", 
+    RowBox[{
+     FractionBox["1", "\[Alpha]"], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Log", "[", 
+        FractionBox[
+         RowBox[{"1", "-", "p"}], 
+         RowBox[{"1", "-", "t"}]], "]"}], "-", 
+       RowBox[{"Log", "[", 
+        RowBox[{"1", "-", "v"}], "]"}]}], ")"}]}]}], 
+   "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"U", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"w1_", ",", "w2_"}], "}"}], ",", "p_", ",", "\[Alpha]_"}], "]"}],
+   ":=", 
+  RowBox[{
+   RowBox[{"p", " ", 
+    RowBox[{"u", "[", 
+     RowBox[{"w1", ",", "\[Alpha]"}], "]"}]}], "+", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", "p"}], ")"}], 
+    RowBox[{"u", "[", 
+     RowBox[{"w2", ",", "\[Alpha]"}], "]"}]}]}]}]}], "Input",
+ InitializationCell->True,
+ InitializationGroup->True,
+ CellChangeTimes->{{3.921834967480937*^9, 3.921835239077376*^9}, {
+  3.921835661854673*^9, 3.9218356722055407`*^9}, {3.9218357723768387`*^9, 
+  3.9218359249582033`*^9}, {3.921836014520488*^9, 3.921836041664514*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"0f857988-4f63-402d-8a63-86f979de652e"]
+}, Closed]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Visuals", "Subsection",
+ CellChangeTimes->{{3.9218341583750753`*^9, 
+  3.921834159020953*^9}},ExpressionUUID->"ed8916cb-56be-47c0-9df2-\
+7513e0bc337b"],
+
+Cell["\<\
+Here, we determine the optimal choice from a continuum of contracts. The \
+original wealth is printed in gray. The thin black line represents \
+actuarially fair (zero-profit) insurance contracts.\
+\>", "Text",
+ CellChangeTimes->{{3.918208244356595*^9, 3.918208246233881*^9}, {
+  3.918208309837768*^9, 3.918208314250511*^9}, {3.918208348674131*^9, 
+  3.918208382206834*^9}, {3.9218338479464684`*^9, 3.921833884681262*^9}, {
+  3.921834268261791*^9, 3.921834278012763*^9}, {3.921834820244877*^9, 
+  3.9218348419656973`*^9}},ExpressionUUID->"68da1bb7-9d43-42b8-bebc-\
+60364dd5c0d3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"ins", ",", 
+       RowBox[{"Unoins", "=", 
+        RowBox[{"U", "[", 
+         RowBox[{"W0", ",", "p", ",", "\[Alpha]"}], "]"}]}], ",", "best", ",",
+        "Ubest"}], "}"}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"ins", "[", "t_", "]"}], ":=", 
+       RowBox[{"W0", "-", 
+        RowBox[{"{", 
+         RowBox[{"c", ",", "c"}], "}"}], "+", 
+        RowBox[{"t", " ", 
+         FractionBox["ell", 
+          RowBox[{"1", "+", "cd"}]], 
+         RowBox[{"{", 
+          RowBox[{"1", ",", 
+           RowBox[{"-", "cd"}]}], "}"}]}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Wbest", "=", 
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", "topt", "}"}], ",", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{"topt", "=", 
+           RowBox[{"Maximize", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"U", "[", 
+                RowBox[{
+                 RowBox[{"ins", "[", "t", "]"}], ",", "p", ",", "\[Alpha]"}], 
+                "]"}], ",", 
+               RowBox[{"0", "<=", "t", "<=", "1"}]}], "}"}], ",", "t"}], 
+            "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+             "topt", "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+             ">", "Unoins"}], ",", 
+            RowBox[{
+             RowBox[{"ins", "[", "t", "]"}], "/.", 
+             RowBox[{"topt", "[", 
+              RowBox[{"[", "2", "]"}], "]"}]}], ",", "W0"}], "]"}]}]}], 
+        "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Ubest", "=", 
+       RowBox[{"U", "[", 
+        RowBox[{"Wbest", ",", "p", ",", "\[Alpha]"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"Plot", "[", 
+         RowBox[{
+          RowBox[{"{", "x", "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "0", ",", "1"}], "}"}], ",", 
+          RowBox[{"AspectRatio", "->", "1"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"{", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Black", ",", "Thin", ",", "Dashed"}], "]"}], "}"}]}], 
+          ",", 
+          RowBox[{"AxesLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+            "\"\<Wealth in bad state\>\"", ",", 
+             "\"\<Wealth in good state\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "Full"}]}], "]"}], ",", 
+        "\[IndentingNewLine]", 
+        RowBox[{"ParametricPlot", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"ins", "[", "t", "]"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"t", ",", "0", ",", "1"}], "}"}], ",", 
+          RowBox[{"AspectRatio", "->", "1"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"{", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Black", ",", "Thick"}], "]"}], "}"}]}]}], "]"}], ",", 
+        "\[IndentingNewLine]", 
+        RowBox[{"ParametricPlot", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"W0", "+", 
+            RowBox[{"x", 
+             RowBox[{"{", 
+              RowBox[{"1", ",", 
+               RowBox[{"-", 
+                FractionBox["p", 
+                 RowBox[{"1", "-", "p"}]]}]}], "}"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "0", ",", 
+            RowBox[{"ell", 
+             RowBox[{"(", 
+              RowBox[{"1", "-", "p"}], ")"}]}]}], "}"}], ",", 
+          RowBox[{"AspectRatio", "->", "1"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"{", 
+            RowBox[{"Directive", "[", 
+             RowBox[{"Black", ",", "Thin"}], "]"}], "}"}]}]}], "]"}], ",", 
+        "\[IndentingNewLine]", 
+        RowBox[{"ParametricPlot", "[", 
+         RowBox[{
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{"indiff", "[", 
+             RowBox[{"t", ",", "p", ",", "\[Alpha]", ",", "ul"}], "]"}], ",", 
+            
+            RowBox[{"{", 
+             RowBox[{"ul", ",", 
+              RowBox[{"Unoins", "-", ".5"}], ",", 
+              RowBox[{"Unoins", "+", ".5"}], ",", ".05"}], "}"}]}], "]"}], 
+          ",", 
+          RowBox[{"{", 
+           RowBox[{"t", ",", "0", ",", "1"}], "}"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{
+             RowBox[{"RGBColor", "[", 
+              RowBox[{"0.36", ",", "0.45", ",", "0.37"}], "]"}], ",", 
+             "Thin"}], "]"}]}]}], "]"}], ",", 
+        RowBox[{"ParametricPlot", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"indiff", "[", 
+             RowBox[{"t", ",", "p", ",", "\[Alpha]", ",", "Unoins"}], "]"}], 
+            ",", 
+            RowBox[{"indiff", "[", 
+             RowBox[{"t", ",", "p", ",", "\[Alpha]", ",", "Ubest"}], "]"}]}], 
+           "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"t", ",", "0", ",", "1"}], "}"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.36", ",", "0.45", ",", "0.37"}], "]"}], "]"}]}]}], 
+         "]"}], ",", "\[IndentingNewLine]", 
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"{", "W0", "}"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Gray", ",", 
+             RowBox[{"PointSize", "[", ".03", "]"}]}], "]"}]}]}], "]"}], ",", 
+        
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"{", "Wbest", "}"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{
+             RowBox[{"RGBColor", "[", 
+              RowBox[{"0.3", ",", "0.6", ",", "0.18"}], "]"}], ",", 
+             RowBox[{"PointSize", "[", ".03", "]"}]}], "]"}]}]}], "]"}]}], 
+       "]"}]}]}], "]"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"c", ",", "0", ",", "\"\<fixed cost\>\""}], "}"}], ",", "0", 
+     ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"cd", ",", 
+       FractionBox["p", 
+        RowBox[{"1", "-", "p"}]], ",", "\"\<marginal cost\>\""}], "}"}], ",", 
+     "0", ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"p", ",", ".3"}], "}"}], ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"\[Alpha]", ",", "1", ",", "\"\<risk aversion\>\""}], "}"}], 
+     ",", "0", ",", "10"}], "}"}], ",", 
+   RowBox[{"ControlPlacement", "->", "Bottom"}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ InitializationCell->True,
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9182087019615593`*^9, {3.918208851053488*^9, 3.918208959395226*^9}, {
+   3.918208990603875*^9, 3.9182090687818823`*^9}, {3.9182091021922894`*^9, 
+   3.918209104135619*^9}, {3.918209349874489*^9, 3.918209352060092*^9}, {
+   3.918209414791951*^9, 3.918209421929673*^9}, {3.91820951181719*^9, 
+   3.9182095574154253`*^9}, {3.918209594850586*^9, 3.918209682178466*^9}, {
+   3.918209738825803*^9, 3.918209770259112*^9}, {3.9182098267826977`*^9, 
+   3.9182098738184443`*^9}, {3.920024727587092*^9, 3.920025134654706*^9}, 
+   3.920025762038186*^9, {3.920025851338051*^9, 3.9200258701672363`*^9}, {
+   3.92002593325283*^9, 3.920025986481379*^9}, {3.921833860190185*^9, 
+   3.9218340302938433`*^9}, {3.921834178583859*^9, 3.921834247754671*^9}, {
+   3.921834279603468*^9, 3.921834374440539*^9}, {3.921834432144442*^9, 
+   3.9218344429372787`*^9}, {3.9218344812342567`*^9, 
+   3.9218344814643507`*^9}, {3.921834534735889*^9, 3.9218345562988377`*^9}, {
+   3.921834587277866*^9, 3.921834611987289*^9}, {3.921834642683065*^9, 
+   3.921834642683762*^9}, {3.92183480501863*^9, 3.921834807239352*^9}, {
+   3.921834865280405*^9, 3.921834944499905*^9}, {3.921835234637788*^9, 
+   3.921835514274499*^9}, {3.9218355502974463`*^9, 3.921835626158777*^9}, {
+   3.921835937075532*^9, 3.921835975597937*^9}, {3.921836156529744*^9, 
+   3.921836220289671*^9}, {3.921836255682692*^9, 3.921836293481349*^9}, {
+   3.921836377390851*^9, 3.921836381890389*^9}, {3.921836459206697*^9, 
+   3.921836872524078*^9}, {3.921836909140975*^9, 3.9218370566589117`*^9}, {
+   3.921892105103572*^9, 3.921892115066449*^9}, {3.9543380423546247`*^9, 
+   3.954338044699636*^9}, {3.9543380857302217`*^9, 3.954338128613557*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"218350e0-a371-4296-aaf1-a2237dea2e9c"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`c$$ = 0, $CellContext`cd$$ = 
+    0.42857142857142855`, $CellContext`p$$ = 0.3, $CellContext`\[Alpha]$$ = 1,
+     Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`c$$], 0, "fixed cost"}, 0, 1}, {{
+       Hold[$CellContext`cd$$], 0.42857142857142855`, "marginal cost"}, 0, 
+      5}, {{
+       Hold[$CellContext`p$$], 0.3}, 0, 1}, {{
+       Hold[$CellContext`\[Alpha]$$], 1, "risk aversion"}, 0, 10}}, 
+    Typeset`size$$ = {653., {269., 273.}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`c$$ = 
+        0, $CellContext`cd$$ = (
+           1 - $CellContext`p$$)^(-1) $CellContext`p$$, $CellContext`p$$ = 
+        0.3, $CellContext`\[Alpha]$$ = 1}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`ins$, $CellContext`Unoins$ = \
+$CellContext`U[$CellContext`W0, $CellContext`p$$, $CellContext`\[Alpha]$$], \
+$CellContext`best$, $CellContext`Ubest$}, $CellContext`ins$[
+           Pattern[$CellContext`t$, 
+            
+            Blank[]]] := $CellContext`W0 - {$CellContext`c$$, \
+$CellContext`c$$} + $CellContext`t$ ($CellContext`ell/(
+            1 + $CellContext`cd$$)) {
+            1, -$CellContext`cd$$}; $CellContext`Wbest = 
+         Module[{$CellContext`topt$}, $CellContext`topt$ = Maximize[{
+               $CellContext`U[
+                $CellContext`ins$[$CellContext`t], $CellContext`p$$, \
+$CellContext`\[Alpha]$$], 0 <= $CellContext`t <= 1}, $CellContext`t]; 
+           If[Part[$CellContext`topt$, 1] > $CellContext`Unoins$, 
+             ReplaceAll[
+              $CellContext`ins$[$CellContext`t], 
+              
+              Part[$CellContext`topt$, 
+               2]], $CellContext`W0]]; $CellContext`Ubest$ = \
+$CellContext`U[$CellContext`Wbest, $CellContext`p$$, $CellContext`\[Alpha]$$]; 
+        Show[
+          
+          Plot[{$CellContext`x}, {$CellContext`x, 0, 1}, AspectRatio -> 1, 
+           PlotStyle -> {
+             Directive[Black, Thin, Dashed]}, 
+           AxesLabel -> {"Wealth in bad state", "Wealth in good state"}, 
+           ImageSize -> Full], 
+          ParametricPlot[{
+            $CellContext`ins$[$CellContext`t]}, {$CellContext`t, 0, 1}, 
+           AspectRatio -> 1, PlotStyle -> {
+             Directive[Black, Thick]}], 
+          
+          ParametricPlot[{$CellContext`W0 + $CellContext`x {
+              1, -($CellContext`p$$/(
+                1 - $CellContext`p$$))}}, {$CellContext`x, 
+            0, $CellContext`ell (1 - $CellContext`p$$)}, AspectRatio -> 1, 
+           PlotStyle -> {
+             Directive[Black, Thin]}], 
+          ParametricPlot[
+           Table[
+            $CellContext`indiff[$CellContext`t, $CellContext`p$$, \
+$CellContext`\[Alpha]$$, $CellContext`ul], {$CellContext`ul, \
+$CellContext`Unoins$ - 0.5, $CellContext`Unoins$ + 0.5, 
+             0.05}], {$CellContext`t, 0, 1}, PlotStyle -> Directive[
+             RGBColor[0.36, 0.45, 0.37], Thin]], 
+          ParametricPlot[{
+            $CellContext`indiff[$CellContext`t, $CellContext`p$$, \
+$CellContext`\[Alpha]$$, $CellContext`Unoins$], 
+            $CellContext`indiff[$CellContext`t, $CellContext`p$$, \
+$CellContext`\[Alpha]$$, $CellContext`Ubest$]}, {$CellContext`t, 0, 1}, 
+           PlotStyle -> Directive[
+             RGBColor[0.36, 0.45, 0.37]]], 
+          ListPlot[{$CellContext`W0}, PlotStyle -> Directive[Gray, 
+             PointSize[0.03]]], 
+          ListPlot[{$CellContext`Wbest}, PlotStyle -> Directive[
+             RGBColor[0.3, 0.6, 0.18], 
+             PointSize[0.03]]]]], 
+      "Specifications" :> {{{$CellContext`c$$, 0, "fixed cost"}, 0, 
+         1}, {{$CellContext`cd$$, (
+            1 - $CellContext`p$$)^(-1) $CellContext`p$$, "marginal cost"}, 0, 
+         5}, {{$CellContext`p$$, 0.3}, 0, 
+         1}, {{$CellContext`\[Alpha]$$, 1, "risk aversion"}, 0, 10}}, 
+      "Options" :> {ControlPlacement -> Bottom}, "DefaultOptions" :> {}],
+     ImageSizeCache->{697., {356., 361.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`U[{
+          Pattern[$CellContext`w1, 
+           Blank[]], 
+          Pattern[$CellContext`w2, 
+           Blank[]]}, 
+         Pattern[$CellContext`p, 
+          Blank[]], 
+         Pattern[$CellContext`\[Alpha], 
+          
+          Blank[]]] := $CellContext`p $CellContext`u[$CellContext`w1, \
+$CellContext`\[Alpha]] + (
+          1 - $CellContext`p) $CellContext`u[$CellContext`w2, $CellContext`\
+\[Alpha]], $CellContext`u[
+         Pattern[$CellContext`x, 
+          Blank[]], 
+         Pattern[$CellContext`\[Alpha], 
+          Blank[]]] := 
+       1 - E^((-$CellContext`\[Alpha]) $CellContext`x), $CellContext`W0 = {
+        0.19999999999999996`, 1}, $CellContext`ell = 
+       0.8, $CellContext`Wbest = {
+        0.19999999999999996`, 1}, $CellContext`indiff[
+         Pattern[$CellContext`t, 
+          Blank[]], 
+         Pattern[$CellContext`p, 
+          Blank[]], 
+         Pattern[$CellContext`\[Alpha], 
+          Blank[]], 
+         Pattern[$CellContext`v, 
+          Blank[]]] := {(1/$CellContext`\[Alpha]) (
+          Log[$CellContext`p/$CellContext`t] - Log[1 - $CellContext`v]), (
+          1/$CellContext`\[Alpha]) (
+          Log[(1 - $CellContext`p)/(1 - $CellContext`t)] - Log[
+          1 - $CellContext`v])}}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.921836916959012*^9, 3.921836966050755*^9}, {
+   3.9218370313102283`*^9, 3.9218370568832293`*^9}, 3.9218371406807823`*^9, 
+   3.921891788273818*^9, 3.9218919547793922`*^9, 3.92189211536756*^9, {
+   3.922934911472959*^9, 3.922934911830888*^9}, {3.95433804869587*^9, 
+   3.954338049011746*^9}, {3.954338110335351*^9, 3.9543381342997828`*^9}, {
+   3.954377289698637*^9, 3.954377327795107*^9}, 3.9543841109509687`*^9},
+ CellLabel->"Out[13]=",ExpressionUUID->"e5423ea9-ef2d-4171-91e4-b05a7579bb30"]
+}, {2}]]
+}, Open  ]]
+},
+WindowSize->{824, 851},
+WindowMargins->{{Automatic, 8}, {2, Automatic}},
+PrivateNotebookOptions->{"CloudPublishPath"->"/Published/M3_08_wealth_diagram.\
+nb"},
+FrontEndVersion->"13.3 for Mac OS X ARM (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"7f32f74d-56b0-44d6-bc5b-c419b00028b5"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 197, 3, 64, "Subsection",ExpressionUUID->"cb1a0d69-b67c-435d-acf8-7c604dba5568"],
+Cell[CellGroupData[{
+Cell[802, 29, 183, 4, 45, "Subsubsection",ExpressionUUID->"d9c81c6c-0c82-4446-bd9a-69cf2484e76d",
+ InitializationGroup->True],
+Cell[988, 35, 329, 5, 35, "Text",ExpressionUUID->"0bd881f0-3d39-45f0-a43c-0a5140bd64d8",
+ InitializationGroup->True],
+Cell[1320, 42, 803, 17, 46, "Input",ExpressionUUID->"c68b3632-3e35-455a-a21e-51f697050c6a",
+ InitializationCell->True,
+ InitializationGroup->True],
+Cell[2126, 61, 241, 5, 35, "Text",ExpressionUUID->"190f372f-41c5-49f5-85ab-68601c734a83",
+ InitializationGroup->True],
+Cell[2370, 68, 512, 13, 68, "Input",ExpressionUUID->"99673c9f-7965-4126-bf18-41dcca8dacdc",
+ InitializationCell->True,
+ InitializationGroup->True],
+Cell[2885, 83, 210, 4, 35, "Text",ExpressionUUID->"c9c898df-ddd3-4e34-b0ac-32b588dd4e99",
+ InitializationGroup->True],
+Cell[3098, 89, 1777, 54, 107, "Input",ExpressionUUID->"0f857988-4f63-402d-8a63-86f979de652e",
+ InitializationCell->True,
+ InitializationGroup->True]
+}, Closed]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4924, 149, 157, 3, 54, "Subsection",ExpressionUUID->"ed8916cb-56be-47c0-9df2-7513e0bc337b"],
+Cell[5084, 154, 588, 10, 58, "Text",ExpressionUUID->"68da1bb7-9d43-42b8-bebc-60364dd5c0d3"],
+Cell[CellGroupData[{
+Cell[5697, 168, 8747, 212, 535, "Input",ExpressionUUID->"218350e0-a371-4296-aaf1-a2237dea2e9c",
+ InitializationCell->True],
+Cell[14447, 382, 6738, 139, 759, "Output",ExpressionUUID->"e5423ea9-ef2d-4171-91e4-b05a7579bb30"]
+}, {2}]]
+}, Open  ]]
+}
+]
+*)
+

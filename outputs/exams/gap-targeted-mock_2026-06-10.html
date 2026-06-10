@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Final — Gap-Targeted: The Unknown Unknowns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fdf6e3;
+  --card:#ffffff;
+  --border:#e6dcc4;
+  --text:#003135;
+  --muted:#5a7378;
+  --accent:#024950;
+  --accent-2:#0FA4AF;
+  --accent-bg:rgba(15,164,175,0.10);
+  --key:#964734;
+  --key-bg:rgba(150,71,52,0.08);
+  --box-fill:#003135;
+  --box-text:#e6f4f5;
+  --box-line:#0FA4AF;
+  --col-w:820px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background-color:var(--bg)}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  font-weight:400;
+  font-feature-settings:"cv11","ss01","ss03";
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.20  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-repeat:repeat;
+  background-attachment:fixed;
+}
+.container{
+  max-width:var(--col-w);
+  margin:0 auto;
+  padding:4rem 1.5rem 5rem;
+}
+h1{
+  font-size:2.5rem;
+  font-weight:300;
+  letter-spacing:-0.03em;
+  line-height:1.15;
+  margin-bottom:.6rem;
+  color:var(--text);
+}
+.meta{
+  color:var(--muted);
+  font-size:.85rem;
+  letter-spacing:.01em;
+  margin-bottom:2rem;
+  padding-bottom:1.25rem;
+  border-bottom:1px solid var(--border);
+}
+
+/* ── Exam info banner ────────────────────────────────────────────────── */
+.exam-info{
+  margin:0 0 2rem;
+  padding:1.2rem 1.4rem;
+  outline:1px solid var(--accent);
+  outline-offset:5px;
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+}
+.exam-info-label{
+  position:absolute;top:-9px;left:14px;
+  background:var(--bg);
+  padding:0 .5rem;
+  font-size:.65rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+}
+.exam-info-cell{text-align:center}
+.exam-info-cell .val{
+  display:block;
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:1.35rem;
+  font-weight:500;
+  color:var(--accent-2);
+  letter-spacing:.02em;
+}
+.exam-info-cell .lbl{
+  display:block;
+  font-size:.65rem;
+  color:var(--muted);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:.2rem;
+}
+.exam-info-note{
+  grid-column:1 / -1;
+  margin-top:.6rem;
+  padding-top:.7rem;
+  border-top:1px dashed var(--border);
+  font-size:.78rem;
+  color:var(--muted);
+  font-style:italic;
+  text-align:center;
+}
+
+/* ── Aids strip (A4 sheet / calculator / closed-book) ────────────────── */
+.aids-strip{
+  display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;
+  margin:0 0 2.5rem;
+  font-size:.72rem;color:var(--muted);
+  letter-spacing:.04em;
+}
+.aids-strip span{
+  border:1px solid var(--border);
+  padding:.3rem .7rem;
+  background:rgba(255,255,255,0.4);
+}
+.aids-strip strong{color:var(--accent);font-weight:600}
+
+/* ── Progress bar (sticky) ───────────────────────────────────────────── */
+.progress{
+  display:flex;align-items:center;gap:.9rem;
+  margin-bottom:2.5rem;
+  font-size:.78rem;color:var(--muted);
+  position:sticky;top:0;
+  background:var(--bg);
+  padding:.85rem 0;
+  z-index:10;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.progress-bar{flex:1;height:1px;background:var(--border);overflow:hidden}
+.progress-fill{height:100%;background:var(--accent-2);transition:width .3s ease}
+.score-display{font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* ── Part header (I / II / III / IV) ─────────────────────────────────── */
+.part-header{
+  margin:3rem 0 1.5rem;
+  padding-bottom:.6rem;
+  border-bottom:2px solid var(--accent);
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.part-header:first-of-type{margin-top:1rem}
+.part-header .part-name{
+  font-size:1.2rem;font-weight:600;color:var(--accent);
+  letter-spacing:.02em;
+}
+.part-header .part-meta{
+  font-size:.72rem;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+}
+.part-blurb{
+  font-size:.85rem;color:var(--muted);
+  margin:-.75rem 0 1.5rem;font-style:italic;
+}
+
+/* ── Scenario chain block (Parts II–IV) ──────────────────────────────── */
+.chain-block{
+  position:relative;
+  margin:1.5rem 0 2.5rem;
+  padding:1.5rem 1.5rem 1rem;
+  outline:1px solid var(--accent);
+  outline-offset:6px;
+}
+.chain-label{
+  position:absolute;top:-9px;right:14px;
+  background:var(--bg);
+  padding:0 .5rem;
+  font-size:.65rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+}
+.chain-setup{
+  font-size:.95rem;
+  color:var(--text);
+  padding:0 0 1.1rem;
+  margin-bottom:1.25rem;
+  border-bottom:1px dashed var(--border);
+  line-height:1.65;
+}
+.chain-setup strong{color:var(--accent);font-weight:600}
+.chain-title{
+  font-size:.7rem;font-weight:600;color:var(--accent);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:.55rem;
+}
+.chain-note{
+  margin-top:1rem;font-size:.72rem;color:var(--muted);font-style:italic;
+}
+.chain-block .question-card{margin-bottom:1rem}
+.chain-block .question-card:last-child{margin-bottom:0}
+
+/* ── Question card ───────────────────────────────────────────────────── */
+.question-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:1.6rem 1.75rem;
+  margin-bottom:1.5rem;
+  transition:border-color .25s;
+}
+.question-card.answered-correct{border-color:var(--accent-2)}
+.question-card.answered-wrong{border-color:var(--key)}
+.question-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.1rem;
+  padding-bottom:.7rem;
+  border-bottom:1px solid var(--border);
+  gap:.75rem;flex-wrap:wrap;
+}
+.question-number{
+  font-size:.75rem;font-weight:600;
+  color:var(--accent);
+  letter-spacing:.08em;
+}
+.q-meta-tags{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.question-style{
+  font-size:.65rem;
+  color:var(--muted);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+.q-points{
+  font-size:.65rem;
+  color:var(--accent-2);
+  font-weight:600;
+  letter-spacing:.06em;
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+}
+.question-stem{
+  font-size:1rem;
+  margin-bottom:1.2rem;
+  line-height:1.7;
+}
+.question-stem p{margin-bottom:.7rem}
+.question-stem p:last-child{margin-bottom:0}
+.question-stem strong{color:var(--accent);font-weight:600}
+
+/* ── Productive-failure reveal: hide answer surfaces until user thinks ── */
+.reveal-btn{
+  display:inline-block;
+  background:transparent;
+  color:var(--accent);
+  border:1px dashed var(--accent);
+  padding:.6rem 1.2rem;
+  margin:.5rem 0 1rem;
+  font-size:.75rem;
+  font-family:inherit;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .15s, color .15s, border-style .15s;
+}
+.reveal-btn:hover{background:var(--accent);color:#fff;border-style:solid}
+.reveal-hint{
+  font-size:.7rem;color:var(--muted);
+  margin-left:.7rem;letter-spacing:.04em;
+  font-style:italic;
+}
+.choices,.answer-zone,.submit-row{display:none}
+.question-card.revealed .choices{display:flex}
+.question-card.revealed .answer-zone{display:block}
+.question-card.revealed .submit-row{display:flex}
+.question-card.revealed .reveal-btn{display:none}
+
+/* ── Choices (MCQ / True-False / checkbox) ───────────────────────────── */
+.choices{flex-direction:column;gap:.45rem}
+.choice{
+  display:flex;align-items:flex-start;gap:.85rem;
+  padding:.75rem 1rem;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  transition:background .15s, border-color .15s;
+  font-size:.95rem;
+  line-height:1.55;
+}
+.choice:hover:not(.disabled){background:var(--accent-bg);border-color:var(--accent-2)}
+.choice.disabled{cursor:default}
+.choice.selected{background:var(--accent-bg);border-color:var(--accent-2)}
+.choice.correct-reveal{background:var(--accent-bg);border-color:var(--accent-2)}
+.choice.wrong-reveal{background:var(--key-bg);border-color:var(--key)}
+.choice.missed-reveal{background:transparent;border-color:var(--accent-2);border-style:dashed}
+
+/* Single-MCQ / T-F: circular letter chip */
+.choice-letter{
+  min-width:1.7rem;height:1.7rem;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:50%;
+  font-weight:500;font-size:.78rem;
+  color:var(--muted);
+  flex-shrink:0;margin-top:.05rem;
+  transition:all .15s;
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+}
+.choice:hover:not(.disabled) .choice-letter{border-color:var(--accent-2);color:var(--accent-2)}
+.choice.correct-reveal .choice-letter{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.choice.wrong-reveal .choice-letter{background:var(--key);color:#fff;border-color:var(--key)}
+.choice.missed-reveal .choice-letter{background:transparent;color:var(--accent-2);border-color:var(--accent-2)}
+
+/* Checkbox (select-all): hollow square that fills cyan when ticked */
+.question-card.multi .choice-letter{border-radius:0;position:relative}
+.question-card.multi .choice.selected .choice-letter{
+  background:var(--accent-2);color:#fff;border-color:var(--accent-2);
+}
+.question-card.multi .choice.selected .choice-letter::after{
+  content:'';position:absolute;left:5px;top:3px;width:5px;height:9px;
+  border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+.question-card.multi .choice.selected .choice-letter > span{visibility:hidden}
+
+.choice-body{flex:1}
+.choice-defense{
+  display:none;font-size:.78rem;color:var(--muted);font-style:italic;
+  margin-top:.35rem;line-height:1.5;
+}
+.choice.disabled .choice-defense{display:block}
+.choice.correct-reveal .choice-defense{color:var(--accent)}
+.choice.wrong-reveal .choice-defense{color:var(--key)}
+
+/* ── Numeric entry (free-text number, tolerance-banded) ──────────────── */
+.answer-zone{margin-top:.5rem}
+.numeric-entry{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.numeric-entry input[type=text]{
+  width:11rem;
+  padding:.55rem .8rem;
+  border:1px solid var(--border);
+  background:var(--card);
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:1rem;color:var(--text);
+}
+.numeric-entry input[type=text]:focus{outline:none;border-color:var(--accent-2)}
+.numeric-entry .unit{font-size:.85rem;color:var(--muted)}
+.numeric-entry.correct-reveal input{border-color:var(--accent-2);background:var(--accent-bg)}
+.numeric-entry.wrong-reveal input{border-color:var(--key);background:var(--key-bg)}
+.numeric-feedback{
+  display:none;margin-top:.7rem;font-size:.85rem;
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+}
+.numeric-feedback.shown{display:block}
+.numeric-feedback .target{color:var(--accent)}
+.numeric-feedback .band{color:var(--muted);font-size:.8rem}
+
+/* ── Optional "show your calculation" scratch box (ungraded, 2025-style) ── */
+.calc-box{margin-top:.8rem;font-size:.82rem}
+.calc-box summary{color:var(--muted);cursor:pointer;letter-spacing:.02em;font-style:italic}
+.calc-box summary:hover{color:var(--accent)}
+.calc-box textarea{
+  width:100%;margin-top:.5rem;padding:.6rem .7rem;
+  border:1px dashed var(--border);background:rgba(255,255,255,0.5);
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82rem;
+  color:var(--text);resize:vertical;line-height:1.5;
+}
+.calc-box textarea:focus{outline:none;border-color:var(--accent-2)}
+
+/* ── Dropdown (multi-blank comparative statics / structured fill-in) ──── */
+.dropdown-stem{font-size:1rem;line-height:2.1}
+.dropdown-stem select{
+  font-family:inherit;font-size:.95rem;
+  padding:.2rem .4rem;margin:0 .1rem;
+  border:1px solid var(--accent);
+  background:var(--card);color:var(--accent);
+  cursor:pointer;
+}
+.dropdown-stem select:focus{outline:none;border-color:var(--accent-2)}
+.dropdown-stem select.correct-reveal{border-color:var(--accent-2);background:var(--accent-bg);color:var(--accent)}
+.dropdown-stem select.wrong-reveal{border-color:var(--key);background:var(--key-bg);color:var(--key)}
+
+/* ── Submit button ───────────────────────────────────────────────────── */
+.submit-row{
+  margin-top:1rem;
+  align-items:center;gap:1rem;
+  font-size:.75rem;color:var(--muted);letter-spacing:.04em;
+}
+.submit-btn{
+  background:transparent;color:var(--accent);
+  border:1px solid var(--accent);
+  padding:.45rem 1.1rem;
+  font-size:.78rem;font-family:inherit;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.submit-btn:hover:not(:disabled){background:var(--accent);color:#fff}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── Explanation: HUD callout ────────────────────────────────────────── */
+.explanation{
+  display:none;position:relative;
+  background:var(--box-fill);color:var(--box-text);
+  padding:1.25rem 1.5rem;margin:1.4rem 0 .25rem;
+  outline:1px solid var(--box-line);outline-offset:4px;
+  font-size:.92rem;line-height:1.65;
+}
+.explanation.visible{display:block}
+.explanation p{margin-bottom:.6rem}
+.explanation p:last-child{margin-bottom:0}
+.explanation strong{color:var(--box-line);font-weight:600;letter-spacing:.02em}
+.explanation .katex{color:var(--box-text)}
+.explanation code{background:rgba(255,255,255,0.08);color:var(--box-line);padding:.1rem .35rem;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:.85em}
+.explanation .key-result{
+  background:rgba(15,164,175,0.14);
+  padding:.7rem 1rem;margin:.8rem 0;
+  border-left:2px solid var(--box-line);
+}
+.explanation .key-result strong{color:#bdeef2}
+.explanation .carry{
+  margin-top:.9rem;padding-top:.8rem;
+  border-top:1px solid rgba(15,164,175,0.3);
+  font-size:.85rem;color:rgba(230,244,245,0.85);
+}
+.explanation .carry strong{color:#e8826a}
+
+/* HUD tracer extending leftward into gutter */
+.explanation::before{
+  content:'';position:absolute;width:74px;height:60px;pointer-events:none;
+  background-color:var(--box-line);bottom:14px;left:-82px;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='26' y1='9' x2='74' y2='9' stroke='black' stroke-width='3'/><line x1='52' y1='28' x2='74' y2='28' stroke='black' stroke-width='3'/><line x1='40' y1='47' x2='74' y2='47' stroke='black' stroke-width='3'/><rect x='8' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+          mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='26' y1='9' x2='74' y2='9' stroke='black' stroke-width='3'/><line x1='52' y1='28' x2='74' y2='28' stroke='black' stroke-width='3'/><line x1='40' y1='47' x2='74' y2='47' stroke='black' stroke-width='3'/><rect x='8' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+}
+@media(max-width:1100px){.explanation::before{display:none}}
+
+/* ── Summary ─────────────────────────────────────────────────────────── */
+.summary{
+  background:var(--card);border:1px solid var(--border);
+  padding:2.25rem;margin-top:2.5rem;display:none;
+}
+.summary h2{
+  font-size:1.55rem;font-weight:400;letter-spacing:-0.02em;
+  color:var(--accent);margin-bottom:.4rem;text-align:center;
+}
+.summary .score-big{
+  font-size:3.5rem;font-weight:300;color:var(--accent);
+  margin:.5rem 0;text-align:center;letter-spacing:-0.03em;
+  font-variant-numeric:tabular-nums;
+}
+.summary .score-label{
+  color:var(--muted);font-size:.85rem;text-align:center;
+  margin-bottom:1.75rem;letter-spacing:.02em;
+}
+.results-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.85rem}
+.results-table th,.results-table td{
+  padding:.55rem .75rem;border-bottom:1px solid var(--border);text-align:left;
+}
+.results-table th{
+  background:var(--accent-bg);font-weight:600;color:var(--accent);
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;
+}
+.results-table .row-correct td:last-child{color:var(--accent-2);font-weight:600}
+.results-table .row-wrong td:last-child{color:var(--key);font-weight:600}
+/* ── Per-topic breakdown (what to drill next) ────────────────────────── */
+.topic-breakdown{margin:1.5rem 0}
+.topic-breakdown h3{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.7rem;font-weight:600}
+.topic-row{display:flex;align-items:center;gap:.85rem;padding:.42rem 0;font-size:.85rem;border-bottom:1px solid var(--border)}
+.topic-row .t-name{flex:1}
+.topic-row .t-bar{width:90px;height:5px;background:var(--border);overflow:hidden;flex-shrink:0}
+.topic-row .t-bar span{display:block;height:100%;background:var(--accent-2)}
+.topic-row .t-bar.weak span{background:var(--key)}
+.topic-row .t-score{width:84px;text-align:right;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.json-section{margin-top:1.5rem}
+.json-section label{
+  display:block;font-weight:500;font-size:.7rem;margin-bottom:.4rem;
+  color:var(--muted);letter-spacing:.08em;text-transform:uppercase;
+}
+.json-box{
+  width:100%;min-height:80px;padding:.8rem;
+  border:1px solid var(--border);background:rgba(255,255,255,0.5);
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.78rem;
+  color:var(--text);resize:vertical;line-height:1.5;
+}
+.btn-row{display:flex;gap:.75rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.55rem 1.25rem;
+  background:var(--accent);color:#fff;border:none;
+  font-size:.78rem;font-family:inherit;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s;
+}
+.btn:hover{background:var(--accent-2)}
+.btn-secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn-secondary:hover{background:var(--accent);color:#fff}
+.copy-toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  background:var(--box-fill);color:var(--box-text);
+  padding:.6rem 1.25rem;font-size:.85rem;display:none;z-index:100;
+  outline:1px solid var(--box-line);outline-offset:3px;
+}
+.katex{font-size:1em}
+.katex-display{margin:1rem 0;overflow-x:auto;overflow-y:hidden}
+.page-foot{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);font-style:italic;text-align:center;line-height:1.6}
+
+@media(max-width:700px){
+  .container{padding:2rem 1rem 3rem}
+  .question-card{padding:1.25rem}
+  h1{font-size:1.8rem}
+  .exam-info{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Mock Final — Gap-Targeted: The Unknown Unknowns</h1>
+<div class="meta">Microeconomics III (4,202) — full mixed-format simulation built from module/review-quiz content absent from the 2024–25 finals — 2026-06-10</div>
+<div class="exam-info"><span class="exam-info-label">Exam format</span><div class="exam-info-cell"><span class="val">42</span><span class="lbl">questions</span></div><div class="exam-info-cell"><span class="val">41 pts</span><span class="lbl">total</span></div><div class="exam-info-cell"><span class="val">120 min</span><span class="lbl">duration</span></div><div class="exam-info-cell"><span class="val">4</span><span class="lbl">parts</span></div><div class="exam-info-note">Canvas-style, closed-book, auto-graded. 4 parts: standalone conceptual items, then named-agent scenario chains with forward-dependent steps. Content deliberately drawn from angles the real 2024/2025 finals never tested.</div></div>
+<div class="aids-strip"><strong>Permitted:</strong><span>one double-sided handwritten A4 note sheet</span><span>TI-30-series calculator</span><span>no formula sheet provided</span></div>
+<div class="progress">
+<span id="prog-text">0 / 42</span>
+<div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+<span class="score-display" id="score-text"></span>
+</div>
+<div class="part-header"><span class="part-name">Part I — Conceptual</span><span class="part-meta">17 questions</span></div><div class="part-blurb">Standalone definition-boundary probes, concept labels, and one-shot numerics. No shared storyline.</div><div class="question-card" id="q-1" data-topic="sets — cardinality" data-points="0.5" data-done="0" data-lo="4.6" data-hi="5.4" data-target="5"><div class="question-header"><span class="question-number">Q1</span><div class="q-meta-tags"><span class="q-points">0.5 pts</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Let $A = \{4,\ \{2,7\},\ 4,\ 9,\ \{2,7\},\ 1,\ \emptyset\}$. What is $|A|$, the number of elements of $A$?</div><button class="reveal-btn" type="button" onclick="reveal(1)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(1)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Duplicates collapse and each listed object counts once: the distinct elements are $4$, $\{2,7\}$, $9$, $1$, $\emptyset$ — so $|A|=\mathbf{5}$. The nested set $\{2,7\}$ is <em>one</em> element (not two), and $\emptyset$ is a perfectly ordinary element here.</p></div></div>
+<div class="question-card" id="q-2" data-topic="proof logic — contrapositive" data-points="1" data-done="0" data-correct="True"><div class="question-header"><span class="question-number">Q2</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">Claim: every member who joined the club before 2020 holds a lifetime pass. To test it, you examine the records of all members who do NOT hold a lifetime pass and find that none of them joined before 2020. Assuming the records are accurate, this fully proves the claim.</div><button class="reveal-btn" type="button" onclick="reveal(2)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(2,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(2,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>True.</strong> The claim is "joined before 2020 $\Rightarrow$ lifetime pass". Its contrapositive is "no lifetime pass $\Rightarrow$ joined 2020 or later" — logically equivalent. Checking <em>every</em> member without a pass and finding no pre-2020 joiner verifies the contrapositive completely, hence the claim. It feels like selective sampling, but the only way the claim could fail is a pre-2020 member without a pass — and you checked exactly where such a counterexample could live.</p></div></div>
+<div class="question-card" id="q-3" data-topic="compound lotteries — reduction" data-points="0.5" data-done="0" data-lo="0.545" data-hi="0.555" data-target="0.55"><div class="question-header"><span class="question-number">Q3</span><div class="q-meta-tags"><span class="q-points">0.5 pts</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">A compound lottery gives: with probability $0.3$ the simple lottery $(60 \text{ w.p. } 0.5;\ 10 \text{ w.p. } 0.5)$; with probability $0.5$ the simple lottery $(10 \text{ w.p. } 0.4;\ 80 \text{ w.p. } 0.6)$; with probability $0.2$ the outcome $10$ for sure. In the reduced simple lottery, what is the probability of outcome $10$?</div><button class="reveal-btn" type="button" onclick="reveal(3)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(3)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Outcome $10$ is reachable through <em>all three</em> branches — sum the path probabilities: $0.3\cdot 0.5 + 0.5\cdot 0.4 + 0.2\cdot 1 = 0.15+0.20+0.20 = \mathbf{0.55}$. The reduced lottery has support $\{60, 10, 80\}$ — three outcomes, not five leaves: identical outcomes merge across sub-lotteries. Forgetting one branch (typically the degenerate one) gives 0.35; taking a single path gives 0.15 or 0.20.</p></div></div>
+<div class="question-card" id="q-4" data-topic="vNM axioms — continuity" data-points="1" data-done="0" data-correct="False"><div class="question-header"><span class="question-number">Q4</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">If some lottery in $\Delta X$ is weakly preferred to every other lottery, then the preference relation satisfies the vNM continuity axiom.</div><button class="reveal-btn" type="button" onclick="reveal(4)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(4,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(4,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>False.</strong> Existence of a best element and continuity are independent properties. Continuity says preference is preserved under small changes in probabilities (no sudden jumps); lexicographic-style preferences over lotteries can have a best lottery while violating continuity. Compare: the review-quiz/lecture point that a maximal element needs completeness + transitivity (+ finiteness or compactness) — continuity is about <em>limits</em>, not about having a top.</p></div></div>
+<div class="question-card" id="q-5" data-topic="continuity — probability equivalent" data-points="1" data-done="0" data-correct="True"><div class="question-header"><span class="question-number">Q5</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">For a preference satisfying all vNM axioms over lotteries on a finite outcome set, every lottery always has a probability equivalent: it is indifferent to some mixture that puts probability $\alpha$ on the best outcome and $1-\alpha$ on the worst.</div><button class="reveal-btn" type="button" onclick="reveal(5)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(5,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(5,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>True</strong> — and note the absolute claim holds. By independence, $\delta_{best} \succsim \pi \succsim \delta_{worst}$ for any lottery $\pi$, and the mixture $\alpha\,\delta_{best} + (1-\alpha)\,\delta_{worst}$ improves continuously in $\alpha$. Continuity then delivers an intermediate $\alpha$ with indifference — this calibration step is exactly how the vNM utility index is constructed. Continuity is the load-bearing axiom for <em>existence</em> of the indifference point; independence orders the mixtures.</p></div></div>
+<div class="question-card" id="q-6" data-topic="Arrow-Pratt — convex utility" data-points="1" data-done="0" data-lo="-0.51" data-hi="-0.49" data-target="-0.5"><div class="question-header"><span class="question-number">Q6</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">An agent has vNM index $u(x) = e^{x/2}$. Compute the Arrow-Pratt coefficient of absolute risk aversion at wealth $16$, i.e. $R_A(16)$, to at least 3 significant digits.</div><button class="reveal-btn" type="button" onclick="reveal(6)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(6)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>$u'(x)=\tfrac12 e^{x/2}$, $u''(x)=\tfrac14 e^{x/2}$, so $R_A(x) = -u''/u' = -\tfrac12 = \mathbf{-0.500}$ — <em>negative</em>, because $e^{x/2}$ is convex: this agent is risk-loving, and $R_A$ carries the sign. Two traps: dropping the minus sign, and plugging in the wealth — exponential utility has <em>constant</em> $R_A$ (the CARA family, here "CARL": constant and loving), so "at wealth 16" is a red herring.</p></div></div>
+<div class="question-card" id="q-7" data-topic="vNM index — interpersonal comparison" data-points="1" data-done="0" data-correct="A"><div class="question-header"><span class="question-number">Q7</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">For the same lottery $\pi$, Ana's vNM index gives $\mathbb{E}[u_{A}(\pi)] = 12$ while Boris's gives $\mathbb{E}[u_{B}(\pi)] = 3$. Which conclusion follows?</div><button class="reveal-btn" type="button" onclick="reveal(7)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(7,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Nothing — the levels are not comparable across people<div class="choice-defense">correct — vNM indices are unique only up to positive affine transformations within each person</div></div></div><div class="choice" data-letter="B" onclick="pick(7,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Ana would pay more for the lottery than Boris would<div class="choice-defense">routes the same level-comparison error through willingness to pay — WTP depends on each person's certainty equivalent in money, not on raw utility numbers</div></div></div><div class="choice" data-letter="C" onclick="pick(7,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Boris is more risk-averse than Ana, since his index assigns lower numbers<div class="choice-defense">reads a lower expected-utility level as stronger curvature; risk attitude is about the shape of the index, and levels say nothing about shape</div></div></div><div class="choice" data-letter="D" onclick="pick(7,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">Ana likes the lottery more than Boris does<div class="choice-defense">treats vNM utility levels as interpersonally comparable; rescaling either index (e.g. multiplying Boris's by 10) reverses the comparison while representing the same preferences</div></div></div></div><div class="explanation"><p><strong>C.</strong> Each vNM index is unique only up to its own positive affine transformation $a u + b$, $a>0$. Replacing $u_B$ by $10\,u_B$ changes Boris's number from 3 to 30 without changing a single choice he makes — so cross-person level comparisons are meaningless. Within-person comparisons of two lotteries are the only thing the numbers encode.</p></div></div>
+<div class="question-card" id="q-8" data-topic="mean-preserving spread — mean check" data-points="1" data-done="0" data-correct="False"><div class="question-header"><span class="question-number">Q8</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">Let $\pi = (2 \text{ w.p. } 0.6;\ 10 \text{ w.p. } 0.4)$ and $\rho = (0 \text{ w.p. } 0.5;\ 11 \text{ w.p. } 0.5)$. Then $\rho$ is a mean-preserving spread of $\pi$.</div><button class="reveal-btn" type="button" onclick="reveal(8)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(8,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(8,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>False.</strong> Check the means <em>first</em>: $\mathbb{E}[\pi] = 1.2 + 4 = 5.2$ but $\mathbb{E}[\rho] = 5.5$. Unequal means disqualify a mean-preserving spread immediately, no matter how "spread out" $\rho$ looks ($\rho$'s wider support is the bait). MPS = same mean + mass moved outward; the shape test only begins once the means agree.</p></div></div>
+<div class="question-card" id="q-9" data-topic="FOSD — crossing CDFs" data-points="1" data-done="0" data-correct="False"><div class="question-header"><span class="question-number">Q9</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">Let $\pi = (-10 \text{ w.p. } 0.1;\ 9 \text{ w.p. } 0.9)$ and $\rho = (-8 \text{ w.p. } 0.5;\ 9 \text{ w.p. } 0.5)$. Then $\pi$ first-order stochastically dominates $\rho$.</div><button class="reveal-btn" type="button" onclick="reveal(9)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(9,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(9,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>False.</strong> FOSD requires $F_\pi(t) \le F_\rho(t)$ at <em>every</em> cutoff $t$. At $t=-10$: $F_\pi = 0.1 > 0 = F_\rho$ — $\pi$ puts mass strictly below $\rho$'s worst outcome, so the CDFs cross and no FOSD ranking exists in either direction, despite $\pi$'s higher mean and its 0.9 chance of the top outcome. One violated cutoff kills dominance.</p></div></div>
+<div class="question-card" id="q-10" data-topic="elicitation — one-sided bounds" data-points="1" data-done="0" data-lo="14.8" data-hi="15.2" data-target="15"><div class="question-header"><span class="question-number">Q10</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">You know $u(L) = -5$ and $u(M) = 35$. You observe two strict choices: $(L \text{ w.p. } 0.3;\ M \text{ w.p. } 0.7) \succ [x \text{ for sure}]$ and $[x \text{ for sure}] \succ (L \text{ w.p. } 0.5;\ M \text{ w.p. } 0.5)$. These observations imply $u(x) > \underline{\hspace{2em}}$. Give the best (largest) such lower bound.</div><button class="reveal-btn" type="button" onclick="reveal(10)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(10)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Strict preferences pin only <em>bounds</em>, not a value. From $x \succ (L\,0.5;\ M\,0.5)$: $u(x) > 0.5(-5)+0.5(35) = \mathbf{15}$. The other observation gives the upper bound $u(x) < 0.3(-5)+0.7(35) = 23$. So the data confine $u(x)$ to $(15, 23)$ — picking 23 here answers the wrong side; reporting a point value misreads what incomplete elicitation can deliver.</p></div></div>
+<div class="question-card" id="q-11" data-topic="Bayes — base-rate inversion" data-points="1" data-done="0" data-lo="0.235" data-hi="0.245" data-target="0.24"><div class="question-header"><span class="question-number">Q11</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">At a border checkpoint, $5\%$ of parcels contain undeclared goods. The scanner flags $90\%$ of parcels containing undeclared goods, but also falsely flags $15\%$ of clean parcels. A parcel has just been flagged. What is the probability (as a decimal) that it actually contains undeclared goods?</div><button class="reveal-btn" type="button" onclick="reveal(11)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(11)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Bayes with the law of total probability in the denominator: $$\Pr(U\mid \text{flag}) = \frac{0.05\cdot 0.9}{0.05\cdot 0.9 + 0.95\cdot 0.15} = \frac{0.045}{0.1875} = \mathbf{0.240}.$$ Despite the scanner's impressive 90% hit rate, 76% of all flags are false alarms — the 95% base rate of clean parcels feeds the false-positive term $0.1425$, which dwarfs the true-positive term $0.045$. Answering $\approx 0.9$ is the classic base-rate neglect.</p></div></div>
+<div class="question-card" id="q-12" data-topic="social learning — information aggregation" data-points="1" data-done="0" data-correct="False"><div class="question-header"><span class="question-number">Q12</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">In the lecture model of sequential social learning, since every agent acts optimally on all information available to them, a sufficiently long run of identical actions aggregates the private signals of all the agents in that run.</div><button class="reveal-btn" type="button" onclick="reveal(12)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(12,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(12,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>False.</strong> Once a cascade starts, agents rationally ignore their private signals — so their actions reveal nothing. A run of 500 identical choices carries exactly the information of the <em>pre-cascade</em> signals (in the workhorse model: two) and nothing more. Individual rationality is precisely what shuts the aggregation channel down; this is why long cascades remain fragile and badly informed.</p></div></div>
+<div class="question-card" id="q-13" data-topic="asymmetric information — screening label" data-points="1" data-done="0" data-correct="D"><div class="question-header"><span class="question-number">Q13</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">A health insurer requires every applicant to complete a medical exam before it quotes a premium. This practice is most precisely an example of:</div><button class="reveal-btn" type="button" onclick="reveal(13)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(13,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Adverse selection<div class="choice-defense">names the underlying problem — unfavourable self-selection on hidden type — rather than the insurer's countermeasure to it</div></div></div><div class="choice" data-letter="B" onclick="pick(13,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Signalling<div class="choice-defense">mover confusion: in signalling the informed party volunteers a costly action (warranty, education); here the uninformed insurer imposes the test</div></div></div><div class="choice" data-letter="C" onclick="pick(13,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Moral hazard<div class="choice-defense">pattern-matches insurance + information problem to hidden action; nothing here concerns behavior after the contract is signed</div></div></div><div class="choice" data-letter="D" onclick="pick(13,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">Screening<div class="choice-defense">correct — the uninformed party (insurer) designs a mechanism to extract the applicant's hidden type before contracting</div></div></div></div><div class="explanation"><p><strong>A.</strong> Who moves is the discriminator: the <em>uninformed</em> party acting to learn the hidden type = screening; the <em>informed</em> party acting to reveal it = signalling. The medical exam is the insurer's device against adverse selection (D names the disease, A names this treatment), and it happens pre-contract (ruling out C).</p></div></div>
+<div class="question-card" id="q-14" data-topic="insurance — risk-neutral insurer" data-points="1" data-done="0" data-correct="True"><div class="question-header"><span class="question-number">Q14</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">An insurer holding many independent, similar-sized risks can evaluate each additional policy almost as a risk-neutral firm would, even if its owners are individually risk-averse.</div><button class="reveal-btn" type="button" onclick="reveal(14)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(14,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(14,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>True.</strong> With many <em>independent</em> risks, the law of large numbers makes the portfolio's per-policy payout nearly deterministic, so the marginal policy adds almost no risk to the pool — expected value is the right criterion. This is why the course models insurers as risk-neutral against risk-averse customers. The proviso does the work: under correlated/aggregate risk (a pandemic hitting all travel policies at once) the LLN fails and the argument collapses.</p></div></div>
+<div class="question-card" id="q-15" data-topic="simplex geometry — EU indifference curves" data-points="1" data-done="0" data-correct="C"><div class="question-header"><span class="question-number">Q15</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">Consider lotteries over three fixed outcomes, drawn in the probability triangle (each point is a probability vector $\pi \in \Delta X$). For a vNM expected-utility maximizer, the indifference curves in this triangle are:</div><button class="reveal-btn" type="button" onclick="reveal(15)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(15,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Closed curves around the most-preferred lottery in the triangle<div class="choice-defense">treats preference as distance from a bliss point; under EU better is always a direction (toward the best corner), never an interior location</div></div></div><div class="choice" data-letter="B" onclick="pick(15,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Straight lines that fan out from a single point, steeper toward one corner<div class="choice-defense">describes the fanning-out generalizations devised to explain Allais behavior — exactly the pattern expected utility rules out</div></div></div><div class="choice" data-letter="C" onclick="pick(15,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Parallel straight lines whose common slope is set by the outcome utilities<div class="choice-defense">correct — EU is linear in probabilities, and the gradient is the fixed utility vector</div></div></div><div class="choice" data-letter="D" onclick="pick(15,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">Curves bowed inward, reflecting diminishing marginal utility of probability<div class="choice-defense">imports indifference-curve convexity from consumer theory over goods; the axes here are probabilities, and EU is linear in them whatever the curvature of u over money</div></div></div></div><div class="explanation"><p><strong>A.</strong> $\mathbb{E}U(\pi) = \pi \cdot u$ is a scalar product — linear in $\pi$. Level sets of a linear function are parallel straight lines (slope fixed by the utility differences between outcomes), and utility increases in the direction of the better corners. Risk aversion lives in the curvature of $u$ over <em>money</em>, not in any curvature on the simplex.</p></div></div>
+<div class="question-card" id="q-16" data-topic="vNM — ordinal vs cardinal" data-points="1" data-done="0" data-correct="A"><div class="question-header"><span class="question-number">Q16</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">Which vNM axiom is responsible for the utility index being cardinal — pinned down up to positive affine transformations only — rather than merely ordinal?</div><button class="reveal-btn" type="button" onclick="reveal(16)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(16,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Independence<div class="choice-defense">correct — it forces utility to be linear in probabilities, and only affine transforms of the index preserve that structure</div></div></div><div class="choice" data-letter="B" onclick="pick(16,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Transitivity<div class="choice-defense">necessary for any utility representation whatsoever, ordinal or cardinal — it cannot be what adds cardinality</div></div></div><div class="choice" data-letter="C" onclick="pick(16,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Completeness<div class="choice-defense">makes every pair of lotteries comparable — it contributes the ordering itself, not the scale on which it is measured</div></div></div><div class="choice" data-letter="D" onclick="pick(16,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">Continuity<div class="choice-defense">the natural mix-up: continuity alone already yields a representation (Debreu), but an ordinal one — any monotone transform would still represent the same preferences</div></div></div></div><div class="explanation"><p><strong>A.</strong> Independence forces $U(\pi) = \sum_x \pi(x)u(x)$, linear in probabilities. Applying a nonlinear monotone transform to $u$ breaks that linearity, so only $au+b$ with $a>0$ survives — that is cardinality. Continuity + completeness + transitivity without independence give you a continuous ordinal representation and nothing more.</p></div></div>
+<div class="question-card" id="q-17" data-topic="Bayesian persuasion — Bayes plausibility" data-points="0.5" data-done="0" data-correct="False"><div class="question-header"><span class="question-number">Q17</span><div class="q-meta-tags"><span class="q-points">0.5 pts</span><span class="question-style">True / False</span></div></div><div class="question-stem">In Bayesian persuasion, the sender can design the signal so that the receiver's expected posterior belief, averaged over the signal realizations, exceeds the prior.</div><button class="reveal-btn" type="button" onclick="reveal(17)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(17,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(17,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>False.</strong> Bayes plausibility: for any signal structure whatsoever, the posteriors averaged with their message probabilities equal the prior exactly — beliefs are a martingale. Persuasion works by <em>spreading</em> posteriors around the fixed mean (pushing some realizations past an action threshold), never by shifting the mean itself.</p></div></div>
+<div class="part-header"><span class="part-name">Part II — Signalling — Education</span><span class="part-meta">7 questions</span></div><div class="part-blurb">A named-agent chain. Later steps reuse earlier answers.</div><div class="chain-block"><span class="chain-label">Scenario</span><div class="chain-title">Education signalling — Hanna & Luca</div><div class="chain-setup"><p><strong>Hanna</strong> and <strong>Luca</strong> apply to the consultancy Bergmann &amp; Cie. Hanna's productivity is $3$, Luca's is $2$ (thousand CHF of revenue per week, paid as wage in a competitive labour market: wage $=$ expected productivity given what firms observe). Each worker knows their own type; firms only observe <em>years of education</em> $e \in [0,\infty)$, a continuous choice that is <strong>purely unproductive</strong>. Education costs per year: $0.5$ for Hanna, $1$ for Luca (same wage units). A worker's payoff is wage $-$ cost $\times$ years: $w - c\,e$. The applicant pool is $60\%$ Hanna-types, $40\%$ Luca-types.</p></div><div class="question-card" id="q-18" data-topic="signalling — binding constraint" data-points="1" data-done="0" data-correct="A"><div class="question-header"><span class="question-number">Q18</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">In the least-wasteful separating equilibrium, Luca chooses $e=0$ and is paid $2$; Hanna chooses some $e^\ast>0$ and is paid $3$. Which condition pins down the minimum value of $e^\ast$?</div><button class="reveal-btn" type="button" onclick="reveal(18)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(18,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Luca's incentive constraint: $e^\ast$ must make mimicking Hanna unprofitable for Luca<div class="choice-defense">correct — separation survives only if the low type prefers honesty to imitation</div></div></div><div class="choice" data-letter="B" onclick="pick(18,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">The requirement that education raise productivity enough to justify the wage gap<div class="choice-defense">re-imports human-capital logic; education here is purely unproductive by assumption — the wage gap is justified by type revelation, not skill</div></div></div><div class="choice" data-letter="C" onclick="pick(18,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Hanna's break-even condition: her wage gain must equal her schooling cost<div class="choice-defense">setting 3 − 0.5e = 2 gives e = 2 — but that is the level at which Hanna would abandon separating altogether (her participation cap), not the least-wasteful threshold</div></div></div><div class="choice" data-letter="D" onclick="pick(18,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">The firm's zero-profit condition on each worker type<div class="choice-defense">competition pins the wages at 3 and 2; it says nothing about how much education supports those wages</div></div></div></div><div class="explanation"><p><strong>A.</strong> The whole point of costly signalling: the signal separates only if the <em>mimicker's</em> incentive constraint binds. Hanna's own cost-benefit only determines whether she is willing to play the separating equilibrium at all (here she is, comfortably — see the next steps).</p></div></div><div class="question-card" id="q-19" data-topic="signalling — separating education" data-points="1" data-done="0" data-lo="0.98" data-hi="1.02" data-target="1"><div class="question-header"><span class="question-number">Q19</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute the minimum education level $e^\ast$ Hanna must obtain in a separating equilibrium. (Assume a worker indifferent between mimicking and not does not mimic.)</div><button class="reveal-btn" type="button" onclick="reveal(19)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(19)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Luca must not gain from mimicking: getting the high wage at Luca's cost must be no better than his honest payoff: $3 - 1\cdot e^\ast \le 2 \iff e^\ast \ge 1$. Least wasteful: $e^\ast = \mathbf{1.00}$. Note it is <em>Luca's</em> cost ($1$/year), not Hanna's, in this computation.</p><div class="carry"><strong>Carry forward:</strong> $e^\ast = 1$ feeds Hanna's payoff and every comparison below.</div></div></div><div class="question-card" id="q-20" data-topic="signalling — high type's payoff" data-points="1" data-done="0" data-lo="2.48" data-hi="2.52" data-target="2.5"><div class="question-header"><span class="question-number">Q20</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">What is Hanna's payoff (wage minus education cost) in this least-wasteful separating equilibrium?</div><button class="reveal-btn" type="button" onclick="reveal(20)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(20)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Hanna earns the high wage and pays <em>her</em> cost: $3 - 0.5\cdot 1 = \mathbf{2.50}$. (Check she prefers this to dropping out of separation: $2.5 \ge 2$, the wage she'd get pooling with Luca at $e=0$ under separating beliefs. ✓)</p><div class="carry"><strong>Carry forward:</strong> $2.5$ is the benchmark the pooling wage must beat.</div></div></div><div class="question-card" id="q-21" data-topic="signalling — pooling wage" data-points="1" data-done="0" data-lo="2.58" data-hi="2.62" data-target="2.6"><div class="question-header"><span class="question-number">Q21</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Now consider the pooling outcome in which nobody obtains education and firms cannot tell the types apart. What wage does the competitive market pay every applicant?</div><button class="reveal-btn" type="button" onclick="reveal(21)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(21)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>With no information, wage $=$ average productivity of the pool: $0.6\cdot 3 + 0.4\cdot 2 = \mathbf{2.60}$.</p><div class="carry"><strong>Carry forward:</strong> $2.6$ vs Hanna's separating payoff $2.5$ — the next two items turn on this comparison.</div></div></div><div class="question-card" id="q-22" data-topic="signalling — pooling vs separating" data-points="1" data-done="0" ><div class="question-header"><span class="question-number">Q22</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(22)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">Comparing the two outcomes: Hanna is <select data-blank="better" data-answer="better off" onchange="checkDropdownReady(22)"><option value="" selected disabled>—</option><option value="better off">better off</option><option value="worse off">worse off</option><option value="equally well off">equally well off</option></select> in the zero-education pooling outcome than in the least-wasteful separating equilibrium, because with $60\%$ high-productivity applicants the pooled wage is pulled <select data-blank="pull" data-answer="up toward 3, above her net separating payoff" onchange="checkDropdownReady(22)"><option value="" selected disabled>—</option><option value="up toward 3, above her net separating payoff">up toward 3, above her net separating payoff</option><option value="down toward 2, below her net separating payoff">down toward 2, below her net separating payoff</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(22)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>Pooling pays her $2.6$ for free; separating pays $3$ but costs $0.5$ of schooling, netting $2.5$. With a high share of high types the pooled wage sits close to her true productivity, so the signal is not worth its cost <em>to her</em>. (Had the pool been mostly Luca-types, the comparison flips — the share is the whole game.)</p></div></div><div class="question-card" id="q-23" data-topic="signalling — Pareto comparison" data-points="1" data-done="0" data-correct="True"><div class="question-header"><span class="question-number">Q23</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">True / False</span></div></div><div class="question-stem">Any separating equilibrium of this market — whatever education level it prescribes for Hanna — is Pareto-dominated by the zero-education pooling outcome at wage $2.6$.</div><button class="reveal-btn" type="button" onclick="reveal(23)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="True" onclick="pick(23,'True')"><span class="choice-letter"><span>T</span></span><div class="choice-body">True</div></div><div class="choice" data-letter="False" onclick="pick(23,'False')"><span class="choice-letter"><span>F</span></span><div class="choice-body">False</div></div></div><div class="explanation"><p><strong>True</strong>, with the absolute claim intact. Any separating equilibrium needs $e \ge 1$, so Hanna nets at most $2.5 < 2.6$ and Luca gets $2 < 2.6$ — both strictly better under pooling — while competitive firms earn zero either way (they pay expected productivity in both regimes). Education is a pure social waste here: it transfers nothing and produces nothing, it only sorts. This is the standard "signalling can make everyone worse off" punchline.</p></div></div><div class="question-card multi" id="q-24" data-topic="signalling — existence range" data-points="1.5" data-done="0" data-correct="[&quot;B&quot;, &quot;C&quot;, &quot;E&quot;]"><div class="question-header"><span class="question-number">Q24</span><div class="q-meta-tags"><span class="q-points">1.5 pts</span><span class="question-style">Select all</span></div></div><div class="question-stem">Keep Hanna's cost at $0.5$/year and her education fixed at $e=1$, but let Luca's annual cost be $c_L$. For which of the following values of $c_L$ does a separating equilibrium with $e^\ast = 1$ exist? (Select all that apply; an indifferent worker does not mimic.)</div><button class="reveal-btn" type="button" onclick="reveal(24)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="toggle(24,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">$c_L = 0.25$<div class="choice-defense">treats any positive cost as deterrent enough; at 0.25 mimicry nets Luca 3 − 0.25 = 2.75 > 2 — and single-crossing even fails (0.25 < Hanna's 0.5)</div></div></div><div class="choice" data-letter="B" onclick="toggle(24,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">$c_L = 2.5$<div class="choice-defense">correct — 3 − 2.5 = 0.5 < 2, mimicry badly unprofitable</div></div></div><div class="choice" data-letter="C" onclick="toggle(24,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">$c_L = 1.5$<div class="choice-defense">correct — 3 − 1.5 = 1.5 < 2, mimicry strictly unprofitable</div></div></div><div class="choice" data-letter="D" onclick="toggle(24,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">$c_L = 0.75$<div class="choice-defense">checks only single-crossing c_L > c_H = 0.5 and stops; the binding requirement is Luca's IC at e = 1: 3 − 0.75 = 2.25 > 2, so he still mimics</div></div></div><div class="choice" data-letter="E" onclick="toggle(24,'E')"><span class="choice-letter"><span>E</span></span><div class="choice-body">$c_L = 1$<div class="choice-defense">correct — 3 − 1 = 2 leaves Luca exactly indifferent, and by the stated tie-break he stays at e = 0; excluded by students who demand strict inequality</div></div></div></div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitMulti(24)">Submit</button><span>Select every option that applies — partial answers score 0.</span></div><div class="explanation"><p>Separation at $e^\ast=1$ requires Luca's IC: $3 - c_L \cdot 1 \le 2 \iff c_L \ge 1$. Hanna's side is unaffected by $c_L$ (she nets $2.5 \ge 2$ regardless). So exactly $c_L \in \{1, 1.5, 2.5\}$ work. Note the layered traps: $0.25$ fails single-crossing <em>and</em> the IC; $0.75$ satisfies single-crossing but still fails the IC — the cost ranking makes separation <em>possible in principle</em>, the IC threshold makes it an equilibrium.</p><div class="key-result">Separating equilibrium at education $e$: low type's IC $\;w_H - c_L e \le w_L\;$ is the binding condition.</div></div></div><div class="chain-note">The separating education level and the pooling wage are reused below — guard them.</div></div>
+<div class="part-header"><span class="part-name">Part III — Value of Information</span><span class="part-meta">9 questions</span></div><div class="part-blurb">A named-agent chain. Later steps reuse earlier answers.</div><div class="chain-block"><span class="chain-label">Scenario</span><div class="chain-title">Value of information — Petra</div><div class="chain-setup"><p><strong>Petra</strong> owns a lakeside café and must commit <em>now</em> to summer staffing: hire two seasonal workers ($H$), hire one ($M$), or hire none ($N$). Summer demand will be high, medium, or low; her prior is the probability vector $\pi = (0.5,\ 0.3,\ 0.2) \in \Delta\{\text{hi},\text{med},\text{lo}\}$. Petra is risk-neutral over profit, so her vNM utility equals expected profit. Profits in thousand CHF by action (rows) and state (columns hi / med / lo):</p><table><tr><th></th><th>high</th><th>medium</th><th>low</th></tr><tr><td>$H$ (hire two)</td><td>20</td><td>8</td><td>0</td></tr><tr><td>$M$ (hire one)</td><td>14</td><td>12</td><td>6</td></tr><tr><td>$N$ (hire none)</td><td>8</td><td>8</td><td>8</td></tr></table><p>A tourism-board forecast is available. It reads <em>good</em> or <em>weak</em>, with state-dependent probabilities $\Pr(\text{good}\mid\text{hi}) = 0.8$, $\Pr(\text{good}\mid\text{med}) = 0.5$, $\Pr(\text{good}\mid\text{lo}) = 0.25$.</p></div><div class="question-card" id="q-25" data-topic="decision problem — prior expected utility" data-points="1" data-done="0" data-lo="12.35" data-hi="12.45" data-target="12.4"><div class="question-header"><span class="question-number">Q25</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute Petra's expected profit (thousand CHF) from hiring two workers ($H$) under her prior.</div><button class="reveal-btn" type="button" onclick="reveal(25)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(25)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>$\mathbb{E}[H] = 0.5\cdot 20 + 0.3\cdot 8 + 0.2\cdot 0 = 10 + 2.4 + 0 = \mathbf{12.4}$.</p><div class="carry"><strong>Carry forward:</strong> 12.4 is the no-information benchmark the value of the forecast is measured against (compare: $\mathbb{E}[M] = 11.8$, $\mathbb{E}[N] = 8$).</div></div></div><div class="question-card" id="q-26" data-topic="decision problem — prior-optimal action" data-points="1" data-done="0" data-correct="A"><div class="question-header"><span class="question-number">Q26</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">Without any forecast, which staffing level is optimal?</div><button class="reveal-btn" type="button" onclick="reveal(26)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(26,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Hire two ($H$)<div class="choice-defense">correct — 12.4 beats 11.8 and 8 under the prior</div></div></div><div class="choice" data-letter="B" onclick="pick(26,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Hire one ($M$)<div class="choice-defense">wins if you average the rows with equal weights (10.67 vs 9.33) instead of using the prior — the 0.5 weight on high demand is what carries H past M</div></div></div><div class="choice" data-letter="C" onclick="pick(26,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Hire none ($N$)<div class="choice-defense">the maximin choice: its guaranteed 8 beats H's worst case 0 — but the criterion here is expected profit, not worst case</div></div></div></div><div class="explanation"><p><strong>A.</strong> $\mathbb{E}[H]=12.4 > \mathbb{E}[M]=11.8 > \mathbb{E}[N]=8$. The margin over $M$ is thin (0.6), which is exactly why information will be able to flip the action.</p></div></div><div class="question-card" id="q-27" data-topic="law of total probability" data-points="1" data-done="0" data-lo="0.595" data-hi="0.605" data-target="0.6"><div class="question-header"><span class="question-number">Q27</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">What is the ex-ante probability that the forecast reads good?</div><button class="reveal-btn" type="button" onclick="reveal(27)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(27)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Law of total probability across states: $\Pr(\text{good}) = 0.5\cdot 0.8 + 0.3\cdot 0.5 + 0.2\cdot 0.25 = 0.4 + 0.15 + 0.05 = \mathbf{0.600}$.</p><div class="carry"><strong>Carry forward:</strong> $\Pr(\text{good}) = 0.6$ (hence $\Pr(\text{weak}) = 0.4$) weights the two branches in the ex-ante value below.</div></div></div><div class="question-card" id="q-28" data-topic="Bayes — posterior" data-points="1" data-done="0" data-lo="0.662" data-hi="0.672" data-target="0.667"><div class="question-header"><span class="question-number">Q28</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Given a good forecast, what is the posterior probability that demand is high? Report at least 3 significant digits.</div><button class="reveal-btn" type="button" onclick="reveal(28)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(28)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>$\Pr(\text{hi}\mid\text{good}) = \dfrac{0.5\cdot 0.8}{0.6} = \dfrac{0.4}{0.6} = \tfrac{2}{3} \approx \mathbf{0.667}$. The full posterior is $\left(\tfrac{2}{3}, \tfrac{1}{4}, \tfrac{1}{12}\right)$ — each joint probability divided by the same 0.6.</p><div class="carry"><strong>Carry forward:</strong> the posterior after <em>good</em>; you will also need the posterior after <em>weak</em>: $(0.1, 0.15, 0.15)/0.4 = (0.25, 0.375, 0.375)$.</div></div></div><div class="question-card" id="q-29" data-topic="decision problem — message-contingent action" data-points="1" data-done="0" ><div class="question-header"><span class="question-number">Q29</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(29)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">After a good forecast Petra optimally <select data-blank="ag" data-answer="hires two" onchange="checkDropdownReady(29)"><option value="" selected disabled>—</option><option value="hires two">hires two</option><option value="hires one">hires one</option><option value="hires none">hires none</option></select>; after a weak forecast she optimally <select data-blank="aw" data-answer="hires one" onchange="checkDropdownReady(29)"><option value="" selected disabled>—</option><option value="hires two">hires two</option><option value="hires one">hires one</option><option value="hires none">hires none</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(29)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>After <em>good</em>, posterior $(\tfrac23, \tfrac14, \tfrac1{12})$: $\mathbb{E}[H] = \tfrac{46}{3} \approx 15.33$ beats $\mathbb{E}[M] \approx 12.83$ and $8$ — stay with $H$. After <em>weak</em>, posterior $(0.25, 0.375, 0.375)$: $\mathbb{E}[H] = 8$, $\mathbb{E}[M] = 10.25$, $\mathbb{E}[N] = 8$ — switch to $M$. The forecast has value precisely because the weak message flips the action.</p></div></div><div class="question-card" id="q-30" data-topic="value of information — conditional value" data-points="1" data-done="0" data-lo="10.2" data-hi="10.3" data-target="10.25"><div class="question-header"><span class="question-number">Q30</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute Petra's expected profit conditional on a weak forecast, under her optimal action for that message.</div><button class="reveal-btn" type="button" onclick="reveal(30)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(30)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Best action after <em>weak</em> is $M$: $0.25\cdot 14 + 0.375\cdot 12 + 0.375\cdot 6 = 3.5 + 4.5 + 2.25 = \mathbf{10.25}$.</p><div class="carry"><strong>Carry forward:</strong> 10.25 is the weak-branch value; the good-branch analogue is $\tfrac{46}{3} \approx 15.33$.</div></div></div><div class="question-card" id="q-31" data-topic="value of information — ex-ante value" data-points="1.5" data-done="0" data-lo="13.25" data-hi="13.35" data-target="13.3"><div class="question-header"><span class="question-number">Q31</span><div class="q-meta-tags"><span class="q-points">1.5 pts</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute Petra's ex-ante expected profit if she observes the (free) forecast before deciding — i.e. before knowing which message will arrive.</div><button class="reveal-btn" type="button" onclick="reveal(31)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(31)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Weight the two message-contingent optima by the message probabilities: $0.6 \cdot \tfrac{46}{3} + 0.4\cdot 10.25 = 9.2 + 4.1 = \mathbf{13.3}$.</p><div class="carry"><strong>Carry forward:</strong> 13.3 with the forecast vs 12.4 without — the difference is the value of information.</div></div></div><div class="question-card" id="q-32" data-topic="value of information — WTP" data-points="1" data-done="0" data-lo="0.88" data-hi="0.92" data-target="0.9"><div class="question-header"><span class="question-number">Q32</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">What is the value of the forecast to Petra, in thousand CHF?</div><button class="reveal-btn" type="button" onclick="reveal(32)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"><span class="unit">thousand CHF</span></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(32)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>$\text{VoI} = 13.3 - 12.4 = \mathbf{0.9}$ thousand CHF (= CHF 900). Because Petra is risk-neutral with profit in CHF, utils convert one-for-one into money — this is exactly her maximum willingness to pay.</p><div class="key-result">VoI $=$ (ex-ante optimum with the signal) $-$ (optimum under the prior) — always computed at the <em>optimal action in each branch</em>.</div></div></div><div class="question-card" id="q-33" data-topic="value of information — purchase decision" data-points="0.5" data-done="0" ><div class="question-header"><span class="question-number">Q33</span><div class="q-meta-tags"><span class="q-points">0.5 pts</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(33)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">The tourism board sells the forecast for CHF 1{,}000. Petra should <select data-blank="buy" data-answer="not buy it" onchange="checkDropdownReady(33)"><option value="" selected disabled>—</option><option value="buy it">buy it</option><option value="not buy it">not buy it</option></select>; this illustrates that information can be <select data-blank="worth" data-answer="positive in value yet not worth its price" onchange="checkDropdownReady(33)"><option value="" selected disabled>—</option><option value="positive in value yet not worth its price">positive in value yet not worth its price</option><option value="zero in value, because it never changes her action">zero in value, because it never changes her action</option><option value="negative in value, because it adds risk">negative in value, because it adds risk</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(33)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>Her WTP is CHF 900 $<$ CHF 1,000 — don't buy. The forecast genuinely improves decisions (it flips her action after a weak reading, so its value is strictly positive), but value and price are separate objects. Information is never <em>harmful</em> to a Bayesian (at worst it is ignored); it is frequently not worth its price.</p></div></div><div class="chain-note">The no-information benchmark, $\Pr(\text{good})$, and the two conditional values are all reused — an early slip propagates to the value of information.</div></div>
+<div class="part-header"><span class="part-name">Part IV — Insurance</span><span class="part-meta">9 questions</span></div><div class="part-blurb">A named-agent chain. Later steps reuse earlier answers.</div><div class="chain-block"><span class="chain-label">Scenario</span><div class="chain-title">Insurance — Selma</div><div class="chain-setup"><p><strong>Selma</strong> owns a riverside studio. Her wealth is $W_0 = 200$ (thousand CHF); with probability $p = 0.25$ a flood causes damage $\ell = 160$. Her vNM index over final wealth is $u(m) = \ln m$. The canton's flood-insurance scheme offers any deductible $d \in [0, 160]$ at premium $h(d) = 24 - 0.15\,d$ (a function $h: [0,160] \to \mathbb{R}$). A contract pays $\ell - d$ in the flood state, so final wealth is the lottery: $W_0 - h$ with probability $0.75$ (no flood), $W_0 - h - d$ with probability $0.25$ (flood).</p></div><div class="question-card" id="q-34" data-topic="insurance — reading the schedule" data-points="0.5" data-done="0" ><div class="question-header"><span class="question-number">Q34</span><div class="q-meta-tags"><span class="q-points">0.5 pts</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(34)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">Reading the premium schedule structurally: buying zero coverage ($d = 160$) costs <select data-blank="h160" data-answer="0" onchange="checkDropdownReady(34)"><option value="" selected disabled>—</option><option value="0">0</option><option value="24">24</option><option value="48">48</option></select>, so the schedule has no fixed fee; full insurance ($d = 0$) costs <select data-blank="h0" data-answer="24" onchange="checkDropdownReady(34)"><option value="" selected disabled>—</option><option value="0">0</option><option value="24">24</option><option value="40">40</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(34)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>$h(160) = 24 - 0.15\cdot 160 = 24 - 24 = 0$: zero coverage costs nothing — no fixed/administrative fee. $h(0) = \mathbf{24}$ buys full insurance. For reference, the actuarially fair full-insurance premium would be $p\,\ell = 0.25\cdot 160 = 40$ — file that away.</p></div></div><div class="question-card" id="q-35" data-topic="insurance — pricing classification" data-points="1" data-done="0" data-correct="B"><div class="question-header"><span class="question-number">Q35</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">Lowering the deductible by CHF 1 raises the premium by $0.15$, while the expected indemnity it buys is worth $p = 0.25$. Relative to actuarially fair pricing, marginal coverage under this schedule is:</div><button class="reveal-btn" type="button" onclick="reveal(35)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(35,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">Loaded — any positive marginal premium exceeds the fair rate for a one-in-four risk<div class="choice-defense">compares the slope to zero instead of to p; the fair benchmark for a unit of coverage is exactly the loss probability</div></div></div><div class="choice" data-letter="B" onclick="pick(35,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Subsidized — the marginal premium 0.15 is below the fair rate 0.25<div class="choice-defense">correct — each unit of coverage costs less than its expected payout</div></div></div><div class="choice" data-letter="C" onclick="pick(35,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">Actuarially fair — the schedule charges nothing for zero coverage<div class="choice-defense">checks the intercept condition h(160) = 0 rather than the slope against p; fairness of marginal coverage is about 0.15 vs 0.25</div></div></div><div class="choice" data-letter="D" onclick="pick(35,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">Unclassifiable without knowing Selma's degree of risk aversion<div class="choice-defense">fairness is a property of the price versus the risk — a supply-side classification; preferences determine her demand response, not the label</div></div></div></div><div class="explanation"><p><strong>A.</strong> The fair marginal price of one unit of coverage equals the probability it pays out: $p = 0.25$. Here a unit costs only $0.15 < 0.25$ — coverage is subsidized at the margin (the canton's policy goal). The three-way taxonomy to keep: slope $< p$ subsidized, $= p$ fair, $> p$ loaded.</p></div></div><div class="question-card" id="q-36" data-topic="insurance — optimal deductible (subsidized)" data-points="1.5" data-done="0" data-lo="-0.5" data-hi="0.5" data-target="0"><div class="question-header"><span class="question-number">Q36</span><div class="q-meta-tags"><span class="q-points">1.5 pts</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute Selma's optimal deductible $d^\ast$ under this schedule.</div><button class="reveal-btn" type="button" onclick="reveal(36)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(36)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Final wealth: no-flood $w_g = 176 + 0.15d$, flood $w_b = 176 - 0.85d$. Then $$\frac{d\,\mathbb{E}u}{dd} = 0.75\cdot\frac{0.15}{w_g} - 0.25\cdot\frac{0.85}{w_b} = \frac{0.1125}{w_g} - \frac{0.2125}{w_b},$$ which is negative at $d=0$ (both wealths equal 176: $0.1125 < 0.2125$) and stays negative since $w_b \le w_g$. Corner solution: $d^\ast = \mathbf{0}$ — full insurance. With fair pricing a risk-averse agent fully insures (Mossin); with <em>subsidized</em> pricing the conclusion holds a fortiori and strictly.</p><div class="carry"><strong>Carry forward:</strong> $d^\ast = 0$, premium $h = 24$, certain wealth $176$.</div></div></div><div class="question-card" id="q-37" data-topic="insurance — EU at the optimum" data-points="1" data-done="0" data-lo="5.15" data-hi="5.19" data-target="5.17"><div class="question-header"><span class="question-number">Q37</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute Selma's expected utility at her chosen contract, to at least 3 significant digits.</div><button class="reveal-btn" type="button" onclick="reveal(37)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(37)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>Full insurance makes wealth certain: $200 - 24 = 176$ in both states, so $\mathbb{E}u = \ln 176 \approx \mathbf{5.17}$. No probability weighting needed once wealth is deterministic — that is the point of $d=0$.</p><div class="carry"><strong>Carry forward:</strong> 5.17 is compared against the no-insurance benchmark next.</div></div></div><div class="question-card" id="q-38" data-topic="insurance — participation check" data-points="1" data-done="0" ><div class="question-header"><span class="question-number">Q38</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(38)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">Without any insurance, Selma's expected utility is approximately <select data-blank="eu0" data-answer="4.90" onchange="checkDropdownReady(38)"><option value="" selected disabled>—</option><option value="3.69">3.69</option><option value="4.90">4.90</option><option value="5.30">5.30</option></select>; therefore she <select data-blank="part" data-answer="buys the full-insurance contract" onchange="checkDropdownReady(38)"><option value="" selected disabled>—</option><option value="buys the full-insurance contract">buys the full-insurance contract</option><option value="stays uninsured">stays uninsured</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(38)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>$\mathbb{E}u_{\varnothing} = 0.75\ln 200 + 0.25\ln 40 \approx 3.974 + 0.922 = \mathbf{4.90}$. Since $5.17 > 4.90$, she participates. The wrong menu options are diagnostic: $5.30 = \ln 200$ forgets the flood entirely; $3.69 = \ln 40$ prices in nothing but the flood. Always run the participation check — a review-quiz menu once made "buy nothing" the right answer.</p></div></div><div class="question-card" id="q-39" data-topic="insurance — insurer profit" data-points="1" data-done="0" data-lo="-16.5" data-hi="-15.5" data-target="-16"><div class="question-header"><span class="question-number">Q39</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Numeric entry</span></div></div><div class="question-stem">Compute the scheme's expected profit on Selma's chosen contract, $\Pi = h - p(\ell - d^\ast)$, in thousand CHF.</div><button class="reveal-btn" type="button" onclick="reveal(39)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="numeric-entry"><input type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"></div><div class="numeric-feedback"></div><details class="calc-box"><summary>Optional — show your calculation (ungraded; partial-credit aid only)</summary><textarea rows="2" placeholder="paste the formula / a one-line working"></textarea></details></div><div class="submit-row"><button type="button" class="submit-btn" onclick="submitNumeric(39)">Submit</button><span>Enter a number (≥3 significant figures).</span></div><div class="explanation"><p>$\Pi = 24 - 0.25(160 - 0) = 24 - 40 = \mathbf{-16}$. Negative — and that is not an error: marginal coverage is subsidized, so the canton expects to lose CHF 16k on her contract (the taxpayer covers it). A private competitive insurer could never offer this schedule; zero-profit pricing would require $h = 0.25(160-d)$.</p></div></div><div class="question-card" id="q-40" data-topic="insurance — loaded premium comparative statics" data-points="1" data-done="0" ><div class="question-header"><span class="question-number">Q40</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(40)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">The canton withdraws and a private insurer offers $h(d) = 56 - 0.35\,d$ instead (marginal price $0.35 > p$). Selma's optimal deductible is now <select data-blank="dnew" data-answer="strictly between 0 and 160" onchange="checkDropdownReady(40)"><option value="" selected disabled>—</option><option value="zero — full insurance again">zero — full insurance again</option><option value="strictly between 0 and 160">strictly between 0 and 160</option><option value="160 — she buys no coverage">160 — she buys no coverage</option></select>, so relative to the subsidized scheme her coverage <select data-blank="cov" data-answer="falls" onchange="checkDropdownReady(40)"><option value="" selected disabled>—</option><option value="falls">falls</option><option value="rises">rises</option><option value="is unchanged">is unchanged</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(40)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>No algebra needed: with a <em>loaded</em> marginal price ($0.35 > 0.25$) full insurance is never optimal for a risk-averse agent (the last units of coverage cost more than they are worth), while zero coverage is also dominated here (at $d=160$ the marginal utility gain of the first unit of coverage exceeds its price: the FOC sign flips between the endpoints). Hence an interior $d^\ast$ — partial insurance — and coverage falls relative to $d^\ast=0$. Taxonomy completed: subsidized $\Rightarrow$ full, fair $\Rightarrow$ full (Mossin), loaded $\Rightarrow$ partial.</p></div></div><div class="question-card" id="q-41" data-topic="adverse selection — pooled zero-profit line" data-points="1" data-done="0" ><div class="question-header"><span class="question-number">Q41</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Dropdown</span></div></div><button class="reveal-btn" type="button" onclick="reveal(41)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="answer-zone"><div class="question-stem dropdown-stem">The private insurer discovers Selma's neighbourhood mixes two groups it cannot tell apart: low-risk ($p = 0.25$) and high-risk ($p = 0.5$) homeowners, and it must offer a single pooled contract. Per unit of coverage, the pooled zero-profit price is <select data-blank="pool" data-answer="higher than" onchange="checkDropdownReady(41)"><option value="" selected disabled>—</option><option value="higher than">higher than</option><option value="lower than">lower than</option><option value="equal to">equal to</option></select> the low-risk fair price; in the wealth diagram (flood-state wealth on the horizontal axis), a rise in the high-risk share makes the pooled zero-profit line <select data-blank="slope" data-answer="steeper" onchange="checkDropdownReady(41)"><option value="" selected disabled>—</option><option value="steeper">steeper</option><option value="flatter">flatter</option><option value="unchanged">unchanged</option></select>.</div><div class="submit-row"><button type="button" class="submit-btn" disabled onclick="submitDropdown(41)">Submit</button><span>Fill every menu, then submit.</span></div></div><div class="explanation"><p>The pooled break-even price per unit of coverage is the <em>average</em> loss probability $\bar p \in (0.25, 0.5)$ — above the low-risk fair price (low risks subsidize high risks in a pool). Geometrically the zero-profit line through the endowment has slope $-\bar p/(1-\bar p)$, which steepens as $\bar p$ rises — more high-risk customers tilt the line. (Steeper, not flatter — the direction students flip.)</p></div></div><div class="question-card" id="q-42" data-topic="adverse selection — separating menu distortion" data-points="1" data-done="0" data-correct="C"><div class="question-header"><span class="question-number">Q42</span><div class="q-meta-tags"><span class="q-points">1 pt</span><span class="question-style">Multiple choice</span></div></div><div class="question-stem">Suppose the insurer instead offers a menu of contracts designed so each risk type self-selects (screening). In the standard separating outcome with hidden risk types:</div><button class="reveal-btn" type="button" onclick="reveal(42)">Reveal</button><span class="reveal-hint">Answer in your head first.</span><div class="choices"><div class="choice" data-letter="A" onclick="pick(42,'A')"><span class="choice-letter"><span>A</span></span><div class="choice-body">The high-risk type gets only partial coverage, since insuring them costs more<div class="choice-defense">punishes-the-bad-type intuition; the IC binds the other way — high risks are tempted to mimic the cheap contract, so it is the low-risk contract that must be made unattractive to them</div></div></div><div class="choice" data-letter="B" onclick="pick(42,'B')"><span class="choice-letter"><span>B</span></span><div class="choice-body">Both types get full coverage at type-specific premia<div class="choice-defense">the symmetric-information benchmark; with hidden types the high risks would simply buy the cheaper full-coverage contract and the menu would unravel</div></div></div><div class="choice" data-letter="C" onclick="pick(42,'C')"><span class="choice-letter"><span>C</span></span><div class="choice-body">The low-risk type gets only partial coverage; the high-risk type gets full coverage<div class="choice-defense">correct — the low-risk contract is distorted downward to stop high risks from mimicking</div></div></div><div class="choice" data-letter="D" onclick="pick(42,'D')"><span class="choice-letter"><span>D</span></span><div class="choice-body">No menu can separate the types, so the market must pool or shut down<div class="choice-defense">imports the lemons unraveling result into screening, where coverage level gives the insurer a second instrument precisely to make separation work</div></div></div></div><div class="explanation"><p><strong>A.</strong> The high-risk type is the would-be mimicker, so incentive compatibility is loaded onto the <em>low-risk</em> contract: partial coverage at a fair (cheap) rate is attractive to genuine low risks but unattractive to high risks, who value coverage more and prefer their own full-coverage, higher-premium contract. Distort the good type to deter the bad — the screening mirror of the signalling result that the <em>mimicker's</em> IC pins the signal level (Part II, Q18).</p></div></div><div class="chain-note">The optimal deductible and the resulting expected utility feed the participation check and the profit computation — guard them.</div></div>
+<div class="summary" id="summary">
+<h2>Exam Complete</h2>
+<div class="score-big" id="final-score"></div>
+<div class="score-label" id="final-label"></div>
+<div class="topic-breakdown" id="topic-breakdown"></div>
+<table class="results-table" id="results-table">
+<thead><tr><th>#</th><th>Topic</th><th>Correct</th><th>Yours</th><th></th></tr></thead>
+<tbody id="results-body"></tbody>
+</table>
+<div class="json-section">
+<label>Paste this into chat to update your learning state</label>
+<textarea class="json-box" id="json-export" readonly></textarea>
+</div>
+<div class="btn-row">
+<button class="btn" onclick="copyJson()">Copy JSON</button>
+<button class="btn btn-secondary" onclick="document.querySelectorAll('.explanation').forEach(e=>e.classList.add('visible'))">Show All Explanations</button>
+</div>
+</div>
+<p class="page-foot">Self-study tool — the answer key is in this page's source; the <em>Reveal</em> gate is on your honor, and grading is fully local (no server).</p>
+</div>
+<div class="copy-toast" id="copy-toast">Copied to clipboard</div>
+<script>
+const total=42;
+let answered=0,points=0,maxPoints=41;
+const results=[];
+
+function setsEqual(a,b){
+  if(a.length!==b.length)return false;
+  const sa=new Set(a),sb=new Set(b);
+  for(const x of sa)if(!sb.has(x))return false;
+  return true;
+}
+function reveal(qid){document.getElementById('q-'+qid).classList.add('revealed')}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+/* ── Shared commit: records result, updates progress, advances ────────── */
+function commitAnswer(qid,userAnswer,correctAnswer,isCorrect){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  card.dataset.done='1';
+  const pts=parseFloat(card.dataset.points||'1');
+  const topic=card.dataset.topic||'';
+  if(isCorrect){card.classList.add('answered-correct');points+=pts}
+  else{card.classList.add('answered-wrong')}
+  const expl=card.querySelector('.explanation');
+  if(expl)expl.classList.add('visible');
+  results.push({
+    id:qid,topic:topic,points:pts,
+    correct_answer:Array.isArray(correctAnswer)?correctAnswer.join('+'):String(correctAnswer),
+    user_answer:Array.isArray(userAnswer)?(userAnswer.length?userAnswer.join('+'):'—'):String(userAnswer),
+    is_correct:isCorrect
+  });
+  answered++;
+  document.getElementById('prog-text').textContent=answered+' / '+total;
+  document.getElementById('prog-fill').style.width=(answered/total*100)+'%';
+  document.getElementById('score-text').textContent=(+points.toFixed(2))+'/'+maxPoints+' pts';
+  if(answered===total)showSummary();
+}
+
+/* ── Single-MCQ / True-False: click commits ──────────────────────────── */
+function pick(qid,letter){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  const correctLetter=card.dataset.correct;
+  card.querySelectorAll('.choice').forEach(c=>{
+    const l=c.dataset.letter;
+    c.classList.add('disabled');
+    if(l===correctLetter)c.classList.add('correct-reveal');
+    if(l===letter&&l!==correctLetter)c.classList.add('wrong-reveal');
+  });
+  commitAnswer(qid,letter,correctLetter,letter===correctLetter);
+}
+
+/* ── Checkbox (select-all): toggle, then submit ──────────────────────── */
+function toggle(qid,letter){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  const choice=card.querySelector('.choice[data-letter="'+letter+'"]');
+  choice.classList.toggle('selected');
+  const btn=card.querySelector('.submit-btn');
+  if(btn)btn.disabled=card.querySelectorAll('.choice.selected').length===0;
+}
+function submitMulti(qid){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  const correctSet=JSON.parse(card.dataset.correct);
+  const selected=Array.from(card.querySelectorAll('.choice.selected')).map(c=>c.dataset.letter).sort();
+  const isCorrect=setsEqual(selected,correctSet);
+  card.querySelectorAll('.choice').forEach(c=>{
+    const l=c.dataset.letter,wasPicked=c.classList.contains('selected'),isRight=correctSet.includes(l);
+    c.classList.remove('selected');c.classList.add('disabled');
+    if(wasPicked&&isRight)c.classList.add('correct-reveal');
+    else if(wasPicked&&!isRight)c.classList.add('wrong-reveal');
+    else if(!wasPicked&&isRight)c.classList.add('missed-reveal');
+  });
+  card.querySelector('.submit-row').style.display='none';
+  commitAnswer(qid,selected,correctSet,isCorrect);
+}
+
+/* ── Numeric entry: tolerance-banded ─────────────────────────────────── */
+function submitNumeric(qid){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  const input=card.querySelector('.numeric-entry input');
+  const raw=(input.value||'').trim().replace(',','.');
+  const val=parseFloat(raw);
+  const lo=parseFloat(card.dataset.lo),hi=parseFloat(card.dataset.hi);
+  const target=card.dataset.target;
+  const isCorrect=!isNaN(val)&&val>=lo&&val<=hi;
+  const zone=card.querySelector('.numeric-entry');
+  zone.classList.add(isCorrect?'correct-reveal':'wrong-reveal');
+  input.disabled=true;
+  const fb=card.querySelector('.numeric-feedback');
+  if(fb){
+    fb.classList.add('shown');
+    fb.innerHTML='<span class="target">Accepted answer: '+target+'</span>'+
+      ' <span class="band">(band ['+lo+', '+hi+'])</span>';
+  }
+  card.querySelector('.submit-row').style.display='none';
+  commitAnswer(qid,isNaN(val)?'—':raw,target,isCorrect);
+}
+
+/* ── Dropdown (multi-blank): all blanks must match ───────────────────── */
+function submitDropdown(qid){
+  const card=document.getElementById('q-'+qid);
+  if(card.dataset.done==='1')return;
+  const selects=card.querySelectorAll('.dropdown-stem select');
+  const answer={};let allRight=true;const userBits=[],corrBits=[];
+  selects.forEach(sel=>{
+    const blank=sel.dataset.blank,correct=sel.dataset.answer,chosen=sel.value;
+    answer[blank]=chosen;
+    const right=chosen===correct;if(!right)allRight=false;
+    sel.classList.add(right?'correct-reveal':'wrong-reveal');
+    sel.disabled=true;
+    userBits.push(chosen||'—');corrBits.push(correct);
+  });
+  card.querySelector('.submit-row').style.display='none';
+  commitAnswer(qid,userBits.join(' | '),corrBits.join(' | '),allRight);
+}
+function checkDropdownReady(qid){
+  const card=document.getElementById('q-'+qid);
+  const selects=card.querySelectorAll('.dropdown-stem select');
+  const allSet=Array.from(selects).every(s=>s.value!=='');
+  const btn=card.querySelector('.submit-btn');
+  if(btn)btn.disabled=!allSet;
+}
+
+function showSummary(){
+  const s=document.getElementById('summary');
+  s.style.display='block';
+  const pct=Math.round(points/maxPoints*100);
+  document.getElementById('final-score').textContent=(+points.toFixed(2))+' / '+maxPoints+' pts';
+  document.getElementById('final-label').textContent=
+    pct+'% — '+(pct>=80?'strong — exam-ready':pct>=60?'solid; tighten the marked items':'review the flagged topics');
+  // ── Per-topic breakdown (weakest first — what to drill next) ──
+  const byTopic={};
+  results.forEach(r=>{const t=r.topic||'(untagged)';(byTopic[t]=byTopic[t]||{e:0,p:0});byTopic[t].p+=r.points;if(r.is_correct)byTopic[t].e+=r.points;});
+  const topics=Object.keys(byTopic).map(t=>({t,e:byTopic[t].e,p:byTopic[t].p,pct:byTopic[t].p?byTopic[t].e/byTopic[t].p:0})).sort((a,b)=>a.pct-b.pct);
+  const tb=document.getElementById('topic-breakdown');
+  if(tb&&topics.length>1){
+    tb.innerHTML='<h3>By topic — drill the weakest first</h3>'+topics.map(o=>{
+      const p=Math.round(o.pct*100),weak=o.pct<0.6?' weak':'';
+      return '<div class="topic-row"><span class="t-name">'+esc(o.t)+'</span>'+
+        '<span class="t-bar'+weak+'"><span style="width:'+p+'%"></span></span>'+
+        '<span class="t-score">'+(+o.e.toFixed(1))+'/'+(+o.p.toFixed(1))+' · '+p+'%</span></div>';
+    }).join('');
+  }
+  const tbody=document.getElementById('results-body');
+  results.sort((a,b)=>a.id-b.id);
+  results.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.className=r.is_correct?'row-correct':'row-wrong';
+    tr.innerHTML='<td>Q'+r.id+'</td><td>'+esc(r.topic)+'</td><td>'+esc(r.correct_answer)+
+      '</td><td>'+esc(r.user_answer)+'</td><td>'+(r.is_correct?'✓':'✗')+'</td>';
+    tbody.appendChild(tr);
+  });
+  const answers={};
+  results.sort((a,b)=>a.id-b.id).forEach(r=>{answers['Q'+r.id]=r.user_answer});
+  const perTopic={};topics.forEach(o=>{perTopic[o.t]=Math.round(o.pct*100)});
+  const exportData={file:"gap-targeted-mock_2026-06-10",score:(+points.toFixed(2))+'/'+maxPoints,per_topic:perTopic,answers:answers};
+  document.getElementById('json-export').value=JSON.stringify(exportData);
+  s.scrollIntoView({behavior:'smooth'});
+}
+function copyJson(){
+  const box=document.getElementById('json-export');
+  box.select();document.execCommand('copy');
+  const toast=document.getElementById('copy-toast');
+  toast.style.display='block';
+  setTimeout(()=>{toast.style.display='none'},1500);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMathInElement(document.body,{delimiters:[
+    {left:"$$",right:"$$",display:true},
+    {left:"$",right:"$",display:false},
+    {left:"\\(",right:"\\)",display:false},
+    {left:"\\[",right:"\\]",display:true}
+  ]});
+});
+</script>
+</body>
+</html>

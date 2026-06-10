@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microeconomics III — Core Mechanics Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+
+<style>
+:root{
+  --bg:#fdf6e3;
+  --card:#ffffff;
+  --border:#e6dcc4;
+  --text:#003135;
+  --muted:#5a7378;
+  --accent:#024950;
+  --accent-2:#0FA4AF;
+  --accent-bg:rgba(15,164,175,0.10);
+  --key:#964734;
+  --key-bg:rgba(150,71,52,0.07);
+  --box-fill:#003135;
+  --box-text:#e6f4f5;
+  --box-line:#0FA4AF;
+  --nav-w:220px;
+  --col-w:760px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background-color:var(--bg)}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  font-weight:400;
+  font-feature-settings:"cv11","ss01","ss03";
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  /* Subtle paper grain: fractal noise tinted warm brown at low alpha */
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.20  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-repeat:repeat;
+  background-attachment:fixed;
+}
+.layout{display:block;min-height:100vh}
+nav{
+  width:var(--nav-w);
+  position:fixed;top:0;left:0;height:100vh;overflow-y:auto;
+  background:transparent;
+  border-right:1px solid var(--border);
+  padding:2.5rem 1.25rem;
+}
+nav h2{
+  font-size:.72rem;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1.25rem;
+  letter-spacing:.12em;
+  font-weight:600;
+}
+nav a{
+  display:block;
+  padding:.45rem .6rem;
+  font-size:.84rem;
+  color:var(--muted);
+  text-decoration:none;
+  border-radius:5px;
+  margin-bottom:1px;
+  font-weight:400;
+  transition:color .15s, background .15s;
+}
+nav a:hover{color:var(--text);background:rgba(2,73,80,0.04)}
+nav a.active{color:var(--accent);background:var(--accent-bg);font-weight:500}
+main{
+  margin-left:var(--nav-w);
+  padding:4rem max(2rem, calc((100vw - var(--nav-w) - var(--col-w)) / 2)) 5rem;
+}
+h1{
+  font-size:2.5rem;
+  font-weight:300;
+  letter-spacing:-0.03em;
+  line-height:1.15;
+  margin-bottom:.6rem;
+  color:var(--text);
+}
+.meta{
+  color:var(--muted);
+  font-size:.85rem;
+  font-weight:400;
+  letter-spacing:.01em;
+  margin-bottom:3rem;
+  padding-bottom:1.25rem;
+  border-bottom:1px solid var(--border);
+}
+.section{margin-bottom:3.5rem}
+.section h2{
+  font-size:1.55rem;
+  font-weight:400;
+  letter-spacing:-0.02em;
+  color:var(--accent);
+  margin-bottom:1.25rem;
+  padding-bottom:.7rem;
+  border-bottom:1px solid var(--border);
+}
+.section h3{
+  font-size:1.05rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin:1.75rem 0 .8rem;
+  color:var(--text);
+}
+.section p{margin-bottom:1.1rem;font-weight:400}
+.section ol,.section ul{margin:0 0 1.1rem 1.5rem}
+.section li{margin-bottom:.4rem}
+a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent-2)}
+strong{font-weight:600;color:var(--text)}
+em{font-style:italic}
+/* HUD-style callouts: dark fill, light text, cyan tracer outline,
+   extension line out of one corner ending in a small square endpoint */
+.key-concept,.example{
+  position:relative;
+  background:var(--box-fill);
+  color:var(--box-text);
+  padding:1.4rem 1.65rem;
+  margin:2.25rem 0;
+  border-radius:0;
+  outline:1px solid var(--box-line);
+  outline-offset:4px;
+  font-weight:400;
+}
+.key-concept p,.example p{margin-bottom:.8rem}
+.key-concept p:last-child,.example p:last-child{margin-bottom:0}
+.key-concept strong{color:#e8826a;font-weight:600;letter-spacing:.02em}
+.example strong{color:var(--box-line);font-weight:600;letter-spacing:.02em}
+.key-concept code,.example code{
+  background:rgba(255,255,255,0.08);
+  color:var(--box-line);
+}
+.key-concept .katex,.example .katex{color:var(--box-text)}
+/* HUD tracer: 3 staggered bold strokes + an open square endpoint.
+   Uses mask-image so the stroke color = var(--box-line) and the rect
+   interior is genuinely transparent (page bg + texture show through). */
+.key-concept::before,.example::before{
+  content:'';
+  position:absolute;
+  width:74px;
+  height:60px;
+  pointer-events:none;
+  background-color:var(--box-line);
+  -webkit-mask-repeat:no-repeat;
+          mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+          mask-position:center;
+}
+/* key-concept: tracer in the RIGHT gutter, lines extend rightward */
+.key-concept::before{
+  top:14px;
+  right:-82px;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='0' y1='9' x2='48' y2='9' stroke='black' stroke-width='3'/><line x1='0' y1='28' x2='22' y2='28' stroke='black' stroke-width='3'/><line x1='0' y1='47' x2='34' y2='47' stroke='black' stroke-width='3'/><rect x='56' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+          mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='0' y1='9' x2='48' y2='9' stroke='black' stroke-width='3'/><line x1='0' y1='28' x2='22' y2='28' stroke='black' stroke-width='3'/><line x1='0' y1='47' x2='34' y2='47' stroke='black' stroke-width='3'/><rect x='56' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+}
+/* example: tracer in the LEFT gutter, lines extend leftward (mirrored) */
+.example::before{
+  bottom:14px;
+  left:-82px;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='26' y1='9' x2='74' y2='9' stroke='black' stroke-width='3'/><line x1='52' y1='28' x2='74' y2='28' stroke='black' stroke-width='3'/><line x1='40' y1='47' x2='74' y2='47' stroke='black' stroke-width='3'/><rect x='8' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+          mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 60'><line x1='26' y1='9' x2='74' y2='9' stroke='black' stroke-width='3'/><line x1='52' y1='28' x2='74' y2='28' stroke='black' stroke-width='3'/><line x1='40' y1='47' x2='74' y2='47' stroke='black' stroke-width='3'/><rect x='8' y='4' width='10' height='10' fill='none' stroke='black' stroke-width='1.6'/></svg>");
+}
+.key-concept::after,.example::after{display:none}
+@media(max-width:1100px){
+  .key-concept::before,.example::before{display:none}
+}
+.graph-container{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.5rem;
+  margin:1.5rem 0;
+  text-align:center;
+}
+.graph-container svg{max-width:100%}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1.5rem 0;
+  background:var(--card);
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  font-size:.9rem;
+}
+th,td{padding:.7rem .9rem;border-bottom:1px solid var(--border);text-align:left}
+tr:last-child td{border-bottom:none}
+th{
+  background:var(--accent-bg);
+  font-weight:600;
+  color:var(--accent);
+  letter-spacing:.01em;
+}
+code{
+  background:#e6eef0;
+  color:var(--accent);
+  padding:.12rem .42rem;
+  border-radius:3px;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.85em;
+  font-weight:500;
+}
+pre{
+  background:#003135;
+  color:#dceef0;
+  padding:1.25rem;
+  border-radius:8px;
+  overflow-x:auto;
+  margin:1.5rem 0;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.82rem;
+  line-height:1.6;
+  font-weight:400;
+}
+pre code{background:none;color:inherit;padding:0;font-weight:400}
+.figure{
+  margin:1.75rem 0;
+  padding:1.25rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  text-align:center;
+}
+.figure svg{max-width:100%}
+.figure figcaption{
+  margin-top:.75rem;
+  font-size:.85rem;
+  color:var(--muted);
+  line-height:1.6;
+  text-align:left;
+}
+.figure figcaption strong{color:var(--accent)}
+.katex{font-size:1.02em}
+.katex-display{margin:1.25rem 0;overflow-x:auto;overflow-y:hidden}
+
+@media(max-width:900px){
+  nav{display:none}
+  main{margin-left:0;padding:2rem 1.25rem 3rem}
+  h1{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<h2>Contents</h2>
+<a href="#how-to-use">0 · How to use this (and what the exam rewards)</a><a href="#foundations">1 · Preferences, rationality & representation</a><a href="#expected-utility">2 · Lotteries & Expected Utility (vNM)</a><a href="#risk">3 · Risk attitudes — the heaviest numeric block</a><a href="#dominance">4 · Stochastic dominance (elicitation module)</a><a href="#bayes">5 · Bayesian updating</a><a href="#value-of-information">6 · Value of information</a><a href="#social-learning">7 · Social learning & information cascades  ★</a><a href="#insurance">8 · Insurance & risk sharing  ★</a><a href="#adverse-selection">9 · Adverse selection & screening</a><a href="#signalling">10 · Signalling  ★</a><a href="#moral-hazard">11 · Moral hazard</a><a href="#persuasion">12 · Information design / Bayesian persuasion (satellite)</a><a href="#precision-and-sheet">13 · Part I precision checklist + A4 starter</a>
+</nav>
+<main>
+<h1>Microeconomics III — Core Mechanics Map</h1>
+<div class="meta">Exam cram reference · Prof. Müller-Itten · final 2026-06-15 · the solvable surface of the exam, with the algebra and the why. Read once (deriving as you go), then keep beside the past papers.</div>
+<div class="section" id="how-to-use"><h2>0 · How to use this (and what the exam rewards)</h2>
+<p>This is the <strong>solvable surface</strong> of the Müller-Itten final: every result you actually need to grind the past exams, with the algebra and — where it isn't obvious — the <em>why</em>. Read it once, deriving each boxed formula yourself as you go (that one active pass is worth ten re-reads), then keep the boxes beside you while you do past papers. The boxes are also your A4-sheet shortlist.</p>
+<p>The exam is a Canvas, auto-graded, 120-minute paper in four parts:</p>
+<ul>
+<li><strong>Part I</strong> (~40% of points): standalone <em>definition-boundary</em> True/False, concept-label MCQ, and 2–3 one-shot numerics. Won purely on <strong>precision</strong> (§13) and the risk formulas (§4).</li>
+<li><strong>Parts II–IV</strong>: <em>named-agent scenario chains</em>, almost always drawn from three recurring families — <strong>insurance / deductible</strong> (§9), <strong>information cascade</strong> (§8), <strong>signalling</strong> (§11) — plus vNM-calibration (§3) and value-of-information (§7). Each is a fixed recipe.</li>
+</ul>
+<div class="key-concept"><p><strong>Two structural facts that should shape how you work.</strong> (1) Numbers go in clean and come out ugly: report <strong>≥ 3 significant figures</strong>, answers are tolerance-banded. (2) The chains are <strong>forward-dependent</strong> — an early arithmetic slip propagates through every later sub-question. So bank the exact formulas on your sheet and <em>do not re-derive under time pressure</em>; spend your scarce attention on not fat-fingering the calculator.</p></div>
+<p>You already recognise the direction of every question — your gap is execution speed and a handful of rote edges, not understanding. So weight your week ~80% on doing problems, ~20% on this map.</p>
+</div><div class="section" id="foundations"><h2>1 · Preferences, rationality & representation</h2>
+<p>Everything starts with a binary relation $\succsim$ ("at least as good as") over a set of alternatives $X$. The exam's Part-I traps live in the <em>exact</em> wording of its properties, so pin these down.</p>
+<div class="key-concept">
+<p><strong>The two rationality axioms.</strong></p>
+<p><strong>Completeness:</strong> for all $x,y\in X$, $x\succsim y$ or $y\succsim x$ (you can always compare any pair).</p>
+<p><strong>Transitivity:</strong> $x\succsim y$ and $y\succsim z \Rightarrow x\succsim z$. A relation that is complete <em>and</em> transitive is called <strong>rational</strong>.</p>
+</div>
+<p>Derived relations: <strong>strict preference</strong> $x\succ y$ iff $x\succsim y$ and not $y\succsim x$; <strong>indifference</strong> $x\sim y$ iff $x\succsim y$ and $y\succsim x$.</p>
+<h3>Utility representation</h3>
+<p>A function $u:X\to\mathbb{R}$ <em>represents</em> $\succsim$ if $x\succsim y \iff u(x)\ge u(y)$.</p>
+<div class="key-concept"><p><strong>Representation theorem (finite $X$):</strong> $\succsim$ can be represented by some $u$ <strong>if and only if</strong> it is complete and transitive. Intuition: to lay all alternatives on a single real line so the order matches, you need to be able to place every pair (completeness) without cycles (transitivity).</p></div>
+<p>At the ordinal level $u$ is unique only up to <em>any</em> strictly increasing transformation (it encodes order, nothing more). The moment we add uncertainty (§3) we will demand more structure and $u$ becomes unique up to a positive <em>affine</em> transform.</p>
+<div class="example"><p><strong>Trap drills.</strong> "Transitive and $x\succsim y$, $z\succsim y$ $\Rightarrow x\succsim z$" — <strong>False</strong>: transitivity chains tail-to-head ($y$ on both sides, same direction); here $y$ is on the wrong side. · "Complete means there is a best element $x$ with $x\succsim y\ \forall y$" — <strong>False</strong>: completeness is about every <em>pair</em>; a maximal element is a separate (stronger, existence) claim. · Cardinality: $|\mathcal P(A)|=2^{|A|}$, and count $A$'s elements first, watching nested-set and duplicate traps (e.g. $A=\{a,\{b,c\},a\}$ has $|A|=2$).</p></div>
+</div><div class="section" id="expected-utility"><h2>2 · Lotteries & Expected Utility (vNM)</h2>
+<p>Now outcomes are uncertain. A <strong>lottery</strong> $\pi\in\Delta X$ is a probability vector over outcomes: $\pi(x)\ge0$, $\sum_x\pi(x)=1$. A <strong>compound lottery</strong> (a lottery over lotteries) is reduced to a simple one by multiplying along branches and summing the probability mass that lands on each final outcome.</p>
+<div class="key-concept"><p><strong>The vNM representation.</strong> If $\succsim$ over $\Delta X$ satisfies completeness, transitivity, continuity and independence, then it is represented by an <strong>expected utility</strong>:
+$$U(\pi)=\sum_{x}\pi(x)\,u(x)=\pi\cdot u.$$
+Read it literally as an <strong>inner product</strong> of the belief vector $\pi$ with a fixed <em>utility-index</em> vector $u=(u(x))_x$. The index $u$ is unique up to a <strong>positive affine transform</strong>: $v=a\,u+b$ with $a>0$ represents the same preferences.</p></div>
+<p>Why <em>affine</em> and not arbitrary monotone (as in §1)? Because $U$ must be <strong>linear in probabilities</strong> ($U(\alpha\pi+(1-\alpha)\sigma)=\alpha U(\pi)+(1-\alpha)U(\sigma)$). Linearity is preserved only by affine relabellings of $u$; a nonlinear transform would bend indifference curves on the simplex and break the EU form. This is exactly why the Arrow–Pratt measure (§4) is affine-invariant.</p>
+<h3>The axioms — stated for the traps</h3>
+<table>
+<tr><th>Axiom</th><th>Statement</th><th>What it buys / breaks</th></tr>
+<tr><td><strong>Continuity</strong></td><td>If $\pi\succsim\sigma\succsim\rho$ then $\exists\,\alpha\in[0,1]$ with $\sigma\sim\alpha\pi+(1-\alpha)\rho$.</td><td>Guarantees a certainty equivalent exists. You do <em>not</em> need compound lotteries to check it.</td></tr>
+<tr><td><strong>Independence</strong></td><td>$\pi\succsim\sigma \iff \alpha\pi+(1-\alpha)\rho\succsim\alpha\sigma+(1-\alpha)\rho$, for all $\rho,\ \alpha\in(0,1]$.</td><td>The cardinal, EU-defining axiom. Mixing both sides with a common $\rho$ can't flip the ranking.</td></tr>
+</table>
+<div class="key-concept"><p><strong>Allais paradox</strong> is the canonical <strong>independence</strong> violation. Two pairs of lotteries share a common component $\rho$ (a "common consequence"); independence says the shared part is irrelevant, but most people's choices flip when it changes — so their preferences cannot have <em>any</em> EU representation.</p></div>
+<h3>vNM calibration recipe (Part II "elicit $u$" chains)</h3>
+<ol>
+<li>Normalise two anchors, e.g. $u(\underline x)=0$ (worst), $u(\bar x)=1$ (best). Affine freedom lets you fix exactly two values.</li>
+<li>For any middle outcome $m$, find the probability $q$ at which the person is indifferent $m\sim[\bar x\text{ w.p. }q,\ \underline x\text{ w.p. }1-q]$. Then $u(m)=q\cdot1+(1-q)\cdot0=q$.</li>
+<li>If the anchors given aren't 0/1, solve the affine map $u(m)=a\,q+b$ from the two known points first.</li>
+</ol>
+</div><div class="section" id="risk"><h2>3 · Risk attitudes — the heaviest numeric block</h2>
+<p>This is the single biggest cluster of points on the paper. Master the four objects: certainty equivalent, risk premium, the Arrow–Pratt measure, and the family $u$ belongs to.</p>
+<h3>Concavity, certainty equivalent, risk premium</h3>
+<p>A decision-maker is <strong>risk-averse</strong> iff $u$ is concave ($u''<0$) iff she prefers the expected value for sure to the lottery. The mechanism is <strong>Jensen's inequality</strong>: for concave $u$, $\mathbb{E}[u(x)]\le u(\mathbb{E}[x])$ — averaging <em>inside</em> a concave function beats averaging the function.</p>
+<div class="key-concept">
+<p><strong>Certainty equivalent</strong> $\mathrm{CE}$: the sure amount as good as the lottery,
+$$u(\mathrm{CE})=\mathbb{E}[u(x)]\quad\Longrightarrow\quad \mathrm{CE}=u^{-1}\!\big(\mathbb{E}[u(x)]\big).$$
+<strong>Risk premium</strong> $\rho$: what you'd pay to dump the risk,
+$$\rho=\mathbb{E}[x]-\mathrm{CE}\ \ (\ge 0\text{ for risk-averse}).$$</p>
+</div>
+<div class="example"><p><strong>Worked.</strong> $u(x)=\sqrt{x+100}$, lottery $=\{0\text{ or }100,\ \tfrac12,\tfrac12\}$. $\mathbb{E}[u]=\tfrac12\sqrt{100}+\tfrac12\sqrt{200}=\tfrac12(10)+\tfrac12(14.142)=12.071$. $\mathrm{CE}=u^{-1}(12.071)$: solve $\sqrt{\mathrm{CE}+100}=12.071\Rightarrow \mathrm{CE}+100=145.7\Rightarrow \mathrm{CE}=45.7$. $\mathbb{E}[x]=50$, so $\rho=50-45.7=4.3$.</p></div>
+<h3>Arrow–Pratt: measuring the curvature</h3>
+<p>How risk-averse you are is the curvature of $u$, normalised by its slope (so it's unit-free and affine-invariant):</p>
+<div class="key-concept"><p><strong>Absolute risk aversion</strong> $\displaystyle R_A(w)=-\frac{u''(w)}{u'(w)}$; &nbsp; <strong>relative</strong> $R_R(w)=w\,R_A(w)$. Higher $R_A$ ⟺ more curvature ⟺ larger risk premium for the same gamble.</p></div>
+<p><strong>Why the small-risk approximation works</strong> — worth deriving once, because the exam loves it. Let $\bar w=\mathbb{E}[x]$ and Taylor-expand both sides of $u(\mathrm{CE})=\mathbb{E}[u(x)]$ around $\bar w$. Left: $u(\bar w-\rho)\approx u(\bar w)-\rho\,u'(\bar w)$. Right: $\mathbb{E}[u(\bar w+(x-\bar w))]\approx u(\bar w)+u'(\bar w)\underbrace{\mathbb{E}[x-\bar w]}_{0}+\tfrac12 u''(\bar w)\,\mathbb{E}[(x-\bar w)^2]$. Equate and cancel $u(\bar w)$:
+$$-\rho\,u'(\bar w)=\tfrac12 u''(\bar w)\,\mathrm{Var}(x)\ \Longrightarrow\ \boxed{\ \rho\approx \tfrac12\,R_A(\bar w)\,\mathrm{Var}(x)\ }$$</p>
+<div class="key-concept"><p>Two things the exam tests about this: you evaluate $R_A$ at the <strong>mean</strong> $\mathbb{E}[x]$ (not at the CE — the linear term vanishes there), and it is an <strong>approximation</strong>, exact only as the risk shrinks. For a large risk, use the exact CE.</p></div>
+<h3>Which family? (CARA vs DARA)</h3>
+<table>
+<tr><th>$u(x)$</th><th>$R_A(w)$</th><th>Behaviour</th></tr>
+<tr><td>$-e^{-\alpha x}$ (CARA)</td><td>$\alpha$ — constant</td><td>Risk premium &amp; accept/reject are <strong>wealth-independent</strong>.</td></tr>
+<tr><td>$\ln x,\ \sqrt{x},\ x^{\gamma}\,(0<\gamma<1)$</td><td>decreasing in $w$</td><td><strong>DARA</strong>: you tolerate a fixed gamble more readily as you get richer.</td></tr>
+<tr><td>increasing-$R_A$ forms</td><td>increasing</td><td>IARA (rare on this exam).</td></tr>
+</table>
+<p><strong>Accept/reject a gamble $g$ at wealth $w$:</strong> accept iff $\mathbb{E}[u(w+g)]\ge u(w)$. Under CARA the wealth $w$ factors out of $-e^{-\alpha(w+g)}=-e^{-\alpha w}e^{-\alpha g}$, so the decision doesn't depend on $w$ — that's the wealth-independence result in algebra.</p>
+<div class="key-concept"><p><strong>Affine-invariance trap.</strong> $R_A$ is <em>unchanged</em> under $v=au+b$ ($a>0$): $v''/v'=(a u'')/(a u')=u''/u'$. So two indices that represent the <em>same</em> preferences have <strong>identical</strong> Arrow–Pratt measures. The Part-I T/F that claims they differ is False.</p></div>
+<p><strong>Pratt's theorem</strong> ties it together globally: $R_A^{u}(w)\ge R_A^{v}(w)$ for all $w$ $\iff$ $u$ is a concave transform of $v$ $\iff$ $u$'s risk premium $\ge$ $v$'s for <em>every</em> lottery. What does <strong>not</strong> follow from $R_A^u\ge R_A^v$: pointwise utility comparisons, or "more variance-averse" (risk aversion is about concavity, not variance per se).</p>
+</div><div class="section" id="dominance"><h2>4 · Stochastic dominance (elicitation module)</h2>
+<p>When can you rank two lotteries <em>without</em> knowing the exact $u$, only that it is increasing (everyone prefers more) or increasing-and-concave (everyone risk-averse)? Compare their CDFs $F$ (the candidate winner) and $G$.</p>
+<div class="key-concept">
+<p><strong>First-order (FOSD):</strong> $F$ dominates $G$ iff $F(x)\le G(x)$ for all $x$, equivalently
+$$\mathbb{E}_F[u]\ge\mathbb{E}_G[u]\quad\text{for every increasing }u.$$
+Intuition: "$F$ puts <em>less</em> mass below every cutoff" — at any threshold you're at least as likely to clear it under $F$. Anyone who likes more wealth prefers $F$.</p>
+<p><strong>Second-order (SOSD):</strong> $F$ second-order dominates $G$ iff
+$$\int_{-\infty}^{t}\big[G(x)-F(x)\big]\,dx\ \ge\ 0\quad\text{for all }t,$$
+equivalently $\mathbb{E}_F[u]\ge\mathbb{E}_G[u]$ for every increasing <strong>concave</strong> $u$. It's the "less risk for (weakly) more" criterion that every risk-averter agrees on.</p>
+</div>
+<h3>Mean-preserving spread (MPS)</h3>
+<p>$G$ is a <strong>mean-preserving spread</strong> of $F$ iff they have the <em>same mean</em> and $F$ SOSD $G$ — i.e. $G$ takes $F$ and pushes mass outward to the tails without moving the centre. Constructively: replace an outcome of $F$ by a fair lottery around it.</p>
+<div class="key-concept"><p><strong>The dominance traps (Part I).</strong> An MPS <em>does</em> raise variance — but "$\mathrm{Var}(G)>\mathrm{Var}(F)$" alone does <strong>not</strong> imply an MPS (variance is one number; SOSD needs the whole integral condition, so two same-mean lotteries can have ordered variances yet be SOSD-incomparable). And <strong>SOSD $\ne$ FOSD $\cap$ MPS</strong>: SOSD is the union of a (weakly) better mean <em>and</em> less spread, not their intersection.</p></div>
+</div><div class="section" id="bayes"><h2>5 · Bayesian updating</h2>
+<p>The engine inside every learning, cascade and value-of-information chain. A belief is a vector $\pi\in\Delta S$ over states; a signal with structure $P(m\mid s)$ arrives; you update.</p>
+<div class="key-concept"><p><strong>Bayes' rule</strong> (posterior $\propto$ likelihood $\times$ prior):
+$$P(s\mid m)=\frac{P(m\mid s)\,P(s)}{P(m)},\qquad P(m)=\sum_{s'}P(m\mid s')\,P(s')\ \ (\text{law of total probability}).$$
+The denominator $P(m)$ is just the normaliser — the ex-ante probability of seeing message $m$, summed over states.</p></div>
+<p><strong>Sequential updating is path-independent:</strong> updating on signal $m_1$ then $m_2$ gives the same posterior as $m_2$ then $m_1$, or as both at once — because likelihoods multiply. This is what lets you treat an observed action-history (§8) as a bundle of signals.</p>
+<div class="example"><p><strong>Worked (base-rate).</strong> 19% of essays are plagiarised; the detector flags 52% of genuine essays (false positive) and lets 4% of plagiarised ones pass. A flagged essay: $P(\text{plag}\mid\text{flag})=\dfrac{0.96\cdot0.19}{0.96\cdot0.19+0.52\cdot0.81}=\dfrac{0.1824}{0.1824+0.4212}=0.302$. The low base rate keeps the posterior modest despite a "hit" — the classic base-rate lesson.</p></div>
+</div><div class="section" id="value-of-information"><h2>6 · Value of information</h2>
+<p>A <strong>decision problem</strong> is actions $a$, states $s$, payoffs $u(a,s)$, and a belief $\pi$. The value of a signal is how much better you do <em>because</em> you can condition your action on its message.</p>
+<div class="key-concept">
+<p><strong>No information:</strong> pick the best action under the prior,
+$$V_0=\max_a\ \sum_s \pi(s)\,u(a,s).$$
+<strong>With a signal</strong> ($P(m\mid s)$): for each message form the posterior (§5), choose the best action, then average over messages:
+$$V_1=\sum_m P(m)\,\Big[\max_a\sum_s P(s\mid m)\,u(a,s)\Big].$$
+<strong>Value of the signal</strong> $=V_1-V_0\ \ge\ 0$; willingness-to-pay $\mathrm{WTP}=V_1-V_0$. With cost $c$: <strong>buy iff $V_1-V_0\ge c$.</strong></p>
+</div>
+<p><strong>Why information is never harmful</strong> (the $\ge 0$): you could always <em>ignore</em> the signal and take the prior-optimal action, which already reproduces $V_0$; having the option to condition can only weakly improve on that. Equivalently, $\max$ is a convex function of beliefs and averaging beliefs back to the prior can only lose value (Jensen, again).</p>
+<div class="key-concept"><p><strong>A signal is worthless iff it never changes your action</strong> — if $a^*(m)$ is the same for every $m$, then $V_1=V_0$. So the value of information lives entirely in the <em>messages that would flip your decision</em>. Costly-precision variants just trade the rising gross value $V_1(r)-V_0$ against a cost $c(r)$ and set the marginal condition.</p></div>
+</div><div class="section" id="social-learning"><h2>7 · Social learning & information cascades  ★</h2>
+<p>A scenario family that has appeared on <em>both</em> recent finals. Binary state $\{A,B\}$, prior $\tfrac12$; agents act <strong>in sequence</strong>, each seeing a private signal of accuracy $q>\tfrac12$ and the <em>actions</em> (not signals) of everyone before.</p>
+<h3>Reading actions, and when learning stops</h3>
+<p>While beliefs are close, each agent follows her own signal, so her action <em>reveals</em> it — later agents decode the history into a tally of signals. But once the public tally tips far enough, the next agent's posterior outweighs a single private signal, she copies regardless of her own draw, and from then on <strong>actions reveal nothing</strong>.</p>
+<div class="key-concept"><p><strong>Cascade trigger.</strong> Let $N_A,N_B$ be the counts of each action so far. A cascade starts as soon as $|N_A-N_B|\ge 2$: a two-action lead beats one private signal of accuracy $q$, so the pivotal agent ignores her signal — and so does everyone after, <em>self-perpetuating</em>. The running difference $D_n=N_A-N_B$ is a biased random walk that gets absorbed at $\pm2$.</p></div>
+<h3>The two results to memorise</h3>
+<div class="key-concept">
+<p>$$P(\text{a cascade eventually forms})=1,\qquad P(\text{the cascade is incorrect})=\frac{(1-q)^2}{q^2+(1-q)^2}.$$</p>
+</div>
+<p><strong>Derivation of the wrong-cascade probability</strong> (so you can adapt it to a given $q$). Take the true state $=A$. A cascade forms on the first two agents iff they act alike; each acts on her own signal, correct w.p. $q$:</p>
+<ul>
+<li>both $A$ (correct cascade): $q\cdot q=q^2$;</li>
+<li>both $B$ (wrong cascade): $(1-q)\cdot(1-q)=(1-q)^2$;</li>
+<li>mixed (no cascade, agent 3 starts a fresh, identical sub-game): $2q(1-q)$.</li>
+</ul>
+<p>Conditioning on "a cascade formed", wrong $/$ (wrong $+$ right) $=\dfrac{(1-q)^2}{q^2+(1-q)^2}$. Because the mixed case restarts identically, this is also the unconditional eventual wrong-cascade probability.</p>
+<div class="key-concept"><p><strong>Welfare punchline (counterintuitive, and examinable):</strong> a positive-probability wrong cascade means society's beliefs can converge on the <em>wrong</em> action even though more and more private information exists — the information channel shuts, it isn't a data shortage. Cascades are also <strong>fragile</strong>: one credible public signal can shatter one. And forcing more <em>public</em> disclosure can <em>crowd out</em> private signalling and lower total learning.</p></div>
+<p>The chain's WTP sub-step is §6 applied to the agent's <em>current</em> posterior (decoded from the history): value of buying a private signal vs acting on the public belief.</p>
+</div><div class="section" id="insurance"><h2>8 · Insurance & risk sharing  ★</h2>
+<p>The other workhorse scenario family. An agent with wealth $W_0$ faces a loss $L$ with probability $p$; a contract is a <strong>premium</strong> $h$ and a <strong>deductible</strong> $d$ (so coverage is $L-d$).</p>
+<div class="key-concept"><p><strong>Wealth lottery under a contract.</strong>
+$$w_1=W_0-h-d\ \ (\text{loss state, prob }p),\qquad w_2=W_0-h\ \ (\text{no-loss state, prob }1-p).$$
+In the loss state you pay the premium, lose $L$, and receive coverage $L-d$: $W_0-h-L+(L-d)=W_0-h-d$. The deductible is exactly what you keep bearing.</p></div>
+<h3>The wealth diagram (axes $w_1$ horizontal, $w_2$ vertical)</h3>
+<p>The $45^\circ$ line $w_1=w_2$ is <strong>full insurance</strong> (certainty). Along an indifference curve $\mathbb{E}[u]=p\,u(w_1)+(1-p)\,u(w_2)=\text{const}$, total differentiate:</p>
+<div class="key-concept"><p>$$\text{IC slope}\quad \left|\frac{dw_2}{dw_1}\right|=\frac{p\,u'(w_1)}{(1-p)\,u'(w_2)};\qquad\text{on the }45^\circ\text{ line it equals }\frac{p}{1-p}.$$
+That last fact is the key: at certainty the IC slope equals the <em>fair-odds</em> slope, so the tangency with a fair (zero-profit) line sits exactly on the $45^\circ$ line — <strong>fair insurance $\Rightarrow$ full insurance ($d=0$)</strong> for any risk-averter.</p></div>
+<p><strong>Insurer side.</strong> Expected profit $\Pi=h-p(L-d)$. The <strong>zero-profit / fair</strong> contract sets $h=p(L-d)$. The zero-profit line in the diagram passes through the no-insurance point $w^0=(W_0-L,\,W_0)$ with slope $-(1-p)/p$ (you trade $w_2$ for $w_1$ at the actuarial rate).</p>
+<h3>Optimal-deductible recipe (the Part IV chain)</h3>
+<ol>
+<li>Write $w_1(d),w_2(d)$ from the given <em>premium schedule</em> $h=h(d)$.</li>
+<li>$\mathbb{E}[u]=p\,u(w_1(d))+(1-p)\,u(w_2(d))$.</li>
+<li>FOC $\dfrac{d}{dd}\mathbb{E}[u]=p\,u'(w_1)\,w_1'(d)+(1-p)\,u'(w_2)\,w_2'(d)=0$; solve for $d$.</li>
+</ol>
+<div class="example"><p><strong>Worked (2025, Edna).</strong> $u=\ln$, $W_0=300$, $L=240$, $p=0.25$, schedule $h=60-0.25d$. Then $w_1=300-(60-0.25d)-d=240-0.75d$ and $w_2=300-(60-0.25d)=240+0.25d$. FOC: $0.25\cdot\frac{-0.75}{240-0.75d}+0.75\cdot\frac{0.25}{240+0.25d}=0\Rightarrow \frac{1}{240-0.75d}=\frac{1}{240+0.25d}\Rightarrow d=0$. Reason it came out full-insurance: that schedule is exactly fair, $h=60-0.25d=0.25(240-d)=p(L-d)$.</p></div>
+<div class="key-concept"><p><strong>Comparative static (dropdown, answer by reasoning).</strong> If wealth rises and $u$ is <strong>DARA</strong>, the optimal deductible <strong>rises</strong> (richer ⟹ more willing to self-insure). · <strong>Equilibria:</strong> a <em>monopolist</em> insurer pushes the agent to a tangency on the $45^\circ$ line and extracts all surplus; <em>competition</em> drives profit to zero — the contract is the zero-profit line $\cap$ $45^\circ$ line (same coverage, surplus to the consumer).</p></div>
+<h3>Risk pooling</h3>
+<p>Pool $n$ <strong>independent</strong> losses: the average loss has variance $\sigma^2/n\to0$, so by the law of large numbers the per-capita risk vanishes — that's why an insurer can act risk-neutrally. <strong>Correlated/aggregate risk defeats pooling</strong>: a pandemic hits everyone at once, the variance of the average does <em>not</em> shrink, and the LLN does not apply (this is the Part-I "LLN" trap).</p>
+</div><div class="section" id="adverse-selection"><h2>9 · Adverse selection & screening</h2>
+<p>Asymmetric information where one side has hidden <strong>type</strong>, known <em>before</em> contracting.</p>
+<div class="key-concept"><p><strong>The lemons mechanism.</strong> Buyers can't see quality, so they pay a <em>pooling</em> price = expected quality. At that price the best sellers (whose cars are worth more than the average) withdraw, the average quality falls, the price falls, more good types exit — the market <strong>unravels</strong>, possibly to collapse. The hidden-type externality, not any irrationality, kills the trades.</p></div>
+<h3>Screening with a menu</h3>
+<p>The uninformed side responds by offering a <strong>menu</strong> of contracts designed so each type self-selects. Two forces:</p>
+<ul>
+<li><strong>Participation (IR):</strong> each type must (weakly) prefer its contract to no-trade.</li>
+<li><strong>Incentive compatibility (IC):</strong> each type must prefer <em>its own</em> contract to the other's. The binding constraint is usually the low-risk (or low-value) type tempted by the high type's deal.</li>
+</ul>
+<div class="key-concept"><p><strong>The distortion result.</strong> To separate, the principal <em>distorts the low type's contract</em> — e.g. offers the low-risk insurance buyer <strong>less than full coverage</strong> — so the high type doesn't find it attractive. The high type gets an efficient (undistorted) contract but pays an information rent; the low type's allocation is inefficient. Each contract makes zero profit on its type. ("No distortion at the top, distortion below.")</p></div>
+</div><div class="section" id="signalling"><h2>10 · Signalling  ★</h2>
+<p>Same hidden type, but now the <em>informed</em> side moves first by taking a costly, observable action — education, a warranty — to credibly reveal type. Credibility requires <strong>single-crossing</strong>: the high type's marginal cost of the signal is lower, so a signal level the high type will pay for is one the low type won't.</p>
+<div class="key-concept"><p><strong>Separating-equilibrium condition.</strong> Let the wage/price gap from being believed to be "high" be the benefit $\Delta$, and $c_\theta(e)$ the cost of signal $e$ for type $\theta$. A separating $e^*$ exists iff
+$$c_H(e^*)\le \Delta \quad(\text{high type willing to signal})\qquad\text{and}\qquad c_L(e^*)\ge \Delta \quad(\text{low type unwilling to mimic}).$$
+Any $e^*$ in that interval works; the <em>most efficient</em> separating equilibrium uses the smallest such $e^*$ (least wasteful signalling).</p></div>
+<div class="example"><p><strong>Warranty version (2025 Part II).</strong> A reliable producer (low defect probability $q_h$) can offer a long warranty cheaply because it rarely pays out; an unreliable producer (high $q_\ell$) would face huge expected warranty costs and so won't mimic. "The separating equilibrium exists for these values of the admin cost $c$" is exactly the checkbox set where both inequalities above hold. Pooling (no signal) is generally worse — the reliable type is underpriced.</p></div>
+<p>Note the welfare flavour: signalling can be <strong>wasteful</strong> — real resources burned purely to communicate type — yet still better than the pooling/lemons outcome it prevents.</p>
+</div><div class="section" id="moral-hazard"><h2>11 · Moral hazard</h2>
+<p>The third face of asymmetric information: hidden <strong>action</strong>, taken <em>after</em> the contract. A risk-neutral principal can only condition pay on an observable <em>outcome</em>, not on the agent's effort.</p>
+<div class="key-concept"><p><strong>Label test (Part I):</strong> hidden <em>action after</em> the contract = <strong>moral hazard</strong> (you don't maintain the rental flat because the deposit is gone anyway); hidden <em>type before</em> the contract = adverse selection. Both are "asymmetric information"; the timing distinguishes them.</p></div>
+<h3>First-best vs second-best</h3>
+<p>The agent is risk-averse ($u$ concave) with effort cost $\psi(e)$; the principal is risk-neutral. Outcomes (e.g. high/low profit) occur with effort-dependent probabilities.</p>
+<ul>
+<li><strong>First-best</strong> (effort <em>observable</em>): efficient risk-sharing puts <em>all</em> risk on the risk-neutral principal — the agent gets a <strong>flat wage</strong> (full insurance) plus the contractible effort. Pay $=$ the wage that meets the agent's outside option.</li>
+<li><strong>Second-best</strong> (effort <em>hidden</em>): a flat wage gives no reason to work, so pay must <strong>vary with the outcome</strong> to satisfy</li>
+</ul>
+<div class="key-concept"><p>$$\underbrace{\mathbb{E}\big[u(\text{pay})\mid e\big]-\psi(e)\ \ge\ \mathbb{E}\big[u(\text{pay})\mid e'\big]-\psi(e')}_{\textbf{IC: prefer the wanted effort}}\,,\qquad \underbrace{\mathbb{E}\big[u(\text{pay})\mid e\big]-\psi(e)\ \ge\ \bar u}_{\textbf{IR: participate}}.$$
+The principal trades off <strong>insurance vs incentives</strong>: making pay sensitive to output induces effort (good) but loads risk onto a risk-averse agent (costly), so she must be compensated with a higher expected wage. The second-best contract is the cheapest pay schedule satisfying IC + IR — strictly worse for the principal than first-best; the wedge is the cost of hidden action.</p></div>
+</div><div class="section" id="persuasion"><h2>12 · Information design / Bayesian persuasion (satellite)</h2>
+<p>Light on this exam — Part-I conceptual only, so learn the idea and move on. A <strong>sender</strong> who knows nothing more than the receiver but can <strong>commit in advance</strong> to an information structure (a "signal") chooses how to <em>garble</em> the state to steer the receiver's posterior, hence action.</p>
+<div class="key-concept"><p><strong>Commitment is the whole trick.</strong> Because the sender commits to the signal before the state is drawn, messages are credible even though the sender is interested. The receiver Bayes-updates (§5) and best-responds; the sender picks the signal whose induced distribution over posteriors maximises her payoff — formally the <strong>concavification</strong> of her value-over-beliefs (prosecutor designing what evidence to test for, to maximise the conviction rate a rational judge will allow).</p></div>
+<p>Contrast with signalling (§10): there the informed party signals a <em>pre-existing type</em>; here the sender designs the <em>information itself</em>.</p>
+</div><div class="section" id="precision-and-sheet"><h2>13 · Part I precision checklist + A4 starter</h2>
+<p>These are pure-recall points — get them word-perfect, they're the cheapest marks on the paper.</p>
+<ul>
+<li><strong>Transitivity is directional:</strong> $x\succsim y,\ y\succsim z\Rightarrow x\succsim z$ (not $x\succsim y,\ z\succsim y\Rightarrow x\succsim z$).</li>
+<li><strong>Completeness $\ne$</strong> "a best element exists".</li>
+<li><strong>Arrow–Pratt is affine-invariant</strong> — same for $u$ and $au+b$.</li>
+<li><strong>Independence</strong> is the axiom Allais violates; <strong>continuity</strong> doesn't require compound lotteries.</li>
+<li><strong>MPS $\Rightarrow$ higher variance, but higher variance $\not\Rightarrow$ MPS</strong>; and <strong>SOSD $\ne$ FOSD $\cap$ MPS</strong>.</li>
+<li><strong>Value of information $\ge 0$ always</strong>; $=0$ iff the optimal action never changes.</li>
+<li><strong>LLN fails under correlated risk</strong> — a pandemic / aggregate shock is not poolable.</li>
+<li><strong>$|\mathcal P(A)|=2^{|A|}$</strong>; count $A$'s elements first (nested sets / duplicates).</li>
+<li><strong>Moral hazard = hidden action</strong> (after); <strong>adverse selection = hidden type</strong> (before).</li>
+<li><strong>vNM index unique up to positive affine</strong> $au+b,\ a>0$ — ordinal utility is only up to monotone.</li>
+</ul>
+<div class="key-concept"><p><strong>Put on the A4 sheet:</strong> CE/risk-premium definitions and $\rho\approx\tfrac12 R_A(\mathbb{E}x)\mathrm{Var}(x)$ with $R_A=-u''/u'$ (§3); FOSD/SOSD/MPS conditions (§4); Bayes + LTP (§5); $V_1=\sum_m P(m)\max_a\sum_s P(s\mid m)u(a,s)$ and value $=V_1-V_0$ (§6); the wrong-cascade formula $\tfrac{(1-q)^2}{q^2+(1-q)^2}$ and the $|N_A-N_B|\ge2$ trigger (§7); insurance lottery $w_1=W_0-h-d,\ w_2=W_0-h$, profit $\Pi=h-p(L-d)$, IC-slope $=\tfrac{p u'(w_1)}{(1-p)u'(w_2)}$, and the deductible FOC (§8); the signalling sandwich $c_H(e^*)\le\Delta\le c_L(e^*)$ (§10); moral-hazard IC/IR (§11); and this precision list. Organise the sheet <em>by scenario type</em>, not by formula — that's how the questions come.</p></div>
+</div>
+</main>
+</div>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("nav a").forEach(a=>a.classList.remove("active"));const a=document.querySelector(`nav a[href="#${e.target.id}"]`);if(a)a.classList.add("active")}})},{threshold:0.3});
+document.querySelectorAll(".section").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
